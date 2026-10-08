@@ -554,34 +554,52 @@ Cloudflare DNS 결측은 Coverage와 Data Quality에 반영됐다. 각 Category 
 
 **최종: v1.1 자동 처리 경로 PASS / 전체 WARNING (신규 v1 미저장, 원래 NTS 동기화 장애 및 브라우저 렌더링 직접 확인 미실시).** Health Score 정책 변경이나 기존 실험 수정 없이 신규 정상 실측 1건으로 핵심 목표를 검증했다.
 
-## 21. TCP/UDP iperf3 Collector 개선 및 실제 연동 준비 (2026-10-09)
+## 21. TCP/UDP iperf3 Collector 개선 및 실제 연동 검증 (2026-10-09)
 
 ### 21.1 Git 및 사전 점검
 
-- 브랜치 `feature/iperf3-safe-integration`. 복구 지점 `093a03d`, checkpoint branch `checkpoint/pre-iperf3-integration-20261009`. 구현 commit `276f424`.
+- 브랜치 `feature/iperf3-safe-integration`. 복구 지점 `093a03d`, checkpoint branch `checkpoint/pre-iperf3-integration-20261009`. 기본 개선 commit `276f424`, TCP reporting sender flag 수정 commit `8b60aff`. push/merge 미실행.
 - Agent iperf3 `/usr/bin/iperf3` 3.20 (패키지 3.20-2). SERVER-B TCP 5201/8000/3001 연결 성공, Backend `/health` HTTP 200.
 - 기존 root 전용 환경파일은 URL/Key 설정 존재 및 예상 Server URL 일치만 Boolean으로 검사했다. 인증키 값은 출력/저장하지 않았고 파일 권한 root:root 600을 유지했다.
 - default route `wlp1s0`, qdisc `noqueue`, timer disabled/inactive, pending 0건.
-- **시간 사전 조건 미충족**: `NTPSynchronized=no`, `Leap status: Not synchronised`, 선택 소스 없음. 기존 NTS-KE timeout 장애다. 임시 동기화 승인을 요청하고 실제 측정/신규 POST는 보류했다. chrony 설정은 변경하지 않았다.
+- 최초 시간 사전 조건은 미충족이었다. 사용자 승인 후 임시 일반 NTP `216.239.35.8` 및 NTS source의 런타임 noselect로 `NTPSynchronized=yes`, `Leap status: Normal`, 선택 소스를 확인한 뒤 재개했다. 기존 NTS의 미해결 pool ID에도 require가 적용되어 `selectdata -a`로 확인 후 런타임 noselect가 필요했다. 설정 파일/인증 정책을 영구 변경하지 않았다.
 
 ### 21.2 구현 및 Schema 보존
 
 - TCP/UDP를 순차 실행·즉시 파싱하며 독립 결과 객체로 실패를 격리한다. 한쪽 실패 시 성공한 다른 쪽 결과를 보존하고 overall `partial`, 양쪽 실패는 `error`다.
 - subprocess TimeoutExpired, 파일 미설치, nonzero 종료, JSON 오류/내부 error, 필수 Receiver 누락을 처리한다. null을 임의의 0으로 바꾸지 않는다.
 - TCP/UDP 모두 `end.sum_received`의 receiver Mbps를 저장한다. UDP legacy sum/Sender fallback은 없다. UDP jitter/loss 누락은 null/partial로 보존한다.
+- TCP의 sum_received.sender가 forward Client에서도 true인 3.20 원본 의미를 반영했다. Sender/Receiver는 flag가 아닌 summary 키로 구분하며, 이 경우의 regression test와 실제 Client 측정 성공을 확인했다.
 - Sender/Receiver, retransmission, duration, packet counters는 내부 결과에만 유지한다. Server로는 기존 Schema 1.0 throughput 네 필드만 전송한다. API/Rule/Health Score 정책 변경 없음.
 - 기본 profile은 host null / enabled false다. 별도 `config.iperf-smoke.yaml`도 enabled false이고 `--with-throughput`으로 일회성 opt-in 한다. TCP 최대 5 Mbps, UDP 최대 2 Mbps, 각 기본 3초/최대 5초, 1 stream, connect 2초/process 기본 15초를 적용한다.
 - literal IPv4 allowlist/port/duration/finite bitrate/bool 설정을 검증한다. Raw packet, Cookie, 사용자 browsing 기록 또는 원시 stdout/stderr를 저장/업로드하지 않는다.
 
-### 21.3 테스트 및 실제 결과 구분
+### 21.3 테스트 및 실제 결과
 
-- 기존 13개 + 신규 36개 = **49/49 PASS**, `git diff --check` 통과. 신규 테스트는 parser, sender/receiver, 누락, 두 방향 부분 성공, timeout, JSON/자료형, host/설정 검증, 기존 네 필드 upload, 순차 실행 및 일회성 활성화 정책을 확인한다.
-- 실측 TCP/UDP는 **미실행**이다. Target 5/2 Mbps는 요청 설정이며 실제 Sender/Receiver 결과로 기록하지 않았다.
-- 신규 Measurement ID 없음, POST 0회. Server 저장/Rule/AI/v1.1/History/Dashboard의 새 결과는 미검증이다. 기존 ID 21~41 원본 변경/수정 요청 없음.
+- 기존 13개 + 신규 37개 = **50/50 PASS**, `git diff --check` 통과. 자동 테스트는 fixture/mock이며 아래는 실제 허가된 SERVER-B 측정 결과다.
+- 단독 Smoke TCP → UDP 각 3초 1회 성공 후 전체 진단을 정확히 1회 실행했다. 무제한 시험/성능 시험 재시도/동시 실행은 없었다. 모든 iperf 종료 코드는 0이고 status ok다.
+
+| 실행 | TCP Target / Sender / Receiver Mbps | TCP Retransmits | UDP Target / Receiver Mbps | UDP Jitter ms | UDP Lost / Receiver packets / Sender packets | UDP Loss |
+|---|---|---:|---|---:|---|---:|
+| 단독 Smoke | 5 / 5.239 / 5.235 | 0 | 2 / 1.999 | 0.206698 | 0 / 518 / 519 | 0% |
+| 신규 ID 42 | 5 / 5.240 / 5.236 | 0 | 2 / 2.002 | 0.410180 | 0 / 519 / 519 | 0% |
+
+짧은 capped 결과는 최대 링크 capacity가 아니다. 목표보다 조금 높은 TCP/UDP 실제 값도 그대로 보존했고 reported UDP loss를 counter 차이로 임의 재계산하지 않았다. jitter 원본 precision, 각 measured duration은 증거 JSON에 보존했다.
+
+- 신규 **Measurement ID 42**, timestamp `2026-10-08T16:09:54.300488+00:00` (2026-10-09 01:09:54.300488 KST). Agent ID/hostname/interface/capabilities 등록 HTTP 200.
+- 일반 지표: Gateway RTT 2.494 ms/Loss 0%, Internet RTT 2.875 ms/Loss 0%, DNS System 64/Google 61/Cloudflare null ms, traceroute 12 hops, HTTP TTFB 194.935/Total 195.070 ms, TShark 27 packets/재전송 0/duplicate ACK 1. dns만 partial, 나머지 Collector 및 iperf3는 ok.
+- Measurement POST **HTTP 200**, 1회, **53.342초**, timeout/재전송 없음. 네 throughput 값은 `5.236`, `2.002`, `0.4101799845633257`, `0.0`이고 Server 조회와 모두 일치했다.
+- DNS 보조 query_success만 기존 Server 계약의 제외 필드로 구분했으며 계약 내 전체 metrics/network/target_profile/collector_status가 일치했다. 새 필드 추가/Schema 변경 없음.
+- 전체 Agent 행 수 32→33, agent_id+timestamp 일치 행 1건. 사전/사후 기존 ID 21~41 API 반환값 hash가 전부 동일했다. PostgreSQL 직접 접속 없이 POST+GET으로 저장을 검증했다.
+- Queue 0→1→0. 증거 보존 및 성공 저장 확인 후 성공 item만 제거했다. 기존 ID 21~41 수정/삭제/Backfill 요청 없음.
+- Rule Diagnosis HTTP 200, severity normal, findings/triggered_rules 빈 목록. AI available=true, severity normal, confidence MEDIUM, 모델 qwen3.5:4b-q4_K_M, error null. AI measured_facts에 새 throughput 네 값도 포함됐다.
+- 첫 POST 응답에 `health-score-v1.1`, measurement_id=42, created_at `2026-10-08T16:10:24.822004Z`가 포함되어 자동 생성을 확인했다. Overall 100/normal, coverage 0.95, guard 없음, quality low_confidence. 기존 다섯 Category 점수는 모두 100이다.
+- TCP quality는 TShark sample_size=27/low_sample=true이며 iperf 수집 성공과 별개다. DNS coverage 0.6667/partial도 유지했다. 현재 Score evidence/weights에 throughput 전용 항목은 없으며 이번 Rule은 해당 finding을 반환하지 않았다. 모든 Rule 정책 소스를 조사했다고 주장하지 않는다.
+- History HTTP 200 및 ID 42 포함, Dashboard 루트 HTTP 200. 브라우저 직접 렌더링은 미검증이다. Rule/Score 정책을 변경하지 않았다.
 - 상세 기록: [IPERF3_AGENT_INTEGRATION.md](IPERF3_AGENT_INTEGRATION.md).
 
-### 21.4 현재 판정 및 재개 조건
+### 21.4 복구 및 최종 판정
 
-**구현 및 자동 테스트 PASS / 전체 통합 WARNING(보류).** 시간 동기화를 정상화할 수 있는 승인/환경 변경 후 제한된 protocol Smoke Test부터 재개해야 한다. 수동 시험 중에도 timer disabled와 netem 미적용을 유지하며, 신규 저장을 확인하기 전 무조건 Queue 재전송하지 않는다. 무제한 TCP 시험, 새 Rule/Score, 과거 Backfill은 이번 범위에 포함하지 않았다.
+**TCP/UDP Collector·제한된 실측·기존 Schema 저장·Rule/AI/v1.1 API 통합 PASS / 운영 WARNING.** 검증 종료 후 임시 NTP 소스를 삭제하고 chrony를 재시작해 noselect 런타임 변경도 복원했다. 설정 파일 3개의 hash는 원본과 동일하며 현재 원래 NTS 환경에서 다시 Not synchronised다. NTS 영구 복구, DNS 결측 및 TShark 저표본은 남은 이슈다.
 
-종료 점검에서 기존 4종 실험 및 ID 41 원본 hash 동일, 기존 REPORT 본문 보존, Agent ID 유지, pending 0, timer disabled/inactive, qdisc noqueue, iperf3 프로세스 없음과 변경 파일의 API Key 미노출을 확인했다. 인증 환경파일 권한은 600이며 시간 상태는 여전히 Not synchronised다.
+종료 점검: 기존 4종 실험 및 ID 41 원본 hash 동일, 기존 REPORT 1~20절 보존, Agent ID 유지, pending 0, timer disabled/inactive, qdisc noqueue, iperf3 프로세스 없음. production host null/enabled false, 인증 환경파일 600 유지. API Key 및 raw payload/cookie/개인정보 필드 미노출을 검사했다. 증거 파일은 `data/validation/iperf3_integration_2026-10-09_{smoke,measurement,server_checks,final_checks}.json` (각 600)에 보존했다.
