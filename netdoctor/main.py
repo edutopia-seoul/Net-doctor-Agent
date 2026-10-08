@@ -1,5 +1,6 @@
 import argparse
 import json
+import subprocess
 import sys
 import uuid
 from datetime import datetime, timezone
@@ -67,6 +68,14 @@ def diagnose(config, identity, info=None, output=True):
                 measurement["collector_status"].append({"name": name, "status": "skipped", "message": "not configured"})
                 return
             value = callback()
+            if name == "iperf3":
+                measurement["metrics"][field] = value.metrics
+                measurement["collector_status"].append(
+                    {"name": name, "status": value.status, "message": value.message})
+                if output:
+                    detail = f" ({value.message})" if value.message else ""
+                    print(f"{name}: {value.status.upper()}{detail}", flush=True)
+                return value
             if field:
                 measurement["metrics"][field] = value
             partial = name == "dns" and not all(value.get("query_success", {}).values())
@@ -75,6 +84,12 @@ def diagnose(config, identity, info=None, output=True):
             if output:
                 print(f"{name}: OK", flush=True)
             return value
+        except subprocess.TimeoutExpired:
+            message = "collector process timed out"
+            measurement["collector_status"].append({"name": name, "status": "error", "message": message})
+            if output:
+                print(f"{name}: ERROR ({message})", flush=True)
+            return None
         except (OSError, ValueError, RuntimeError, TimeoutError) as exc:
             message = str(exc)[:240]
             measurement["collector_status"].append({"name": name, "status": "error", "message": message})
@@ -96,8 +111,14 @@ def diagnose(config, identity, info=None, output=True):
     attempt("http", lambda: http.collect(config["http_url"], config["timeout_seconds"]), "http")
     attempt("tshark", lambda: tcp.collect(measurement["network"]["default_interface"],
                                           config["http_url"], config["tshark_duration_seconds"]), "tcp")
-    attempt("iperf3", lambda: throughput.collect(config["iperf_host"], config["iperf_port"]),
-            "throughput", skipped=not bool(config["iperf_host"]))
+    attempt("iperf3", lambda: throughput.collect_result(
+        config["iperf_host"], config["iperf_port"],
+        tcp_duration=config.get("iperf_tcp_duration", 3),
+        tcp_bitrate_mbps=config.get("iperf_tcp_bitrate_mbps", 5),
+        udp_duration=config.get("iperf_udp_duration", 3),
+        udp_bitrate_mbps=config.get("iperf_udp_bitrate_mbps", 2),
+        allowed_hosts=config.get("iperf_allowed_hosts", throughput.ALLOWED_HOSTS)),
+        "throughput", skipped=not config.get("iperf_enabled", False) or not config["iperf_host"])
     return measurement
 
 
@@ -133,8 +154,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="netdoctor-agent")
     parser.add_argument("command", choices=("info", "diagnose", "upload", "status"))
     parser.add_argument("--config", help="flat YAML config path")
+    parser.add_argument("--with-throughput", action="store_true",
+                        help="opt in to bounded TCP/UDP tests for this diagnosis only")
     args = parser.parse_args(argv)
+    if args.with_throughput and args.command != "diagnose":
+        parser.error("--with-throughput requires diagnose")
     config = load(args.config)
+    if args.with_throughput:
+        config["iperf_enabled"] = True
     identity = agent_id(config)
     if args.command == "status":
         pending = len(list((config["data_dir"] / "pending").glob("*.json")))

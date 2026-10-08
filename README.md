@@ -79,7 +79,11 @@ During a short capture the Agent uses BPF `tcp and host <configured diagnostic I
 
 ## iperf3
 
-Leave `iperf_host: null` unless a designated iperf3 server is ready. On the server run `iperf3 -s -p 5201`, permit TCP/UDP port 5201, and set `iperf_host` (and optional `iperf_port`) in `config.yaml`. The Agent runs a 3-second TCP test and a 3-second UDP test at 10 Mbit/s. A localhost loopback test validates the parser and execution, but its TCP throughput is not a physical link speed.
+Throughput tests are disabled by default (`iperf_enabled: false`, `iperf_host: null`). A configured host alone does not enable them. The separate `config.iperf-smoke.yaml` profile selects authorized SERVER-B while staying disabled. After confirming NORMAL netem state, time synchronization, server readiness, and no pending items, invoke `python3 -m netdoctor.main diagnose --config config.iperf-smoke.yaml --with-throughput`. Leave the production throughput settings and timer disabled during integration. Credentials still come from the existing process environment; do not put them in the test config.
+
+Only explicitly allowlisted literal IPv4 hosts are accepted (`iperf_allowed_hosts`, comma-separated; default `192.168.0.201`). Port must be 1–65535. `iperf_tcp_duration` and `iperf_udp_duration` accept 1–5 seconds (default 3). TCP is capped by `iperf_tcp_bitrate_mbps` (default/max 5), and UDP by `iperf_udp_bitrate_mbps` (default/max 2). Zero, negative, non-finite, or excessive rates are rejected. Both use one forward stream and run sequentially after ordinary collectors. Connect timeout is 2 seconds; each process timeout is its duration plus 12 seconds. These are low-load connectivity checks, **not maximum network capacity tests**.
+
+The server needs a persistent iperf3 listener and Agent-scoped TCP/UDP 5201 access. UDP also uses a TCP control connection. TCP and UDP are parsed independently, and receiver `end.sum_received` drives the four existing Schema 1.0 fields. UDP never falls back to legacy `end.sum` or sender throughput. Missing jitter/loss remains `null` with `partial` status. A failed protocol does not discard the other's successful result; both failed becomes `error`, and an unconfigured/disabled test is `skipped`. Internal sender, retransmission, duration, and packet counters are not added to the upload Schema. No raw packet payload is stored.
 
 ## systemd
 

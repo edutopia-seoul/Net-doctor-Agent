@@ -1,1 +1,1 @@
-{"end":{"sum_received":{"bits_per_second":98765432}}}
+{"end":{"sum_sent":{"sender":true,"bits_per_second":100000000,"seconds":3.001,"retransmits":2},"sum_received":{"sender":false,"bits_per_second":98765432,"seconds":3.02}}}

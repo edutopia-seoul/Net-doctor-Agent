@@ -1,12 +1,17 @@
 import os
 from pathlib import Path
 
+from netdoctor.collectors.throughput import validate_settings
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULTS = {
     "internet_host": "1.1.1.1", "dns_domain": "example.com",
     "http_url": "https://example.com", "iperf_host": None,
     "iperf_port": 5201, "ping_count": 10, "traceroute_max_hops": 12,
     "tshark_duration_seconds": 5, "timeout_seconds": 15,
+    "iperf_enabled": False, "iperf_allowed_hosts": "192.168.0.201",
+    "iperf_tcp_duration": 3, "iperf_tcp_bitrate_mbps": 5.0,
+    "iperf_udp_duration": 3, "iperf_udp_bitrate_mbps": 2.0,
 }
 
 
@@ -26,10 +31,21 @@ def load(path=None):
                 raise ValueError(f"Unknown config key: {key}")
             if value.lower() in ("null", "none", ""):
                 result[key] = None
+            elif isinstance(DEFAULTS[key], bool):
+                if value.lower() not in ("true", "false"):
+                    raise ValueError(f"{key} must be true or false")
+                result[key] = value.lower() == "true"
             elif isinstance(DEFAULTS[key], int):
                 result[key] = int(value)
+            elif isinstance(DEFAULTS[key], float):
+                result[key] = float(value)
             else:
                 result[key] = value.strip("\"'")
+    if not isinstance(result["iperf_enabled"], bool):
+        raise ValueError("iperf_enabled must be true or false")
+    validate_settings(result["iperf_host"], result["iperf_port"], result["iperf_tcp_duration"],
+                      result["iperf_tcp_bitrate_mbps"], result["iperf_udp_duration"],
+                      result["iperf_udp_bitrate_mbps"], result["iperf_allowed_hosts"])
     result["server_url"] = os.environ.get("NETDOCTOR_SERVER_URL", "").rstrip("/")
     result["api_key"] = os.environ.get("NETDOCTOR_API_KEY", "")
     result["data_dir"] = Path(os.environ.get("NETDOCTOR_DATA_DIR", ROOT / "data"))

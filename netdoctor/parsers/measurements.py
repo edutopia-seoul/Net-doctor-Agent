@@ -1,4 +1,5 @@
 import json
+import math
 import re
 import statistics
 
@@ -73,19 +74,96 @@ def parse_tshark(text):
             "duplicate_ack": count(2), "rst": count(3), "zero_window": count(4)}
 
 
-def parse_iperf3_tcp(text):
-    data = json.loads(text)
+def _iperf_end(text):
+    def reject_constant(_value):
+        raise ValueError("non-finite iperf3 JSON number")
+    data = json.loads(text, parse_constant=reject_constant)
+    if not isinstance(data, dict):
+        raise ValueError("iperf3 result must be an object")
     if data.get("error"):
-        raise ValueError(data["error"])
-    bits = data.get("end", {}).get("sum_received", {}).get("bits_per_second")
+        # Do not put arbitrary raw tool output in logs or Measurement JSON.
+        raise ValueError("iperf3 reported an error")
+    end = data.get("end")
+    if not isinstance(end, dict):
+        raise ValueError("iperf3 end summary missing")
+    return end
+
+
+def _iperf_summary(end, key, sender):
+    summary = end.get(key)
+    if not isinstance(summary, dict):
+        raise ValueError(f"iperf3 {key} missing")
+    if "sender" in summary and summary["sender"] is not sender:
+        raise ValueError(f"iperf3 {key} role mismatch")
+    return summary
+
+
+def _iperf_number(summary, key, required=False, integer=False, maximum=None):
+    value = summary.get(key)
+    if value is None:
+        if required:
+            raise ValueError(f"iperf3 {key} missing")
+        return None
+    try:
+        finite = isinstance(value, (int, float)) and math.isfinite(value)
+    except OverflowError:
+        finite = False
+    if (isinstance(value, bool) or not finite or value < 0
+            or (integer and not isinstance(value, int))
+            or (maximum is not None and value > maximum)):
+        raise ValueError(f"invalid iperf3 {key}")
+    if key == "seconds" and value == 0:
+        raise ValueError("invalid iperf3 seconds")
+    return value
+
+
+def _iperf_mbps(summary, required=False):
+    bits = _iperf_number(summary, "bits_per_second", required=required)
     return round(bits / 1_000_000, 3) if bits is not None else None
 
 
+def parse_iperf3_tcp_result(text):
+    """Internal detail; only receiver Mbps is projected into Schema 1.0."""
+    end = _iperf_end(text)
+    received = _iperf_summary(end, "sum_received", sender=False)
+    sent = end.get("sum_sent", {})
+    if not isinstance(sent, dict):
+        raise ValueError("invalid iperf3 sum_sent")
+    if sent and "sender" in sent and sent["sender"] is not True:
+        raise ValueError("iperf3 sum_sent role mismatch")
+    return {"receiver_mbps": _iperf_mbps(received, required=True),
+            "sender_mbps": _iperf_mbps(sent),
+            "retransmissions": _iperf_number(sent, "retransmits", integer=True),
+            "sender_duration_s": _iperf_number(sent, "seconds"),
+            "receiver_duration_s": _iperf_number(received, "seconds")}
+
+
+def parse_iperf3_udp_result(text):
+    """No legacy sum/sender fallback: UDP throughput must be receiver-derived."""
+    end = _iperf_end(text)
+    received = _iperf_summary(end, "sum_received", sender=False)
+    sent = end.get("sum_sent", {})
+    if not isinstance(sent, dict):
+        raise ValueError("invalid iperf3 sum_sent")
+    if sent and "sender" in sent and sent["sender"] is not True:
+        raise ValueError("iperf3 sum_sent role mismatch")
+    return {"receiver_mbps": _iperf_mbps(received, required=True),
+            "sender_mbps": _iperf_mbps(sent),
+            "jitter_ms": _iperf_number(received, "jitter_ms"),
+            "lost_packets": _iperf_number(received, "lost_packets", integer=True),
+            "receiver_packets": _iperf_number(received, "packets", integer=True),
+            "sender_packets": _iperf_number(sent, "packets", integer=True),
+            "loss_pct": _iperf_number(received, "lost_percent", maximum=100),
+            "sender_duration_s": _iperf_number(sent, "seconds"),
+            "receiver_duration_s": _iperf_number(received, "seconds"),
+            "summary_source": "end.sum_received"}
+
+
+def parse_iperf3_tcp(text):
+    return parse_iperf3_tcp_result(text)["receiver_mbps"]
+
+
 def parse_iperf3_udp(text):
-    data = json.loads(text)
-    if data.get("error"):
-        raise ValueError(data["error"])
-    summary = data.get("end", {}).get("sum", {})
-    bits = summary.get("bits_per_second")
-    return {"udp_mbps": round(bits / 1_000_000, 3) if bits is not None else None,
-            "udp_jitter_ms": summary.get("jitter_ms"), "udp_loss_pct": summary.get("lost_percent")}
+    result = parse_iperf3_udp_result(text)
+    return {"udp_mbps": result["receiver_mbps"], "udp_jitter_ms": result["jitter_ms"],
+            "udp_loss_pct": result["loss_pct"]}
