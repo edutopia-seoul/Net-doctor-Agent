@@ -24,6 +24,15 @@ def process(payload, code=0):
 
 
 class IperfParserTests(unittest.TestCase):
+    def test_tcp_sender_flag_is_reporting_context(self):
+        for flag in (True, False):
+            data = copy.deepcopy(TCP)
+            data["end"]["sum_sent"]["sender"] = flag
+            data["end"]["sum_received"]["sender"] = flag
+            result = parse_iperf3_tcp_result(json.dumps(data))
+            self.assertEqual(result["receiver_mbps"], 98.765)
+            self.assertEqual(result["sender_mbps"], 100)
+
     def test_tcp_sender_receiver_and_retransmission(self):
         result = parse_iperf3_tcp_result(json.dumps(TCP))
         self.assertEqual(result["sender_mbps"], 100)

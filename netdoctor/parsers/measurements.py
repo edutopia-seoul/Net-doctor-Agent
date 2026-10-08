@@ -89,12 +89,15 @@ def _iperf_end(text):
     return end
 
 
-def _iperf_summary(end, key, sender):
+def _iperf_summary(end, key, sender=None):
     summary = end.get(key)
     if not isinstance(summary, dict):
         raise ValueError(f"iperf3 {key} missing")
-    if "sender" in summary and summary["sender"] is not sender:
-        raise ValueError(f"iperf3 {key} role mismatch")
+    if "sender" in summary:
+        if not isinstance(summary["sender"], bool):
+            raise ValueError(f"invalid iperf3 {key} sender flag")
+        if sender is not None and summary["sender"] is not sender:
+            raise ValueError(f"iperf3 {key} role mismatch")
     return summary
 
 
@@ -125,12 +128,14 @@ def _iperf_mbps(summary, required=False):
 def parse_iperf3_tcp_result(text):
     """Internal detail; only receiver Mbps is projected into Schema 1.0."""
     end = _iperf_end(text)
-    received = _iperf_summary(end, "sum_received", sender=False)
+    # TCP sender flags describe the reporting endpoint, not the summary key.
+    # A forward client has sender=true in BOTH sum_sent and sum_received.
+    received = _iperf_summary(end, "sum_received")
     sent = end.get("sum_sent", {})
     if not isinstance(sent, dict):
         raise ValueError("invalid iperf3 sum_sent")
-    if sent and "sender" in sent and sent["sender"] is not True:
-        raise ValueError("iperf3 sum_sent role mismatch")
+    if "sender" in sent and not isinstance(sent["sender"], bool):
+        raise ValueError("invalid iperf3 sum_sent sender flag")
     return {"receiver_mbps": _iperf_mbps(received, required=True),
             "sender_mbps": _iperf_mbps(sent),
             "retransmissions": _iperf_number(sent, "retransmits", integer=True),
