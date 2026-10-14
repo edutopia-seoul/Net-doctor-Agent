@@ -61,20 +61,23 @@ def diagnose(config, identity, info=None, output=True):
                            ("internet_host", "dns_domain", "http_url", "iperf_host")},
         "network": {"default_interface": None, "local_ip": None, "gateway": None, "dns_servers": []},
         "metrics": empty_metrics(), "collector_status": []}
+    measurement["target_profile"]["iperf_port"] = config["iperf_port"]
 
     def attempt(name, callback, field=None, skipped=False):
         try:
             if skipped:
+                if name == "iperf3":
+                    measurement["metrics"][field] = throughput.skipped_result().measurement_metrics
                 measurement["collector_status"].append({"name": name, "status": "skipped", "message": "not configured"})
                 return
             value = callback()
             if name == "iperf3":
-                measurement["metrics"][field] = value.metrics
+                measurement["metrics"][field] = value.measurement_metrics
                 measurement["collector_status"].append(
-                    {"name": name, "status": value.status, "message": value.message})
+                    {"name": name, "status": value.measurement_status, "message": value.message})
                 if output:
                     detail = f" ({value.message})" if value.message else ""
-                    print(f"{name}: {value.status.upper()}{detail}", flush=True)
+                    print(f"{name}: {value.measurement_status.upper()}{detail}", flush=True)
                 return value
             if field:
                 measurement["metrics"][field] = value

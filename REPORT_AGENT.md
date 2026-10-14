@@ -603,3 +603,21 @@ Cloudflare DNS 결측은 Coverage와 Data Quality에 반영됐다. 각 Category 
 **TCP/UDP Collector·제한된 실측·기존 Schema 저장·Rule/AI/v1.1 API 통합 PASS / 운영 WARNING.** 검증 종료 후 임시 NTP 소스를 삭제하고 chrony를 재시작해 noselect 런타임 변경도 복원했다. 설정 파일 3개의 hash는 원본과 동일하며 현재 원래 NTS 환경에서 다시 Not synchronised다. NTS 영구 복구, DNS 결측 및 TShark 저표본은 남은 이슈다.
 
 종료 점검: 기존 4종 실험 및 ID 41 원본 hash 동일, 기존 REPORT 1~20절 보존, Agent ID 유지, pending 0, timer disabled/inactive, qdisc noqueue, iperf3 프로세스 없음. production host null/enabled false, 인증 환경파일 600 유지. API Key 및 raw payload/cookie/개인정보 필드 미노출을 검사했다. 증거 파일은 `data/validation/iperf3_integration_2026-10-09_{smoke,measurement,server_checks,final_checks}.json` (각 600)에 보존했다.
+
+## 22. TCP/UDP 상세 Measurement 계약 연동 (2026-10-14)
+
+### 22.1 계약 확인 및 구현
+
+전달 계약 `TCP_UDP_API_CONTRACT.md` 전체/참조 Fixture와 배포 OpenAPI 0.2.1을 대조했다. Schema 1.0 유지, `iperf-summary-v1`의 정확한 throughput 27필드와 `target_profile.iperf_port`를 적용했다. TCP/UDP의 원문 metadata와 실제 receiver duration, sender/receiver, retransmits/count를 구분한다. UDP loss 분모는 3.20 단일 stream/omit=0의 sender packets 우선이며 receiver counter를 별도 유지한다. legacy receiver alias는 동일 변수에서 복사하고 불필요한 3자리 반올림을 제거했다. 과거 수치/파일 재계산은 없다.
+
+내부 부분 성공과 서버 계약 상태를 구분하여 timeout/optional/skipped를 정확히 표현한다. 실패 protocol의 실측은 null, 다른 성공 protocol은 보존한다. 기본 disabled와 허가 host/제한 bitrate/순차 실행은 그대로다. 새 Rule/AI/Health Score/자동 실행 정책을 구현하지 않았다.
+
+### 22.2 테스트 및 사전 상태
+
+Feature branch `feature/tcp-udp-detail-contract`, 기준 `3d98b1d`. 기존 50개 테스트 목적을 유지하며 확장 payload/precision assertion을 갱신했고, 신규 계약 테스트 30개를 추가했다. **80/80 PASS**, diff check PASS. 가상 Fixture는 운영 POST에 사용하지 않는다.
+
+시간 synchronized=yes/Leap Normal, timer disabled/inactive, netem noqueue, pending0, Backend200, TCP5201 정상. 기존 ID21~42 22개/로컬 원본107개 hash를 사전 기록했다. API Key는 존재만 확인하고 값은 출력/저장하지 않는다.
+
+### 22.3 실제 검증 진행 상태
+
+구현·오프라인 테스트 완료. 실제 신규 데이터 1건의 POST/GET 저장 비교와 Rule/AI/v1.1/History/Dashboard API, 사후 원본 보호 검증은 다음 단계에서 진행한다. 세부 문서: [TCP_UDP_SCHEMA_INTEGRATION.md](TCP_UDP_SCHEMA_INTEGRATION.md).

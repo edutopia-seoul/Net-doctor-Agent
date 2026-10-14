@@ -30,13 +30,13 @@ class IperfParserTests(unittest.TestCase):
             data["end"]["sum_sent"]["sender"] = flag
             data["end"]["sum_received"]["sender"] = flag
             result = parse_iperf3_tcp_result(json.dumps(data))
-            self.assertEqual(result["receiver_mbps"], 98.765)
+            self.assertEqual(result["receiver_mbps"], 98.765432)
             self.assertEqual(result["sender_mbps"], 100)
 
     def test_tcp_sender_receiver_and_retransmission(self):
         result = parse_iperf3_tcp_result(json.dumps(TCP))
         self.assertEqual(result["sender_mbps"], 100)
-        self.assertEqual(result["receiver_mbps"], 98.765)
+        self.assertEqual(result["receiver_mbps"], 98.765432)
         self.assertEqual(result["retransmissions"], 2)
         self.assertEqual(result["receiver_duration_s"], 3.02)
 
@@ -123,7 +123,7 @@ class IperfCollectorTests(unittest.TestCase):
         with patch.object(throughput, "run", side_effect=[process(TCP), process({}, 1)]):
             result = throughput.collect_result(HOST)
         self.assertEqual(result.status, "partial")
-        self.assertEqual(result.metrics["tcp_mbps"], 98.765)
+        self.assertEqual(result.metrics["tcp_mbps"], 98.765432)
         self.assertIsNone(result.metrics["udp_mbps"])
         self.assertIsNone(result.metrics["udp_jitter_ms"])
         self.assertIsNone(result.metrics["udp_loss_pct"])
@@ -269,12 +269,13 @@ class IperfMeasurementTests(unittest.TestCase):
             measurement = main.diagnose(config, "test-agent", info, output=False)
         return measurement, call
 
-    def test_existing_schema_projection_only(self):
+    def test_existing_schema_projection_with_optional_contract(self):
         with patch.object(throughput, "run", side_effect=[process(TCP), process(UDP)]):
             result = throughput.collect_result(HOST)
         measurement, _ = self.diagnose(result)
         self.assertEqual(measurement["schema_version"], "1.0")
-        self.assertEqual(set(measurement["metrics"]["throughput"]), set(throughput.EMPTY))
+        self.assertEqual(set(measurement["metrics"]["throughput"]), set(result.measurement_metrics))
+        self.assertEqual({key: measurement["metrics"]["throughput"][key] for key in throughput.EMPTY}, result.metrics)
         self.assertNotIn("retransmissions", measurement["metrics"]["throughput"])
         self.assertNotIn("tcp", measurement["metrics"]["throughput"])
         self.assertEqual(measurement["collector_status"][-1]["status"], "ok")
@@ -283,13 +284,13 @@ class IperfMeasurementTests(unittest.TestCase):
         with patch.object(throughput, "run", side_effect=[process(TCP), process({}, 1)]):
             result = throughput.collect_result(HOST)
         measurement, _ = self.diagnose(result)
-        self.assertEqual(measurement["metrics"]["throughput"]["tcp_mbps"], 98.765)
+        self.assertEqual(measurement["metrics"]["throughput"]["tcp_mbps"], 98.765432)
         self.assertEqual(measurement["collector_status"][-1]["status"], "partial")
 
     def test_default_disabled_even_with_host(self):
         measurement, call = self.diagnose(None, enabled=False)
         call.assert_not_called()
-        self.assertEqual(measurement["metrics"]["throughput"], throughput.EMPTY)
+        self.assertEqual(measurement["metrics"]["throughput"], throughput.skipped_result().measurement_metrics)
         self.assertEqual(measurement["collector_status"][-1]["status"], "skipped")
 
     def test_general_collector_timeout_no_longer_crashes_diagnose(self):
@@ -303,9 +304,9 @@ class IperfMeasurementTests(unittest.TestCase):
             measurement = main.diagnose(config, "test", info, output=False)
         self.assertIn({"name": "internet_ping", "status": "error", "message": "collector process timed out"},
                       measurement["collector_status"])
-        self.assertEqual(measurement["metrics"]["throughput"], throughput.EMPTY)
+        self.assertEqual(measurement["metrics"]["throughput"], throughput.skipped_result().measurement_metrics)
 
-    def test_actual_upload_json_has_only_four_throughput_fields(self):
+    def test_actual_upload_json_preserves_four_legacy_throughput_fields(self):
         with patch.object(throughput, "run", side_effect=[process(TCP), process(UDP)]):
             result = throughput.collect_result(HOST)
         measurement, _ = self.diagnose(result)
@@ -314,8 +315,8 @@ class IperfMeasurementTests(unittest.TestCase):
             request.return_value.__enter__.return_value.status = 200
             self.assertEqual(main.client.upload(config, measurement), 200)
         sent = json.loads(request.call_args.args[0].data)
-        self.assertEqual(sent["metrics"]["throughput"], result.metrics)
-        self.assertEqual(set(sent["metrics"]["throughput"]), set(throughput.EMPTY))
+        self.assertEqual(sent["metrics"]["throughput"], result.measurement_metrics)
+        self.assertEqual({key: sent["metrics"]["throughput"][key] for key in throughput.EMPTY}, result.metrics)
 
     def test_all_regular_collectors_finish_before_iperf(self):
         order = []

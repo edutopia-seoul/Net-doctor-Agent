@@ -115,18 +115,42 @@ def _iperf_number(summary, key, required=False, integer=False, maximum=None):
             or (integer and not isinstance(value, int))
             or (maximum is not None and value > maximum)):
         raise ValueError(f"invalid iperf3 {key}")
-    if key == "seconds" and value == 0:
-        raise ValueError("invalid iperf3 seconds")
+    if key in ("seconds", "duration") and value == 0:
+        raise ValueError(f"invalid iperf3 {key}")
     return value
 
 
 def _iperf_mbps(summary, required=False):
     bits = _iperf_number(summary, "bits_per_second", required=required)
-    return round(bits / 1_000_000, 3) if bits is not None else None
+    return bits / 1_000_000 if bits is not None else None
+
+
+def _iperf_metadata(text):
+    """Optional settings are taken from Client JSON, never guessed as measurements."""
+    start = json.loads(text).get("start", {})
+    if not isinstance(start, dict):
+        raise ValueError("invalid iperf3 start")
+    test = start.get("test_start", {})
+    if not isinstance(test, dict):
+        raise ValueError("invalid iperf3 test_start")
+    version = start.get("version")
+    if version is not None and (not isinstance(version, str) or not 1 <= len(version) <= 128):
+        raise ValueError("invalid iperf3 client version")
+    target = _iperf_number(test, "target_bitrate")
+    streams = _iperf_number(test, "num_streams", integer=True)
+    datagram = _iperf_number(test, "blksize", integer=True)
+    if streams == 0 or datagram == 0:
+        raise ValueError("invalid iperf3 stream count or block size")
+    # Reverse/bidirectional/omit profiles need a separately verified contract.
+    if any(test.get(key, 0) != 0 for key in ("reverse", "bidir", "omit")):
+        raise ValueError("unsupported iperf3 direction or omit profile")
+    return {"target_mbps": target / 1_000_000 if target else None,
+            "requested_duration_s": _iperf_number(test, "duration"),
+            "streams": streams, "datagram_bytes": datagram, "iperf_version": version}
 
 
 def parse_iperf3_tcp_result(text):
-    """Internal detail; only receiver Mbps is projected into Schema 1.0."""
+    """Sender and receiver summaries remain separate, including measured duration."""
     end = _iperf_end(text)
     # TCP sender flags describe the reporting endpoint, not the summary key.
     # A forward client has sender=true in BOTH sum_sent and sum_received.
@@ -136,7 +160,7 @@ def parse_iperf3_tcp_result(text):
         raise ValueError("invalid iperf3 sum_sent")
     if "sender" in sent and not isinstance(sent["sender"], bool):
         raise ValueError("invalid iperf3 sum_sent sender flag")
-    return {"receiver_mbps": _iperf_mbps(received, required=True),
+    return {**_iperf_metadata(text), "receiver_mbps": _iperf_mbps(received, required=True),
             "sender_mbps": _iperf_mbps(sent),
             "retransmissions": _iperf_number(sent, "retransmits", integer=True),
             "sender_duration_s": _iperf_number(sent, "seconds"),
@@ -152,7 +176,7 @@ def parse_iperf3_udp_result(text):
         raise ValueError("invalid iperf3 sum_sent")
     if sent and "sender" in sent and sent["sender"] is not True:
         raise ValueError("iperf3 sum_sent role mismatch")
-    return {"receiver_mbps": _iperf_mbps(received, required=True),
+    result = {**_iperf_metadata(text), "receiver_mbps": _iperf_mbps(received, required=True),
             "sender_mbps": _iperf_mbps(sent),
             "jitter_ms": _iperf_number(received, "jitter_ms"),
             "lost_packets": _iperf_number(received, "lost_packets", integer=True),
@@ -162,6 +186,28 @@ def parse_iperf3_udp_result(text):
             "sender_duration_s": _iperf_number(sent, "seconds"),
             "receiver_duration_s": _iperf_number(received, "seconds"),
             "summary_source": "end.sum_received"}
+    # iperf3 3.20, single stream, omit=0: loss uses sender packets when positive.
+    # The receiver sequence counter is NOT a count of successfully arrived packets.
+    verified = (re.match(r"^iperf 3\.20(?:\s|$)", result["iperf_version"] or "")
+                and result["streams"] == 1)
+    total = ((result["sender_packets"] or result["receiver_packets"])
+             if verified else None)
+    if verified and total is None and result["receiver_packets"] == 0:
+        total = 0
+    warnings = []
+    if total is not None and (
+            (result["lost_packets"] is not None and result["lost_packets"] > total)
+            or (result["receiver_packets"] is not None and result["receiver_packets"] > total)
+            or (total > 0 and result["lost_packets"] is not None and result["loss_pct"] is not None
+                and abs(result["loss_pct"] - 100 * result["lost_packets"] / total) > 0.01 + 1e-12)):
+        warnings.append("UDP packet denominator inconsistent; total omitted")
+        total = None
+    if total == 0 or result["receiver_packets"] == 0:
+        result["jitter_ms"] = result["loss_pct"] = None
+        warnings.append("UDP zero packet sample; jitter and loss unavailable")
+    result["total_packets"] = total
+    result["warnings"] = warnings
+    return result
 
 
 def parse_iperf3_tcp(text):

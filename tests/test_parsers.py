@@ -65,7 +65,7 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(result["retransmission_pct"], 20)
 
     def test_iperf3(self):
-        self.assertAlmostEqual(parse_iperf3_tcp(fixture("iperf_tcp.json")), 98.765)
+        self.assertAlmostEqual(parse_iperf3_tcp(fixture("iperf_tcp.json")), 98.765432)
         self.assertEqual(parse_iperf3_udp(fixture("iperf_udp.json"))["udp_loss_pct"], 0.5)
 
     def test_empty_schema(self):

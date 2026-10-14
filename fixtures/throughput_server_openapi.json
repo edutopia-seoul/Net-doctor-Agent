@@ -1,0 +1,417 @@
+{
+  "api_version": "0.2.1",
+  "throughput": {
+    "properties": {
+      "tcp_mbps": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Mbps"
+      },
+      "udp_mbps": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Mbps"
+      },
+      "udp_jitter_ms": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Jitter Ms"
+      },
+      "udp_loss_pct": {
+        "anyOf": [
+          {
+            "type": "number",
+            "maximum": 100,
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Loss Pct"
+      },
+      "tcp_target_mbps": {
+        "anyOf": [
+          {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Target Mbps"
+      },
+      "tcp_sender_mbps": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Sender Mbps"
+      },
+      "tcp_receiver_mbps": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Receiver Mbps"
+      },
+      "tcp_retransmits": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Retransmits"
+      },
+      "tcp_requested_duration_seconds": {
+        "anyOf": [
+          {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Requested Duration Seconds"
+      },
+      "tcp_duration_seconds": {
+        "anyOf": [
+          {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Duration Seconds"
+      },
+      "tcp_streams": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Streams"
+      },
+      "tcp_test_status": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "ok",
+              "error",
+              "timeout",
+              "skipped",
+              "unknown"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Test Status"
+      },
+      "udp_target_mbps": {
+        "anyOf": [
+          {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Target Mbps"
+      },
+      "udp_sender_mbps": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Sender Mbps"
+      },
+      "udp_receiver_mbps": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Receiver Mbps"
+      },
+      "udp_lost_packets": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Lost Packets"
+      },
+      "udp_total_packets": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Total Packets"
+      },
+      "udp_receiver_packets": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Receiver Packets"
+      },
+      "udp_requested_duration_seconds": {
+        "anyOf": [
+          {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Requested Duration Seconds"
+      },
+      "udp_duration_seconds": {
+        "anyOf": [
+          {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Duration Seconds"
+      },
+      "udp_streams": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Streams"
+      },
+      "udp_datagram_bytes": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Datagram Bytes"
+      },
+      "udp_test_status": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "ok",
+              "error",
+              "timeout",
+              "skipped",
+              "unknown"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Test Status"
+      },
+      "iperf_contract_version": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "iperf-summary-v1"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Iperf Contract Version"
+      },
+      "test_direction": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "agent_to_target"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Test Direction"
+      },
+      "test_status": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "error",
+              "skipped",
+              "unknown"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Test Status"
+      },
+      "iperf_version": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Iperf Version"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "ThroughputMetrics"
+  },
+  "target_profile": {
+    "properties": {
+      "internet_host": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Internet Host"
+      },
+      "dns_domain": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Dns Domain"
+      },
+      "http_url": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Http Url"
+      },
+      "iperf_host": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Iperf Host"
+      },
+      "iperf_port": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "maximum": 65535,
+            "minimum": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Iperf Port"
+      }
+    },
+    "type": "object",
+    "title": "TargetProfile"
+  }
+}
