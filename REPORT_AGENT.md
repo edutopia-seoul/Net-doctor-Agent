@@ -620,4 +620,34 @@ Feature branch `feature/tcp-udp-detail-contract`, 기준 `3d98b1d`. 기존 50개
 
 ### 22.3 실제 검증 진행 상태
 
-구현·오프라인 테스트 완료. 실제 신규 데이터 1건의 POST/GET 저장 비교와 Rule/AI/v1.1/History/Dashboard API, 사후 원본 보호 검증은 다음 단계에서 진행한다. 세부 문서: [TCP_UDP_SCHEMA_INTEGRATION.md](TCP_UDP_SCHEMA_INTEGRATION.md).
+실제 신규 **ID43**, timestamp `2026-10-14T13:32:53.729192+00:00`(KST22:32:53.729192). 등록200, production client.upload POST200/60.966755초/1회, timeout·422·재전송 없음. TCP→UDP 각1회, 신규 진단1회만 수행했다. 운영 Fixture/예상값 전송 없음.
+
+| 항목 | TCP | UDP |
+|---|---:|---:|
+| Target Mbps | 5 | 2 |
+| Sender Mbps | 5.241903258692798 | null |
+| Receiver Mbps (=legacy alias) | 5.24022844440713 | null |
+| Requested / measured duration s | 3 / 3.001518 | 3 / null |
+| Streams | 1 | 1 |
+| Retransmits | 0 | 해당 없음 |
+| Jitter / loss | 해당 없음 | null / null |
+| Lost / denominator / receiver counter | 해당 없음 | null / null / null |
+| Status / exit | ok / 0 | error / 1 |
+
+UDP는 TCP 직후 KST22:33:21.349855에 연결 실패(`connection_failed`)했다. 실제 Receiver summary가 없으며 값을 0/목표값으로 합성하지 않았다. UDP datagram도 불명확하여 null. 공통 contract/version/direction은 iperf-summary-v1/iperf3.20/agent_to_target, aggregate 및 Collector는 partial, target port5201이다. 성공 TCP는 그대로 보존했다.
+
+### 22.4 Server 저장·진단 및 보호 확인
+
+27개 필드 전체(UDP null 포함), port, Collector 상태가 POST 및 독립 GET에서 원본과 정확히 같다. Diagnosis의 Measurement/History/Dashboard API proxy에서도 동일했다. PostgreSQL 저장값의 API round-trip을 확인했으며 직접 SQL 조회는 미실시다. 기존 DNS query_success 제외는 별도 기존 보조 필드 정책이다.
+
+Rule normal/findings없음, AI available=true/error=null/MEDIUM, v1.1은 최초 POST에 자동 저장되었으며 이후 GET200이다. Score100/normal, Coverage0.95/low_confidence, TShark30 low_sample=true, DNS System58/Google62/Cloudflare null. 신규 성능 Rule이 없어 Score100을 UDP 성공으로 해석하지 않는다. Dashboard root/proxy200, History ID43 포함; 브라우저 DOM 미검증.
+
+기존 ID21~42 22개와 원본107개 파일 hash 전부 동일. 행 수33→34/새 timestamp일치1행, Queue0→1→0. 성공 저장 및 증거 보존 확인 후 해당 성공 Queue item만 제거했다. timer disabled/inactive, netem noqueue, iperf 프로세스없음. 시간 시작/종료yes/Normal, 최종 offset0.000068084s fast/RMS0.000527705s/Reach377. 기본 config/Agent ID/chrony/Server 보호/기존 실험 데이터를 바꾸지 않았다.
+
+### 22.5 결과·남은 문제
+
+**상세 계약 구현/80개 테스트/ID43 partial 저장 및 API 일치 PASS / 전체 WARNING: UDP 실제 성공 실측 미완료.** 재확인 B서버5201/8000/3001 및 health는 정상이나 UDP 당시 서버 listen 공백/restart 여부는 B서버 journal 확인이 필요하다. 신규1건 원칙에 따라 추가 진단·iperf 반복·실패값 덮어쓰기를 하지 않았다. 다음 별도 운영 단계에서 원인 확인 후 UDP 성공 검증을 권장한다. 이번 단계 새 Rule/Health Score/AI prompt/Schema 변경 없음.
+
+구현 commit `9f235a6`. Git 작성자 미설정 문제는 기존 작성자를 commit 인자로 사용해 해결했으며 Git 설정/push/merge는 변경하지 않았다. 계약/Fixture 수신 SHA-256과 종료 SHA-256은 동일하고 송신자 제공 별도 checksum은 없었다. 전송 JSON에 API Key/packet payload/cookie/인증정보/HTTP body/방문기록이 없음을 확인했다.
+
+상세 문서: [TCP_UDP_SCHEMA_INTEGRATION.md](TCP_UDP_SCHEMA_INTEGRATION.md). 비공개 증거: `data/validation/tcp_udp_schema_2026-10-14_{baseline,measurement,server_checks,final_checks}.json`(권한600, commit 제외). 기존 실험 원본/미추적 문서 유지.
