@@ -12,6 +12,7 @@ DEFAULTS = {
     "iperf_enabled": False, "iperf_allowed_hosts": "192.168.0.201",
     "iperf_tcp_duration": 3, "iperf_tcp_bitrate_mbps": 5.0,
     "iperf_udp_duration": 3, "iperf_udp_bitrate_mbps": 2.0,
+    "tcp_probe_enabled": False,
 }
 
 
@@ -43,6 +44,8 @@ def load(path=None):
                 result[key] = value.strip("\"'")
     if not isinstance(result["iperf_enabled"], bool):
         raise ValueError("iperf_enabled must be true or false")
+    if not isinstance(result["tcp_probe_enabled"], bool):
+        raise ValueError("tcp_probe_enabled must be true or false")
     validate_settings(result["iperf_host"], result["iperf_port"], result["iperf_tcp_duration"],
                       result["iperf_tcp_bitrate_mbps"], result["iperf_udp_duration"],
                       result["iperf_udp_bitrate_mbps"], result["iperf_allowed_hosts"])

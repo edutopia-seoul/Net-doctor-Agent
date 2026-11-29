@@ -8,7 +8,7 @@ from pathlib import Path
 
 from netdoctor import __version__
 from netdoctor.api import client
-from netdoctor.collectors import dns, http, interface, ping, tcp, throughput, traceroute
+from netdoctor.collectors import dns, http, interface, ping, tcp, tcp_probe, throughput, traceroute
 from netdoctor.config import load
 from netdoctor.utils import executable
 
@@ -44,7 +44,7 @@ def empty_metrics():
     ping_fields = dict.fromkeys(("min_rtt_ms", "avg_rtt_ms", "max_rtt_ms", "packet_loss_pct", "jitter_ms"))
     return {"gateway_ping": ping_fields.copy(), "internet_ping": ping_fields.copy(),
             "dns": {"system_ms": None, "cloudflare_ms": None, "google_ms": None,
-                    "resolved_ip": None, "query_success": {}},
+                    "resolved_ip": None, "query_success": {}, "resolver_results": {}},
             "traceroute": {"hop_count": None, "latency_jump_hop": None,
                            "latency_jump_ms": None, "hops": []},
             "http": dict.fromkeys(("dns_ms", "connect_ms", "tls_ms", "ttfb_ms", "total_ms", "status_code")),
@@ -53,7 +53,7 @@ def empty_metrics():
             "throughput": throughput.EMPTY.copy()}
 
 
-def diagnose(config, identity, info=None, output=True):
+def diagnose(config, identity, info=None, output=True, *, diagnostics=None):
     measurement = {
         "schema_version": "1.0", "agent_id": identity,
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -71,6 +71,14 @@ def diagnose(config, identity, info=None, output=True):
                 measurement["collector_status"].append({"name": name, "status": "skipped", "message": "not configured"})
                 return
             value = callback()
+            if name == "tcp_controlled_probe":
+                measurement["metrics"]["tcp"]["controlled_probe"] = value
+                message = "" if value["status"] == "ok" else "controlled probe incomplete; see local diagnostics"
+                measurement["collector_status"].append(
+                    {"name": name, "status": value["status"], "message": message})
+                if output:
+                    print(f"{name}: {value['status'].upper()}", flush=True)
+                return value
             if name == "iperf3":
                 measurement["metrics"][field] = value.measurement_metrics
                 measurement["collector_status"].append(
@@ -82,10 +90,13 @@ def diagnose(config, identity, info=None, output=True):
             if field:
                 measurement["metrics"][field] = value
             partial = name == "dns" and not all(value.get("query_success", {}).values())
-            measurement["collector_status"].append({"name": name, "status": "partial" if partial else "ok",
-                                                    "message": "some resolver queries failed" if partial else ""})
+            failed = partial and not any(value.get("query_success", {}).values())
+            status = "error" if failed else "partial" if partial else "ok"
+            measurement["collector_status"].append({"name": name, "status": status,
+                                                    "message": "all resolver queries failed" if failed else
+                                                    "some resolver queries failed" if partial else ""})
             if output:
-                print(f"{name}: OK", flush=True)
+                print(f"{name}: {status.upper()}", flush=True)
             return value
         except subprocess.TimeoutExpired:
             message = "collector process timed out"
@@ -109,11 +120,18 @@ def diagnose(config, identity, info=None, output=True):
     attempt("gateway_ping", lambda: ping.collect(gateway, config["ping_count"]), "gateway_ping",
             skipped=not bool(gateway))
     attempt("internet_ping", lambda: ping.collect(config["internet_host"], config["ping_count"]), "internet_ping")
-    attempt("dns", lambda: dns.collect(config["dns_domain"]), "dns")
+    dns_options = {"diagnostics": diagnostics.setdefault("dns", {})} if diagnostics is not None else {}
+    attempt("dns", lambda: dns.collect(config["dns_domain"], **dns_options), "dns")
     attempt("traceroute", lambda: traceroute.collect(config["internet_host"], config["traceroute_max_hops"]), "traceroute")
     attempt("http", lambda: http.collect(config["http_url"], config["timeout_seconds"]), "http")
     attempt("tshark", lambda: tcp.collect(measurement["network"]["default_interface"],
                                           config["http_url"], config["tshark_duration_seconds"]), "tcp")
+    measurement["metrics"]["tcp"]["controlled_probe"] = tcp_probe.empty(
+        "error" if config.get("tcp_probe_enabled", False) else "skipped")
+    probe_options = {"diagnostics": diagnostics.setdefault("tcp_controlled_probe", {})} if diagnostics is not None else {}
+    attempt("tcp_controlled_probe", lambda: tcp_probe.collect(
+        measurement["network"]["default_interface"], config.get("server_url", "") + "/health", **probe_options),
+        skipped=not config.get("tcp_probe_enabled", False))
     attempt("iperf3", lambda: throughput.collect_result(
         config["iperf_host"], config["iperf_port"],
         tcp_duration=config.get("iperf_tcp_duration", 3),
@@ -159,12 +177,18 @@ def main(argv=None):
     parser.add_argument("--config", help="flat YAML config path")
     parser.add_argument("--with-throughput", action="store_true",
                         help="opt in to bounded TCP/UDP tests for this diagnosis only")
+    parser.add_argument("--with-tcp-probe", action="store_true",
+                        help="opt in to at most 20 sequential SERVER-B health connections")
     args = parser.parse_args(argv)
     if args.with_throughput and args.command != "diagnose":
         parser.error("--with-throughput requires diagnose")
+    if args.with_tcp_probe and args.command != "diagnose":
+        parser.error("--with-tcp-probe requires diagnose")
     config = load(args.config)
     if args.with_throughput:
         config["iperf_enabled"] = True
+    if args.with_tcp_probe:
+        config["tcp_probe_enabled"] = True
     identity = agent_id(config)
     if args.command == "status":
         pending = len(list((config["data_dir"] / "pending").glob("*.json")))
