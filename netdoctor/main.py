@@ -9,6 +9,7 @@ from pathlib import Path
 from netdoctor import __version__
 from netdoctor.api import client
 from netdoctor.collectors import dns, http, interface, ping, tcp, tcp_probe, throughput, traceroute
+from netdoctor.collectors import link_layer_payload as link_layer
 from netdoctor.config import load
 from netdoctor.utils import executable
 
@@ -42,7 +43,7 @@ def registration(config, identity, info):
 
 def empty_metrics():
     ping_fields = dict.fromkeys(("min_rtt_ms", "avg_rtt_ms", "max_rtt_ms", "packet_loss_pct", "jitter_ms"))
-    return {"gateway_ping": ping_fields.copy(), "internet_ping": ping_fields.copy(),
+    return {"link_layer": None, "gateway_ping": ping_fields.copy(), "internet_ping": ping_fields.copy(),
             "dns": {"system_ms": None, "cloudflare_ms": None, "google_ms": None,
                     "resolved_ip": None, "query_success": {}, "resolver_results": {}},
             "traceroute": {"hop_count": None, "latency_jump_hop": None,
@@ -116,6 +117,8 @@ def diagnose(config, identity, info=None, output=True, *, diagnostics=None):
         measurement["network"] = info["network"]
         if not any(s["name"] == "interface" for s in measurement["collector_status"]):
             measurement["collector_status"].append({"name": "interface", "status": "ok", "message": ""})
+    link_options = {"diagnostics": diagnostics.setdefault("link_layer", {})} if diagnostics is not None else {}
+    link_window = link_layer.begin(measurement["network"], **link_options)
     gateway = measurement["network"]["gateway"]
     attempt("gateway_ping", lambda: ping.collect(gateway, config["ping_count"]), "gateway_ping",
             skipped=not bool(gateway))
@@ -140,6 +143,15 @@ def diagnose(config, identity, info=None, output=True, *, diagnostics=None):
         udp_bitrate_mbps=config.get("iperf_udp_bitrate_mbps", 2),
         allowed_hosts=config.get("iperf_allowed_hosts", throughput.ALLOWED_HOSTS)),
         "throughput", skipped=not config.get("iperf_enabled", False) or not config["iperf_host"])
+    link_metrics = link_layer.finish(link_window)
+    measurement["metrics"]["link_layer"] = link_metrics
+    # Group link context next to interface; retain the relative order of existing statuses.
+    measurement["collector_status"].insert(1 if measurement["collector_status"][0]["name"] == "interface" else 0,
+        {"name": "link_layer", "status": link_metrics["status"],
+         "message": link_metrics["counter_invalid_reason"] or
+                    ("some link fields unavailable" if link_metrics["status"] == "partial" else "")})
+    if output:
+        print(f"link_layer: {link_metrics['status'].upper()}", flush=True)
     return measurement
 
 

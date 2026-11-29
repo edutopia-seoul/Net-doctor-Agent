@@ -1,0 +1,292 @@
+{
+  "source": "http://192.168.0.3:8000/openapi.json",
+  "documented_uint64_max": 18446744073709551615,
+  "timing_tolerance_seconds": 0.01,
+  "schemas": {
+    "LinkLayerMetrics": {
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "const": "link-layer-v1",
+          "title": "Contract Version"
+        },
+        "interface": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^\\S+$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Interface"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "partial",
+            "error",
+            "skipped"
+          ],
+          "title": "Status"
+        },
+        "sample_started_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sample Started At"
+        },
+        "sample_finished_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sample Finished At"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duration Seconds"
+        },
+        "carrier": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Carrier"
+        },
+        "operstate": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "up",
+                "down",
+                "dormant",
+                "unknown",
+                "notpresent",
+                "lowerlayerdown",
+                "testing"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Operstate"
+        },
+        "speed_mbps": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Speed Mbps"
+        },
+        "duplex": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "full",
+                "half",
+                "unknown"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duplex"
+        },
+        "counters_before": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/LinkCounters"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "counters_after": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/LinkCounters"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "counters_delta": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/LinkCounters"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "counter_interval_valid": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Counter Interval Valid"
+        },
+        "counter_invalid_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 256,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Counter Invalid Reason"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "contract_version",
+        "status"
+      ],
+      "title": "LinkLayerMetrics"
+    },
+    "LinkCounters": {
+      "properties": {
+        "rx_packets": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 1.8446744073709552e+19,
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rx Packets"
+        },
+        "tx_packets": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 1.8446744073709552e+19,
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tx Packets"
+        },
+        "rx_errors": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 1.8446744073709552e+19,
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rx Errors"
+        },
+        "tx_errors": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 1.8446744073709552e+19,
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tx Errors"
+        },
+        "rx_dropped": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 1.8446744073709552e+19,
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rx Dropped"
+        },
+        "tx_dropped": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 1.8446744073709552e+19,
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tx Dropped"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "LinkCounters"
+    }
+  },
+  "metrics_link_property": {
+    "anyOf": [
+      {
+        "$ref": "#/components/schemas/LinkLayerMetrics"
+      },
+      {
+        "type": "null"
+      }
+    ]
+  },
+  "metrics_required": []
+}
