@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+from unittest.mock import Mock
 
 from scripts import network_lab as lab
 
@@ -167,6 +168,163 @@ class NetworkLabTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     instance.create()
             self.assertEqual(json.loads((Path(directory) / "qdisc-before.json").read_text()), bad)
+
+
+class NetworkLabLoggingTests(unittest.TestCase):
+    def test_high_jitter_is_a_separate_fixed_condition(self):
+        self.assertEqual(lab.shaping_commands("JITTER_HIGH", 3, 0)[0][-3:],
+                         ["delay", "100ms", "50ms"])
+        self.assertEqual(lab.shaping_commands("JITTER", 3, 0)[0][-3:],
+                         ["delay", "50ms", "20ms"])
+
+    def test_listener_readiness_inspects_sockets_and_does_not_open_control_connection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            instance = lab.NetworkLab(directory)
+            listener = Mock(pid=42)
+            listener.poll.return_value = None
+            listener.wait.return_value = 0
+            with patch.object(lab.subprocess, "Popen", return_value=listener), \
+                 patch.object(lab, "command", return_value="LISTEN 0 4096 198.18.0.2:5201 *:*\n") as run:
+                instance.start_listener("tcp")
+                self.assertEqual(run.call_args.args[0][-1], "sport = :5201")
+                self.assertIn("-ltn", run.call_args.args[0])
+                self.assertIn("-1", listener_command := json.loads(
+                    (Path(directory)/"tcp-listener-start.json").read_text())["command"])
+                self.assertIn("10M", listener_command)
+                instance.finish_listener()
+            self.assertIsNone(instance.listener)
+            metadata = json.loads((Path(directory)/"tcp-listener.json").read_text())
+            self.assertEqual(metadata["exit_code"], 0)
+            self.assertIn("finished_at", metadata)
+
+    def test_active_listener_prevents_new_session(self):
+        with tempfile.TemporaryDirectory() as directory:
+            instance = lab.NetworkLab(directory)
+            instance.listener = Mock()
+            with self.assertRaisesRegex(RuntimeError, "Previous listener"), \
+                 patch.object(lab.subprocess, "Popen") as start:
+                instance.start_listener("udp")
+            start.assert_not_called()
+
+    def test_early_listener_exit_preserves_logs_and_cleanup(self):
+        with tempfile.TemporaryDirectory() as directory:
+            instance = lab.NetworkLab(directory)
+            listener = Mock(pid=42)
+            listener.poll.return_value = listener.wait.return_value = 1
+            with patch.object(lab.subprocess, "Popen", return_value=listener), \
+                 patch.object(lab, "command") as run:
+                with self.assertRaisesRegex(RuntimeError, "before readiness"):
+                    instance.start_listener("tcp")
+                instance.close()
+            run.assert_not_called()
+            self.assertTrue((Path(directory)/"tcp-listener.stderr.txt").exists())
+            self.assertEqual(json.loads((Path(directory)/"tcp-listener.json").read_text())["exit_code"], 1)
+            self.assertEqual(json.loads((Path(directory)/"cleanup.json").read_text())["errors"], [])
+
+    def test_listener_exit_deadline_kills_and_prevents_following_session(self):
+        with tempfile.TemporaryDirectory() as directory:
+            instance = lab.NetworkLab(directory)
+            listener = Mock()
+            listener.wait.side_effect = [subprocess.TimeoutExpired("iperf3", 5), -9]
+            instance.listener = listener
+            instance.listener_info = {"protocol": "tcp", "started_at": "start"}
+            with self.assertRaisesRegex(RuntimeError, "one-off session"):
+                instance.finish_listener()
+            listener.kill.assert_called_once()
+            metadata = json.loads((Path(directory)/"tcp-listener.json").read_text())
+            self.assertEqual(metadata["termination_reason"], "listener_exit_deadline")
+
+    def test_client_failure_keeps_raw_error_command_and_times(self):
+        with tempfile.TemporaryDirectory() as directory:
+            instance = lab.NetworkLab(directory)
+            args = ["iperf3", "-u"]
+            proc = subprocess.CompletedProcess(args, 1, '{"error":"connection reset"}', "original stderr")
+            with patch.object(lab.throughput, "run", return_value=proc):
+                self.assertIs(instance.run_client(args, 18), proc)
+            root = Path(directory)
+            self.assertEqual((root/"udp.json").read_text(), proc.stdout)
+            self.assertEqual((root/"udp.stderr.txt").read_text(), proc.stderr)
+            info = json.loads((root/"udp-run.json").read_text())
+            self.assertEqual((info["command"], info["exit_code"], info["json_error"]),
+                             (args, 1, "connection reset"))
+            self.assertLessEqual(info["started_at"], info["finished_at"])
+
+    def test_timeout_keeps_partial_output_without_inventing_exit_code(self):
+        with tempfile.TemporaryDirectory() as directory:
+            instance = lab.NetworkLab(directory)
+            error = subprocess.TimeoutExpired("iperf3", 18, output=b'{"partial":1}', stderr=b"timed out")
+            with patch.object(lab.throughput, "run", side_effect=error), self.assertRaises(subprocess.TimeoutExpired):
+                instance.run_client(["iperf3"], 18)
+            root = Path(directory)
+            self.assertEqual((root/"tcp.json").read_text(), '{"partial":1}')
+            self.assertEqual((root/"tcp.stderr.txt").read_text(), "timed out")
+            self.assertIsNone(json.loads((root/"tcp-run.json").read_text())["exit_code"])
+
+    def test_tcp_is_preserved_when_udp_fails_and_sessions_are_sequential(self):
+        tcp = lab.throughput.SubtestResult("ok", details={"receiver_mbps": 4.5, "sender_mbps": 5,
+            "target_mbps": 5, "receiver_duration_s": 6, "requested_duration_s": 6, "streams": 1})
+        udp = lab.throughput.SubtestResult("error", "connection_failed", "controlled test failure", 1)
+        with tempfile.TemporaryDirectory() as directory:
+            instance = lab.NetworkLab(directory)
+            events = []
+            with patch.object(instance, "start_listener", side_effect=lambda p: events.append("start-"+p)), \
+                 patch.object(instance, "finish_listener", side_effect=lambda abort=False: events.append("finish")), \
+                 patch.object(instance, "snapshot", return_value=BASELINE), \
+                 patch.object(lab.throughput, "_subtest", side_effect=[tcp, udp]) as subtest:
+                with self.assertRaisesRegex(RuntimeError, "udp failed"):
+                    instance.measure(6)
+            self.assertEqual(events, ["start-tcp", "finish", "start-udp", "finish"])
+            self.assertEqual(subtest.call_count, 2)
+            metrics = json.loads((Path(directory)/"throughput.json").read_text())
+            self.assertEqual(metrics["test_status"], "partial")
+            self.assertEqual(metrics["tcp_mbps"], 4.5)
+            self.assertIsNone(metrics["udp_mbps"])
+            self.assertEqual(metrics["udp_requested_duration_seconds"], 6)
+
+    def test_tcp_error_stops_without_starting_udp(self):
+        failure = lab.throughput.SubtestResult("error", "timeout", "controlled timeout")
+        with tempfile.TemporaryDirectory() as directory:
+            instance = lab.NetworkLab(directory)
+            with patch.object(instance, "start_listener") as start, \
+                 patch.object(instance, "finish_listener"), \
+                 patch.object(instance, "snapshot", return_value=BASELINE), \
+                 patch.object(lab.throughput, "_subtest", return_value=failure):
+                with self.assertRaises(RuntimeError):
+                    instance.measure(6)
+            start.assert_called_once_with("tcp")
+            metrics = json.loads((Path(directory)/"throughput.json").read_text())
+            self.assertEqual(metrics["udp_test_status"], "skipped")
+
+    def test_listener_cleanup_error_does_not_prevent_owned_resource_deletion(self):
+        with tempfile.TemporaryDirectory() as directory:
+            instance = lab.NetworkLab(directory)
+            instance.listener_info = {"protocol": "tcp"}
+            instance.peer_created = instance.namespace_created = True
+            with patch.object(instance, "finish_listener", side_effect=RuntimeError("listener cleanup failed")), \
+                 patch.object(instance, "restore"), patch.object(lab, "command", return_value="") as run:
+                with self.assertRaisesRegex(RuntimeError, "listener cleanup failed"):
+                    instance.close()
+            self.assertEqual(run.call_count, 2)
+            self.assertIn("listener cleanup failed", json.loads((Path(directory)/"cleanup.json").read_text())["errors"])
+
+    def test_private_six_second_profile_does_not_relax_production_duration_limit(self):
+        with self.assertRaises(ValueError):
+            lab.throughput.validate_settings(lab.SERVER_IP, tcp_duration=6, allowed_hosts=lab.SERVER_IP)
+        with tempfile.TemporaryDirectory() as directory:
+            instance = lab.NetworkLab(directory)
+            for duration in (0, 11, True, 6.0):
+                with self.subTest(duration=duration), self.assertRaises(ValueError):
+                    instance.measure(duration)
+
+    def test_existing_raw_logs_are_never_overwritten(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/"tcp.json").write_text("original")
+            instance = lab.NetworkLab(directory)
+            with patch.object(lab.throughput, "run", return_value=subprocess.CompletedProcess([], 1, "new", "")), \
+                 self.assertRaises(FileExistsError):
+                instance.run_client(["iperf3"], 18)
+            self.assertEqual((root/"tcp.json").read_text(), "original")
 
 
 class LegacyFaultScriptTests(unittest.TestCase):

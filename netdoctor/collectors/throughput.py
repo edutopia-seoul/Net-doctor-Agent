@@ -126,10 +126,10 @@ class ThroughputResult:
                          if result.status != "ok")[:240]
 
 
-def _subtest(command, duration, parser, protocol):
+def _subtest(command, duration, parser, protocol, *, runner=None):
     exit_code = None
     try:
-        proc = run(command, timeout=duration + 12)
+        proc = (runner or run)(command, timeout=duration + 12)
         exit_code = proc.returncode
         if exit_code:
             # Neither stderr nor stdout may be blindly copied into upload/logs.

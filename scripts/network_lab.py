@@ -8,7 +8,6 @@ import os
 from pathlib import Path
 import shutil
 import signal
-import socket
 import subprocess
 import sys
 import time
@@ -23,8 +22,12 @@ CLIENT = "nd-client"
 SERVER = "nd-server"
 CLIENT_IP = "198.18.0.1"
 SERVER_IP = "198.18.0.2"
-CONDITIONS = ("NORMAL", "DELAY", "JITTER", "LOSS", "BANDWIDTH_LIMIT")
+CONDITIONS = ("NORMAL", "DELAY", "JITTER", "JITTER_HIGH", "LOSS", "BANDWIDTH_LIMIT")
 DEADLINE_SECONDS = 90
+
+
+def timestamp():
+    return datetime.now(timezone.utc).isoformat()
 
 
 def command(args, **kwargs):
@@ -63,6 +66,7 @@ def shaping_commands(condition, rate, delay):
                 base + ["parent", "1:1", "handle", "10:", "netem", "limit", "100",
                         "delay", f"{delay}ms"]]
     options = {"DELAY": ["delay", "100ms"], "JITTER": ["delay", "50ms", "20ms"],
+               "JITTER_HIGH": ["delay", "100ms", "50ms"],
                "LOSS": ["loss", "5%"]}
     return [base + ["root", "handle", "10:", "netem", "limit", "1000", *options[condition]]]
 
@@ -75,6 +79,10 @@ class NetworkLab:
         self.peer_created = False
         self.namespace_created = False
         self.listener = None
+        self.listener_files = []
+        self.listener_info = None
+        self.events = []
+        self.cleanup_events = []
 
     def save(self, name, value):
         with (self.output / name).open("x") as stream:
@@ -145,44 +153,148 @@ class NetworkLab:
             raise RuntimeError("Lab qdisc restoration did not match its baseline")
         self.save("qdisc-restored.json", restored)
 
-    def measure(self):
-        self.listener = subprocess.Popen(["ip", "netns", "exec", SERVER, "iperf3", "-s", "-B", SERVER_IP,
-                                          "-p", "5201"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        for _ in range(40):
+    def start_listener(self, protocol):
+        if self.listener is not None:
+            raise RuntimeError("Previous listener has not been finalized")
+        args = ["ip", "netns", "exec", SERVER, "iperf3", "-s", "-1", "-B", SERVER_IP,
+                "-p", "5201", "--forceflush", "--server-bitrate-limit", "10M",
+                "--server-max-duration", "10"]
+        self.listener_info = {"protocol": protocol, "command": args, "started_at": timestamp()}
+        for suffix in ("stdout", "stderr"):
+            self.listener_files.append((self.output / f"{protocol}-listener.{suffix}.txt").open("x"))
+        self.listener = subprocess.Popen(args, stdout=self.listener_files[0], stderr=self.listener_files[1])
+        self.listener_info["pid"] = self.listener.pid
+        self.save(f"{protocol}-listener-start.json", self.listener_info)
+        # Inspect LISTEN inside the server namespace without opening an iperf control session.
+        deadline = time.monotonic() + 3
+        while time.monotonic() < deadline:
             if self.listener.poll() is not None:
-                raise RuntimeError("Lab iperf3 listener exited")
+                raise RuntimeError("Lab iperf3 listener exited before readiness")
+            sockets = command(["ip", "netns", "exec", SERVER, "ss", "-H", "-ltn", "sport = :5201"])
+            if sockets.strip():
+                self.events.append({"event": "listener_ready", "protocol": protocol,
+                                    "at": timestamp(), "sockets": sockets})
+                return
+            time.sleep(0.02)  # Bounded polling of observed socket readiness, not a session delay.
+        raise RuntimeError("Lab iperf3 listener readiness deadline exceeded")
+
+    def finish_listener(self, abort=False):
+        if self.listener_info is None:
+            return
+        info = self.listener_info
+        try:
+            if self.listener is not None:
+                if abort and self.listener.poll() is None:
+                    self.listener.terminate()
+                    info["termination_requested_at"] = timestamp()
+                try:
+                    code = self.listener.wait(timeout=2 if abort else 5)
+                except subprocess.TimeoutExpired:
+                    info["termination_reason"] = "listener_exit_deadline"
+                    self.listener.kill()
+                    code = self.listener.wait(timeout=2)
+                info.update(exit_code=code, finished_at=timestamp(), aborted=abort)
+                self.events.append({"event": "listener_finished", "protocol": info["protocol"],
+                                    "at": info["finished_at"], "exit_code": code})
+        finally:
+            info.setdefault("finished_at", timestamp())
+            for stream in self.listener_files:
+                stream.close()
+            self.listener_files = []
+            self.save(f"{info['protocol']}-listener.json", info)
+            self.listener_info = None
+            self.listener = None
+        if not abort and (info.get("exit_code") != 0 or info.get("termination_reason")):
+            raise RuntimeError("Lab listener did not finish its one-off session successfully")
+
+    def run_client(self, args, timeout):
+        protocol = "udp" if "-u" in args else "tcp"
+        info = {"command": args, "started_at": timestamp(), "timeout_seconds": timeout}
+        started = time.monotonic()
+        stdout = stderr = ""
+        try:
+            proc = throughput.run(args, timeout=timeout)
+            stdout, stderr = proc.stdout, proc.stderr
+            info["exit_code"] = proc.returncode
+            return proc
+        except subprocess.TimeoutExpired as exc:
+            stdout, stderr = exc.stdout or "", exc.stderr or ""
+            info.update(exit_code=None, error="TimeoutExpired")
+            raise
+        except Exception as exc:
+            info.update(exit_code=None, error=type(exc).__name__, error_message=str(exc))
+            raise
+        finally:
+            stdout = stdout.decode(errors="replace") if isinstance(stdout, bytes) else stdout
+            stderr = stderr.decode(errors="replace") if isinstance(stderr, bytes) else stderr
+            info.update(finished_at=timestamp(), elapsed_seconds=time.monotonic() - started)
             try:
-                with socket.create_connection((SERVER_IP, 5201), timeout=0.1):
-                    break
-            except OSError:
-                time.sleep(0.05)
-        else:
-            raise RuntimeError("Lab iperf3 listener was not ready")
-        # Use the existing production Collector/parser; override only this isolated target.
-        result = throughput.collect_result(SERVER_IP, allowed_hosts=SERVER_IP)
-        metrics = result.measurement_metrics
-        self.save("throughput.json", metrics)
-        if metrics["test_status"] != "ok":
-            raise RuntimeError("Lab Collector failed: " + result.message)
+                decoded = json.loads(stdout)
+                info["json_error"] = decoded.get("error") if isinstance(decoded, dict) else None
+            except ValueError:
+                info["json_error"] = None
+            for suffix, value in (("json", stdout), ("stderr.txt", stderr)):
+                with (self.output / f"{protocol}.{suffix}").open("x") as stream:
+                    stream.write(value)
+            self.save(f"{protocol}-run.json", info)
+            self.events.append({"event": "client_finished", "protocol": protocol,
+                                "started_at": info["started_at"], "at": info["finished_at"]})
+
+    def measure(self, duration=3):
+        # This explicit lab-only duration never changes production's 1..5 second validator.
+        if isinstance(duration, bool) or not isinstance(duration, int) or not 1 <= duration <= 10:
+            raise ValueError("Lab duration must be an integer from 1 to 10 seconds")
+        throughput.validate_settings(SERVER_IP, allowed_hosts=SERVER_IP)
+        results = {name: throughput.SubtestResult("skipped", message="not started", settings={
+            "target_mbps": rate, "requested_duration_s": duration, "streams": 1})
+                   for name, rate in (("tcp", 5), ("udp", 2))}
+        try:
+            for protocol, rate, parser in (("tcp", 5, throughput.parse_iperf3_tcp_result),
+                                           ("udp", 2, throughput.parse_iperf3_udp_result)):
+                self.start_listener(protocol)
+                args = ["iperf3", "-4", "-c", SERVER_IP, "-p", "5201", "-P", "1", "-J",
+                        "--connect-timeout", "2000", "-t", str(duration), "-b", f"{rate}M"]
+                if protocol == "udp":
+                    args.append("-u")
+                result = throughput._subtest(args, duration, parser, protocol, runner=self.run_client)
+                result.settings = results[protocol].settings
+                results[protocol] = result
+                self.save(f"qdisc-after-{protocol}.json", self.snapshot())
+                self.finish_listener(abort=result.contract_status != "ok")
+                if result.contract_status != "ok":
+                    raise RuntimeError(f"Lab {protocol} failed: {result.message}")
+        finally:
+            self.save("throughput.json", throughput.ThroughputResult(**results).measurement_metrics)
 
     def close(self):
-        if self.listener is not None and self.listener.poll() is None:
-            self.listener.terminate()
+        errors = []
+        if self.listener_info is not None:
             try:
-                self.listener.wait(timeout=2)
-            except subprocess.TimeoutExpired:
-                self.listener.kill()
-                self.listener.wait(timeout=2)
+                self.finish_listener(abort=True)
+                self.cleanup_events.append({"action": "listener_finalized", "at": timestamp()})
+            except Exception as exc:
+                errors.append(str(exc))
         try:
             self.restore()
+            self.cleanup_events.append({"action": "qdisc_restored", "at": timestamp()})
+        except Exception as exc:
+            errors.append(str(exc))
         finally:
             # Deletion is limited to resources created by this worker.
-            try:
-                if self.peer_created:
-                    command(["ip", "link", "del", CLIENT])
-            finally:
-                if self.namespace_created:
-                    command(["ip", "netns", "del", SERVER])
+            for created, args in ((self.peer_created, ["ip", "link", "del", CLIENT]),
+                                  (self.namespace_created, ["ip", "netns", "del", SERVER])):
+                if created:
+                    try:
+                        command(args)
+                        self.cleanup_events.append({"action": args, "at": timestamp(), "success": True})
+                    except Exception as exc:
+                        errors.append(str(exc))
+                        self.cleanup_events.append({"action": args, "at": timestamp(),
+                                                    "success": False, "error": str(exc)})
+            self.save("cleanup.json", {"events": self.cleanup_events, "errors": errors})
+            self.save("timeline.json", self.events)
+        if errors:
+            raise RuntimeError("; ".join(errors))
 
 
 def acquire_lock(path):
@@ -225,7 +337,7 @@ def worker(args):
         if args.verify_only:
             command(["ping", "-n", "-c", "3", "-W", "2", SERVER_IP])
         else:
-            lab.measure()
+            lab.measure(args.duration_seconds)
         outcome["success"] = True
     except Exception as exc:
         outcome.update(success=False, error=str(exc))
@@ -250,6 +362,8 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, required=True, help="new private result directory")
     parser.add_argument("--bandwidth-mbps", type=float, default=1)
     parser.add_argument("--bandwidth-delay-ms", type=int, default=0)
+    parser.add_argument("--duration-seconds", type=int, default=3,
+                        help="explicit lab-only duration, at most 10 seconds per protocol")
     parser.add_argument("--verify-only", action="store_true", help="three isolated pings without iperf3")
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--host-namespace", default="", help=argparse.SUPPRESS)
@@ -258,12 +372,14 @@ def main(argv=None):
         parser.error("bandwidth must be between 0.1 and 5 Mbps")
     if not 0 <= args.bandwidth_delay_ms <= 100:
         parser.error("bandwidth delay must be between 0 and 100 ms")
+    if not 1 <= args.duration_seconds <= 10:
+        parser.error("lab duration must be between 1 and 10 seconds")
     if os.geteuid() != 0:
         parser.error("run via sudo for disposable namespace creation")
     os.umask(0o077)
     if args.worker:
         return worker(args)
-    for binary in ("unshare", "timeout", "ip", "tc", "mount", "iperf3", "ping"):
+    for binary in ("unshare", "timeout", "ip", "tc", "mount", "iperf3", "ping", "ss"):
         if not shutil.which(binary):
             parser.error(f"{binary} is unavailable")
     try:
@@ -281,7 +397,8 @@ def main(argv=None):
     child = [sys.executable, "-B", str(Path(__file__).resolve()), args.condition, "--worker",
              "--host-namespace", host_namespace, "--output", str(args.output),
              "--bandwidth-mbps", str(args.bandwidth_mbps),
-             "--bandwidth-delay-ms", str(args.bandwidth_delay_ms)]
+             "--bandwidth-delay-ms", str(args.bandwidth_delay_ms),
+             "--duration-seconds", str(args.duration_seconds)]
     if args.verify_only:
         child.append("--verify-only")
     os.execv(shutil.which("timeout"), ["timeout", "--signal=TERM", "--kill-after=5", str(DEADLINE_SECONDS),
