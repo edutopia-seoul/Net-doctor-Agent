@@ -19,7 +19,7 @@ from netdoctor.parsers.measurements import parse_iperf3_tcp_result, parse_iperf3
 ROOT = Path(__file__).resolve().parent.parent
 REFERENCE = json.loads((ROOT / "throughput_full.server-reference.json").read_text())
 OPENAPI = json.loads((ROOT / "fixtures/throughput_server_openapi.json").read_text())
-HOST = "192.168.0.201"
+HOST = "192.168.0.3"
 
 
 def raw(protocol):
@@ -374,8 +374,8 @@ class DetailedContractTests(unittest.TestCase):
         self.assertNotIn("iperf_port", payload["metrics"]["throughput"])
         self.assertNotIn("iperf_target", payload["metrics"]["throughput"])
         self.assertEqual(payload["collector_status"][-1]["status"], r.measurement_status)
-        with patch("netdoctor.api.client.urllib.request.urlopen") as request:
-            request.return_value.__enter__.return_value.status = 200
+        with patch("netdoctor.api.client.send") as request:
+            request.return_value.status = 200
             main.client.upload({"server_url": "http://127.0.0.1", "api_key": "test-key"}, payload)
         sent = json.loads(request.call_args.args[0].data)
         self.assertEqual(sent["metrics"]["throughput"], REFERENCE["metrics"]["throughput"])
@@ -387,10 +387,10 @@ class DetailedContractTests(unittest.TestCase):
             path = main.queue(config, REFERENCE)
             before = path.read_bytes()
             body = io.BytesIO(b'{"detail":[{"loc":["body","metrics","throughput"],"msg":"validation error"}]}')
-            error = urllib.error.HTTPError("http://127.0.0.1", 422, "Unprocessable Entity", {}, body)
-            with patch("netdoctor.api.client.urllib.request.urlopen", side_effect=error):
+            error = main.client.HTTPError("HTTP 422: Unprocessable Entity")
+            with patch("netdoctor.api.client.send", side_effect=error):
                 count, errors = main.upload_pending(config)
             self.assertEqual(count, 0)
             self.assertIn("HTTP 422", errors[0])
             self.assertEqual(path.read_bytes(), before)
-            error.close()
+            body.close()

@@ -323,8 +323,8 @@ class DiagnosisWindowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             config.update(data_dir=Path(directory),api_key='test-key')
             queued=main.queue(config,result)
-            with patch('netdoctor.api.client.urllib.request.urlopen') as request:
-                request.return_value.__enter__.return_value.status=200
+            with patch('netdoctor.api.client.send') as request:
+                request.return_value.status=200
                 main.client.upload(config,json.loads(queued.read_text()))
             sent=json.loads(request.call_args.args[0].data)
         self.assertEqual(sent['metrics']['link_layer'],payload)

@@ -267,8 +267,8 @@ class QualityIntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             config = {'data_dir':Path(directory),'server_url':'http://127.0.0.1','api_key':'test-key'}
             path = main.queue(config, data)
-            with patch('netdoctor.api.client.urllib.request.urlopen') as request:
-                request.return_value.__enter__.return_value.status = 200
+            with patch('netdoctor.api.client.send') as request:
+                request.return_value.status = 200
                 main.client.upload(config, json.loads(path.read_text()))
             sent = json.loads(request.call_args.args[0].data)
         self.assertEqual(sent, data)

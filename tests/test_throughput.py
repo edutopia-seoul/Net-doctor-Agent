@@ -16,7 +16,7 @@ from netdoctor.parsers.measurements import parse_iperf3_tcp_result, parse_iperf3
 FIXTURES = Path(__file__).resolve().parent.parent / "fixtures"
 TCP = json.loads((FIXTURES / "iperf_tcp.json").read_text())
 UDP = json.loads((FIXTURES / "iperf_udp.json").read_text())
-HOST = "192.168.0.201"
+HOST = "192.168.0.3"
 
 
 def process(payload, code=0):
@@ -209,12 +209,12 @@ class IperfConfigurationTests(unittest.TestCase):
 
     def test_smoke_profile_stays_disabled_without_opt_in(self):
         config = load(FIXTURES.parent / "config.iperf-smoke.yaml")
-        self.assertEqual(config["iperf_host"], HOST)
+        self.assertEqual(config["iperf_host"], "192.168.0.201")
         self.assertFalse(config["iperf_enabled"])
 
     def test_invalid_settings_rejected_before_execution(self):
         cases = ({"port": 0}, {"port": 65536}, {"port": True},
-                 {"tcp_duration": -1}, {"udp_duration": 0}, {"tcp_duration": 6},
+                 {"tcp_duration": -1}, {"udp_duration": 0}, {"tcp_duration": 11},
                  {"tcp_bitrate_mbps": 0}, {"tcp_bitrate_mbps": 6},
                  {"udp_bitrate_mbps": 3}, {"udp_bitrate_mbps": float("inf")},
                  {"udp_bitrate_mbps": True}, {"allowed_hosts": ""})
@@ -237,7 +237,7 @@ class IperfConfigurationTests(unittest.TestCase):
         self.assertFalse(config["iperf_enabled"])
 
     def test_flat_yaml_boolean_and_float_settings(self):
-        text = ("iperf_host: 192.168.0.201\niperf_enabled: false\n"
+        text = ("iperf_host: 192.168.0.3\niperf_enabled: false\n"
                 "iperf_tcp_duration: 5\niperf_tcp_bitrate_mbps: 4.5\n"
                 "iperf_udp_duration: 3\niperf_udp_bitrate_mbps: 1.5\n")
         with patch("netdoctor.config.Path.exists", return_value=True), \
@@ -254,6 +254,29 @@ class IperfConfigurationTests(unittest.TestCase):
             with self.subTest(text=text), patch("netdoctor.config.Path.exists", return_value=True), \
                     patch("netdoctor.config.Path.read_text", return_value=text), self.assertRaises(ValueError):
                 load("test.yaml")
+
+    def test_current_defaults_restrict_tests_to_server_b(self):
+        with tempfile.TemporaryDirectory() as directory:
+            config = load(Path(directory) / "absent.yaml")
+        self.assertEqual(config["iperf_allowed_hosts"], HOST)
+        self.assertEqual(throughput.ALLOWED_HOSTS, HOST)
+        throughput.validate_settings(HOST)
+        for host in ("192.168.0.201", "192.168.0.202", "192.168.0.4", "1.1.1.1"):
+            with self.subTest(host=host), patch.object(throughput, "run") as run:
+                with self.assertRaises(ValueError):
+                    throughput.collect_result(host)
+                run.assert_not_called()
+
+    def test_current_profile_remains_disabled_and_bounded(self):
+        config = load(FIXTURES.parent / "config.iperf-current.yaml")
+        self.assertEqual(config["iperf_host"], HOST)
+        self.assertEqual(config["iperf_allowed_hosts"], HOST)
+        self.assertFalse(config["iperf_enabled"])
+        self.assertEqual(config["iperf_port"], 5201)
+        self.assertEqual(config["iperf_tcp_bitrate_mbps"], 5)
+        self.assertEqual(config["iperf_udp_bitrate_mbps"], 2)
+        self.assertEqual(config["iperf_tcp_duration"], 3)
+        self.assertEqual(config["iperf_udp_duration"], 3)
 
 
 class IperfMeasurementTests(unittest.TestCase):
@@ -311,8 +334,8 @@ class IperfMeasurementTests(unittest.TestCase):
             result = throughput.collect_result(HOST)
         measurement, _ = self.diagnose(result)
         config = {"server_url": "http://127.0.0.1:8000", "api_key": "test-key"}
-        with patch("netdoctor.api.client.urllib.request.urlopen") as request:
-            request.return_value.__enter__.return_value.status = 200
+        with patch("netdoctor.api.client.send") as request:
+            request.return_value.status = 200
             self.assertEqual(main.client.upload(config, measurement), 200)
         sent = json.loads(request.call_args.args[0].data)
         self.assertEqual(sent["metrics"]["throughput"], result.measurement_metrics)

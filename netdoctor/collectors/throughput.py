@@ -10,7 +10,7 @@ from netdoctor.utils import run
 
 
 EMPTY = {"tcp_mbps": None, "udp_mbps": None, "udp_jitter_ms": None, "udp_loss_pct": None}
-ALLOWED_HOSTS = "192.168.0.201"
+ALLOWED_HOSTS = "192.168.0.3"
 
 
 def validate_settings(host, port=5201, tcp_duration=3, tcp_bitrate_mbps=5,
@@ -18,8 +18,8 @@ def validate_settings(host, port=5201, tcp_duration=3, tcp_bitrate_mbps=5,
     if isinstance(port, bool) or not isinstance(port, int) or not 1 <= port <= 65535:
         raise ValueError("iperf_port must be an integer from 1 to 65535")
     for name, duration in (("tcp", tcp_duration), ("udp", udp_duration)):
-        if isinstance(duration, bool) or not isinstance(duration, int) or not 1 <= duration <= 5:
-            raise ValueError(f"iperf_{name}_duration must be an integer from 1 to 5")
+        if isinstance(duration, bool) or not isinstance(duration, int) or not 1 <= duration <= 10:
+            raise ValueError(f"iperf_{name}_duration must be an integer from 1 to 10")
     for name, rate, limit in (("tcp", tcp_bitrate_mbps, 5), ("udp", udp_bitrate_mbps, 2)):
         if (isinstance(rate, bool) or not isinstance(rate, (int, float))
                 or not 0 < rate <= limit or not math.isfinite(rate)):

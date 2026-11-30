@@ -1,128 +1,85 @@
 # NetDoctor Agent
 
-NetDoctor Agent measures the local machine's network and sends structured JSON to the NetDoctor server. It does not run an LLM or diagnose faults. Collectors operate independently; a failed tool leaves `null` metrics and a `collector_status` entry. No normal Agent command changes routes, DNS, interfaces, or traffic shaping.
+Current SERVER-C is `192.168.0.4`, using its detected default interface (`enp1s0` on this host). The authorized Backend is `http://192.168.0.3:8000`; iperf3 is `192.168.0.3:5201`. Historical `.201/.202`, `wlp1s0`, reports, fixtures and experiment originals describe earlier environments and must not be mass-rewritten. `config.iperf-smoke.yaml` is historical and is not a current deployment profile.
 
-## Architecture
+The Agent collects measurements and uploads schema `1.0`. Rule, Health Score, network-layer and AI diagnosis run on SERVER-B. It does not run an LLM or change routes, DNS, NIC settings or live qdiscs. The timer stays **disabled** during controlled validation.
 
-```text
-ip / ping / dig / traceroute / curl / tshark / iperf3
-            ↓ collect and parse
-     Measurement JSON (schema 1.0)
-            ↓ save before upload
-       data/pending/*.json
-            ↓ authenticated HTTP POST
-         NetDoctor Server
-```
+## Installation and identity
 
-The root structure has separate `collectors/`, `parsers/`, `api/`, `tests/`, `fixtures/`, and `scripts/`. We use the Python standard library for the Agent, so there is no PyPI dependency. The host tested here is Ubuntu 26.04.1; the same Ubuntu package names apply to Ubuntu 24.04 except package versions differ.
+Python >=3.10 and Linux are required. The application uses the standard library; an editable build needs setuptools >=68. Validated host tools are Python, iproute2 (`ip/tc/ss`), iputils-ping, traceroute, bind9-dnsutils (`dig`), curl, ethtool, tshark/wireshark-common, iperf3 and chrony. `iw` is optional for Wi-Fi. Namespace experiments additionally use util-linux, coreutils, mount, sudo and procps.
 
-## Install and dependencies
+From a clean checkout on an installation target:
 
 ```bash
-sudo apt-get update
-sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
-  python3 iproute2 iputils-ping traceroute bind9-dnsutils curl ethtool iw tshark iperf3
-python3 -m unittest discover -s tests -v
-python3 -m netdoctor.main info
+python3 -m venv .venv
+.venv/bin/python -m pip install --no-deps -e .
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
-`bind9-dnsutils` provides `dig`; `iproute2` provides `ip` and `tc`. To create the optional `netdoctor-agent` console command, run `python3 -m venv .venv && .venv/bin/pip install -e .`, then use `.venv/bin/netdoctor-agent`. Running `python3 -m netdoctor.main` from the project root needs no installation.
+Do not reinstall the current operating environment for routine validation. Running `.venv/bin/python -m netdoctor.main` from the checkout also works. An isolated HEAD installation/test record is retained with the final validation artifacts.
 
-## Configuration
+Restore the existing private `data/agent-id` and data before running any CLI command: `info/status` can create an ID if it is missing. Do not operate two machines with the same ID simultaneously. Restore `/etc/netdoctor-agent.env` through the protected deployment procedure, root-owned mode 600. Its variable names are `NETDOCTOR_SERVER_URL`, `NETDOCTOR_API_KEY`, and `NETDOCTOR_DATA_DIR`; values do not belong in Git, shell history or reports. Neither `.env` nor that protected file is loaded automatically by ordinary Python CLI; systemd loads its EnvironmentFile.
 
-Edit flat `config.yaml` for targets, durations, and optional `iperf_host`. Target defaults are 1.1.1.1, example.com, and https://example.com. Set server credentials in the process environment; `.env.example` is a template, and `.env` is ignored by Git. The Agent does not read `.env` automatically.
+For nonroot capture, the operating account needs the wireshark group and dumpcap capabilities `cap_net_admin,cap_net_raw=eip`. Verify `id -nG` and `getcap /usr/bin/dumpcap`. Installation-time group changes require a new login. No raw PCAP/HTTP payload is written by the Agent's TCP measurement pipelines.
+
+## Configuration and CLI
+
+`config.yaml` is a deliberately flat YAML subset. Defaults keep throughput and Controlled Probe disabled. Current runtime allowlists permit only SERVER-B `.3`; IP relocation is committed in source, config and the current example profile.
 
 ```bash
-export NETDOCTOR_SERVER_URL=http://SERVER_IP:8000
-export NETDOCTOR_API_KEY='shared-key'
-python3 -m netdoctor.main diagnose
+.venv/bin/python -m netdoctor.main info
+.venv/bin/python -m netdoctor.main status
+# The following creates and uploads a new Measurement, only when deliberately authorized:
+.venv/bin/python -m netdoctor.main diagnose --with-tcp-probe
 ```
 
-The URL must point to the FastAPI server. Authentication uses `X-NetDoctor-Key`. Registration goes to `POST /api/v1/agents/register`; measurements go to `POST /api/v1/measurements`. A stable UUID is stored at `data/agent-id` with mode 600. Set `NETDOCTOR_DATA_DIR` to move queue and ID together. Do not delete the ID if the server already knows this Agent.
-
-## CLI
+`config.iperf-current.yaml` selects `.3`, with throughput disabled until `--with-throughput`. `config.final-e2e.yaml` explicitly requests sequential TCP 5Mbps / UDP 2Mbps, each 6 seconds, one forward stream. Both optional collectors still require opt-in flags:
 
 ```bash
-python3 -m netdoctor.main info       # interface, IP, gateway and stable ID
-python3 -m netdoctor.main diagnose   # register, measure, save, upload
-python3 -m netdoctor.main upload     # retry queued JSON files
-python3 -m netdoctor.main status     # queue count and server config state
+.venv/bin/python -m netdoctor.main diagnose --config config.final-e2e.yaml \
+  --with-tcp-probe --with-throughput
 ```
 
-`diagnose` saves JSON before attempting upload. Failed uploads remain in `data/pending/`; the next `diagnose` or `upload` retries them. Files are removed only after an HTTP success response. Registration failures do not stop measurement. Each Collector reports `ok`, `partial`, `error`, or `skipped`.
+Production and lab durations are bounded to 1..10 seconds, default 3. TCP is at most 5Mbps and UDP at most 2Mbps; the server's 10Mbps / maximum10-second protection is not changed. These are bounded tests, not maximum link-capacity tests. Probe is SERVER-B `/health` only, at most20 distinct sequential connections, at most2Hz, with a20-second budget. It runs after ordinary collectors and before iperf3.
 
-## Collectors and feature definitions
+Link-layer sampling is automatic: it brackets all active Collectors with sysfs snapshots, validates interface identity/Counter lifecycle, uses monotonic elapsed time and checks UTC consistency within0.01seconds. `metrics.link_layer` uses `link-layer-v1`. Whole-NIC counters include background/management traffic and are separate from legacy TShark, Controlled Probe and iperf3 statistics. Missing values stay null; measured0/false stay0/false. Invalid intervals have a null delta object with a reason.
 
-| Collector | Tool | Result |
-|---|---|---|
-| Interface | `ip -j`, `resolvectl`, `ethtool` | default route, IP, MAC, DNS, link speed, Wi-Fi/Ethernet |
-| Gateway / Internet | `ping` | RTT, packet loss, jitter |
-| DNS | `dig` | system / Cloudflare / Google query times, success, one resolved A record |
-| Traceroute | `traceroute -n` | per-hop IP/RTT/timeout, first RTT jump ≥30 ms |
-| HTTP | `curl -w %{json}` | DNS, connect, TLS, TTFB, total, status |
-| TCP | `tshark` | packet count, retransmissions, duplicate ACK, RST, zero window |
-| Throughput | `iperf3 -J` | TCP/UDP Mbps, UDP jitter and loss (only when host configured) |
+Other collectors include Gateway/Internet RTT/loss, per-resolver DNS time/status/rcode/transport, Traceroute, HTTP timing/status and legacy focused TShark analysis. TCP/UDP `iperf-summary-v1` keeps sender/receiver, alias, packet denominator, duration and partial-failure details. Resolver transport refusal differs from DNS RCODE REFUSED. A traceroute timeout does not locate a fault; HTTP TTFB is cumulative; a large Probe sample does not replace legacy TCP quality.
 
-Ping jitter is the mean absolute difference between consecutive **received** RTT samples: `mean(abs(rtt[i] - rtt[i-1]))`. With fewer than two replies it is `null`. Packet loss comes from ping's transmitted/received summary. HTTP `connect_ms` and `ttfb_ms` are cumulative from the start; `tls_ms` is `time_appconnect - time_connect`. A traceroute timeout is recorded as a hop with `timeout: true`, not classified as a failure. On Wi-Fi, `link_speed_mbps` is the current TX bitrate from `iw`, which can change between samples; if unavailable it is `null`.
+## Upload safety and actual timeouts
 
-## TShark permissions and privacy
+The HTTP transport makes exactly one direct exchange: no retry and no redirect. A separate worker uses connect timeout5seconds and socket read/I/O timeout180seconds. The parent enforces an overall210-second deadline across startup/connect/headers/body; this is distinct from read inactivity timeout. Cleanup may add small process-reaping overhead. Registration has a smaller connect5/read10/deadline15 budget. SERVER-B itself has no guaranteed processing-time upper bound.
 
-Ubuntu's `wireshark-common` nonroot capture option gives `/usr/bin/dumpcap` `cap_net_admin,cap_net_raw=eip` and restricts its execution to group `wireshark`. Add the Agent user to the group:
+Before network transmission, `data/upload_state/` records a durable local attempt keyed by Agent ID/timestamp. Success needs a Measurement ID. Timeout, response loss, incomplete response or unknown sending state preserves the Pending JSON and blocks replay, including renamed copies. An exact authenticated GET match can confirm storage without sending another POST. A known connection failure before sending any request bytes is recorded as `not_sent`; any later attempt is an explicit single action, never an internal retry.
 
-```bash
-sudo dpkg-reconfigure wireshark-common  # choose Yes for nonroot capture
-sudo usermod -aG wireshark "$USER"
-# Log out and back in; verify with: id && getcap /usr/bin/dumpcap
-```
+`diagnose` refuses to start while Pending is nonempty. `upload` permits at most one queued item and refuses uncertain/acknowledged attempts. It is not an unattended batch replay command. Preserve both Pending and upload_state across restarts and backups. Do not delete the ledger to force a retry. This is local client protection, **not server-wide permanent idempotency**; another client or loss of the local ledger can still create duplicates.
 
-During a short capture the Agent uses BPF `tcp and host <configured diagnostic IPv4> and port <HTTP port>`, plus display filter `tcp`. `dumpcap` streams capture bytes through a pipe to `tshark`; packet files are not written to disk. It extracts only `tcp.analysis.retransmission`, `tcp.analysis.fast_retransmission`, `tcp.analysis.duplicate_ack`, `tcp.flags.reset`, and `tcp.analysis.zero_window`. It triggers one request to the configured diagnostic URL. No payload, headers, cookies, visited-site history, or raw traffic is sent to the server. The Agent reports only aggregate numbers. A normal login after group membership change is needed; on this machine testing used a nonroot process with primary group `wireshark`.
-
-## iperf3
-
-Throughput tests are disabled by default (`iperf_enabled: false`, `iperf_host: null`). A configured host alone does not enable them. The separate `config.iperf-smoke.yaml` profile selects authorized SERVER-B while staying disabled. After confirming NORMAL netem state, time synchronization, server readiness, and no pending items, invoke `python3 -m netdoctor.main diagnose --config config.iperf-smoke.yaml --with-throughput`. Leave the production throughput settings and timer disabled during integration. Credentials still come from the existing process environment; do not put them in the test config.
-
-Only explicitly allowlisted literal IPv4 hosts are accepted (`iperf_allowed_hosts`, comma-separated; default `192.168.0.201`). Port must be 1–65535. `iperf_tcp_duration` and `iperf_udp_duration` accept 1–5 seconds (default 3). TCP is capped by `iperf_tcp_bitrate_mbps` (default/max 5), and UDP by `iperf_udp_bitrate_mbps` (default/max 2). Zero, negative, non-finite, or excessive rates are rejected. Both use one forward stream and run sequentially after ordinary collectors. Connect timeout is 2 seconds; each process timeout is its duration plus 12 seconds. These are low-load connectivity checks, **not maximum network capacity tests**.
-
-The server needs a persistent iperf3 listener and Agent-scoped TCP/UDP 5201 access. UDP also uses a TCP control connection. TCP and UDP are parsed independently, and receiver `end.sum_received` drives both legacy aliases and detailed receiver fields. Schema 1.0 now includes the optional 27-field `iperf-summary-v1` contract (see `TCP_UDP_API_CONTRACT.md`), plus `target_profile.iperf_port`. Mbps conversion preserves precision; aliases share the same value. UDP never falls back to legacy `end.sum` or sender throughput. For iperf3 3.20 single-stream/omit=0, the loss denominator uses positive sender packets first; the receiver sequence counter is preserved separately. Reported loss is not rewritten. Missing optional jitter/loss stays `null`; a valid receiver summary has protocol status `ok`, with a warning message where applicable. Failed protocols have null measured values and preserve the other's successful result. Timeout is `timeout`, overall partial success is `partial`, both failures are `error`, and disabled tests are `skipped`. No raw packet payload is stored. The backward-compatible `collect()` function still returns only the four legacy fields.
+On Timeout, do not infer that storage failed. Compare authenticated server data by Agent ID, timestamp and actual network/target/metrics/status values. If there is not exactly one certain match, retain queue/originals and stop for SERVER-B verification. AI may still be running after the first database commit. Do not regenerate previous AI results to make a validation pass.
 
 ## systemd
 
-The one-shot service performs a diagnosis. The optional timer invokes it every 15 minutes; there is no continuously running TShark or iperf3 process. Install unit files and configure credentials before enabling the timer:
+`scripts/install_service.sh` installs templates without enabling the timer. The oneshot template uses `TimeoutStartSec=600`, the protected EnvironmentFile and an ordinary operating user with wireshark supplementary group. Current deployment may carry the matching timeout drop-in. This budget assumes Collector time <=360seconds and one upload; it does not bound server processing. No timer activation is part of release validation.
 
 ```bash
+# Installation target only; do not reinstall a functioning host merely to test:
 sudo bash scripts/install_service.sh
-sudoedit /etc/netdoctor-agent.env
-# Add NETDOCTOR_SERVER_URL and NETDOCTOR_API_KEY, then:
-sudo chmod 600 /etc/netdoctor-agent.env
-sudo systemctl enable --now netdoctor-agent.timer
-systemctl status netdoctor-agent.timer
-journalctl -u netdoctor-agent.service -n 50
+sudo systemctl disable --now netdoctor-agent.timer
+systemctl show netdoctor-agent.service -p TimeoutStartUSec -p NeedDaemonReload
+systemctl is-enabled netdoctor-agent.timer
 ```
 
-To run once: `sudo systemctl start netdoctor-agent.service`. To remove units: `sudo bash scripts/uninstall_service.sh`. The uninstall script retains the project and measurement data. The service runs as the installing user and includes the `wireshark` supplementary group.
+A deliberately requested `sudo systemctl start netdoctor-agent.service` runs one normal diagnosis; optional Probe/throughput remain disabled unless explicitly configured. Inspect Collector status, Pending and independent GET rather than interpreting a service exit alone as complete measurement success.
 
-## Fault simulation and reset
+## Experiments and restoration
 
-These commands are separate from the Agent. They require an explicit interface name and confirmation; `--yes` is for controlled automation. The script verifies the interface is the current default route and refuses to replace an unfamiliar qdisc. It runs one diagnosis, then its exit trap removes the netem qdisc. Each invocation briefly affects live traffic on that interface.
+Live-interface shaping and reset remain disabled in `scripts/fault_test.sh`; its `normal` operation still performs a real diagnosis/upload. Do not use the historical `.201` profile or delete the operating pfifo_fast qdisc.
 
-```bash
-sudo bash scripts/fault_test.sh normal wlp1s0
-sudo bash scripts/fault_test.sh latency wlp1s0   # 200 ms
-sudo bash scripts/fault_test.sh loss wlp1s0      # 10% loss
-sudo bash scripts/fault_test.sh mixed wlp1s0     # 100 ms + 5% loss
-sudo bash scripts/fault_test.sh reset wlp1s0     # manual recovery if interrupted
-tc qdisc show dev wlp1s0                         # verify baseline qdisc
-```
+Use `scripts/network_lab.py` only for separately approved private Namespace/veth experiments. Supported conditions are NORMAL, DELAY100ms, JITTER50ms20ms, JITTER_HIGH100ms50ms, LOSS5% and BANDWIDTH_LIMIT. Choose a fresh output directory, inspect result/cleanup/logs after each run and stop on failure. TBF's default is1Mbps; the historical comparison explicitly selected3Mbps. Namespace results are not physical Ethernet measurements and must not be queued as operating Measurement data.
 
-## Testing and troubleshooting
+The tool validates private namespaces/owned veth/qdisc hierarchy, uses a process deadline and flock, preserves Listener/Client originals and checks cleanup. No generic trap guarantees logs after SIGKILL or host failure. Recovery means inspecting owned resources and before/after qdisc/route/link; do not remove unknown host settings. Details and historical data are preserved in the project reports.
 
-`python3 -m unittest discover -s tests -v` runs fixture parser tests and a local HTTP mock for registration and offline queue replay. Tests do not need external network commands. `python3 -m compileall -q netdoctor` checks syntax.
+## Release evidence and remaining limits
 
-- `tshark` permission error: check `getcap /usr/bin/dumpcap`, `getent group wireshark`, and log in again after group assignment.
-- `link_speed_mbps: null`: Wi-Fi drivers may not expose `ethtool` speed or `iw` current TX bitrate; this is expected.
-- DNS resolver `partial`: one upstream DNS may time out while others succeed; see `metrics.dns.query_success`.
-- Traceroute `*`: intermediate routers often ignore probes; do not infer an outage solely from a timeout hop.
-- Upload pending: verify the server URL, API key, FastAPI availability, and `python3 -m netdoctor.main upload`.
-- `iperf3` skipped: configure a reachable `iperf_host` only when intentional.
+See `AGENT_RELEASE_READINESS.md` and `FINAL_END_TO_END_AGENT.md`. Historic low TCP sample, Cloudflare UDP refusal, earlier UDP partial failures, Counter reset detectability, OSI L5/L6 independence and absent IPv6/policy-routing coverage remain explicit limits. Optional iperf3 may be skipped in ordinary runs; health100/low_confidence is not proof that every Collector succeeded.
 
-For full removal, first uninstall the service, then remove the project directory and its local data only after backing up any queued measurements you need. System packages and the `wireshark` group membership are managed separately by the administrator.
+Keep original experiments, manifests, private ID and Pending/attempt state. Commit reviewed runtime/config/tests/docs separately from raw experiments, migration backups and personal files. No release tag, Git push, old-AI regeneration or operating-NIC impairment is performed by these procedures.

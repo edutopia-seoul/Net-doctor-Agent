@@ -307,9 +307,9 @@ class NetworkLabLoggingTests(unittest.TestCase):
             self.assertEqual(run.call_count, 2)
             self.assertIn("listener cleanup failed", json.loads((Path(directory)/"cleanup.json").read_text())["errors"])
 
-    def test_private_six_second_profile_does_not_relax_production_duration_limit(self):
+    def test_private_and_production_profiles_reject_over_ten_seconds(self):
         with self.assertRaises(ValueError):
-            lab.throughput.validate_settings(lab.SERVER_IP, tcp_duration=6, allowed_hosts=lab.SERVER_IP)
+            lab.throughput.validate_settings(lab.SERVER_IP, tcp_duration=11, allowed_hosts=lab.SERVER_IP)
         with tempfile.TemporaryDirectory() as directory:
             instance = lab.NetworkLab(directory)
             for duration in (0, 11, True, 6.0):

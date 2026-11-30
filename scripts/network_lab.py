@@ -241,7 +241,7 @@ class NetworkLab:
                                 "started_at": info["started_at"], "at": info["finished_at"]})
 
     def measure(self, duration=3):
-        # This explicit lab-only duration never changes production's 1..5 second validator.
+        # Explicit bounded duration; both lab and Agent respect the server's ten-second limit.
         if isinstance(duration, bool) or not isinstance(duration, int) or not 1 <= duration <= 10:
             raise ValueError("Lab duration must be an integer from 1 to 10 seconds")
         throughput.validate_settings(SERVER_IP, allowed_hosts=SERVER_IP)

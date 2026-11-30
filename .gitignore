@@ -8,5 +8,6 @@ __pycache__/
 data/agent-id
 data/pending/*
 !data/pending/.gitkeep
+data/upload_state/
 .local-tools/
 *.egg-info/

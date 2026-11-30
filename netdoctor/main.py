@@ -8,6 +8,7 @@ from pathlib import Path
 
 from netdoctor import __version__
 from netdoctor.api import client
+from netdoctor.api.upload_guard import upload_one
 from netdoctor.collectors import dns, http, interface, ping, tcp, tcp_probe, throughput, traceroute
 from netdoctor.collectors import link_layer_payload as link_layer
 from netdoctor.config import load
@@ -171,12 +172,14 @@ def upload_pending(config):
     directory = config["data_dir"] / "pending"
     if not config["server_url"] or not config["api_key"]:
         return 0, ["NETDOCTOR_SERVER_URL and NETDOCTOR_API_KEY are required"]
+    paths = sorted(directory.glob("*.json")) if directory.exists() else []
+    if len(paths) > 1:
+        return 0, ["Unattended batch replay disabled; preserve and reconcile queued Measurements"]
     sent = 0
     errors = []
-    for path in sorted(directory.glob("*.json")) if directory.exists() else []:
+    for path in paths:
         try:
-            client.upload(config, json.loads(path.read_text()))
-            path.unlink()
+            upload_one(config, path)
             sent += 1
         except (OSError, ValueError, RuntimeError, json.JSONDecodeError) as exc:
             errors.append(f"{path.name}: {str(exc)[:180]}")
@@ -213,6 +216,9 @@ def main(argv=None):
         for error in errors:
             print(error, file=sys.stderr)
         return 1 if errors else 0
+    if args.command == "diagnose" and list((config["data_dir"] / "pending").glob("*.json")):
+        print("Diagnosis blocked: pending data needs storage reconciliation; no automatic queue replay", file=sys.stderr)
+        return 1
     try:
         info = interface.collect(config)
     except (OSError, ValueError, RuntimeError) as exc:
@@ -233,7 +239,7 @@ def main(argv=None):
     print(f"Upload: {sent} sent, {len(errors)} pending")
     for error in errors:
         print(error, file=sys.stderr)
-    return 0
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":

@@ -1,7 +1,8 @@
 import os
 from pathlib import Path
 
-from netdoctor.collectors.throughput import validate_settings
+from netdoctor.collectors.throughput import ALLOWED_HOSTS, validate_settings
+from netdoctor.api.client import timeouts
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULTS = {
@@ -9,10 +10,12 @@ DEFAULTS = {
     "http_url": "https://example.com", "iperf_host": None,
     "iperf_port": 5201, "ping_count": 10, "traceroute_max_hops": 12,
     "tshark_duration_seconds": 5, "timeout_seconds": 15,
-    "iperf_enabled": False, "iperf_allowed_hosts": "192.168.0.201",
+    "iperf_enabled": False, "iperf_allowed_hosts": ALLOWED_HOSTS,
     "iperf_tcp_duration": 3, "iperf_tcp_bitrate_mbps": 5.0,
     "iperf_udp_duration": 3, "iperf_udp_bitrate_mbps": 2.0,
     "tcp_probe_enabled": False,
+    "http_connect_timeout_seconds": 5.0, "http_read_timeout_seconds": 180.0,
+    "http_deadline_seconds": 210.0,
 }
 
 
@@ -49,6 +52,7 @@ def load(path=None):
     validate_settings(result["iperf_host"], result["iperf_port"], result["iperf_tcp_duration"],
                       result["iperf_tcp_bitrate_mbps"], result["iperf_udp_duration"],
                       result["iperf_udp_bitrate_mbps"], result["iperf_allowed_hosts"])
+    timeouts(result)
     result["server_url"] = os.environ.get("NETDOCTOR_SERVER_URL", "").rstrip("/")
     result["api_key"] = os.environ.get("NETDOCTOR_API_KEY", "")
     result["data_dir"] = Path(os.environ.get("NETDOCTOR_DATA_DIR", ROOT / "data"))
