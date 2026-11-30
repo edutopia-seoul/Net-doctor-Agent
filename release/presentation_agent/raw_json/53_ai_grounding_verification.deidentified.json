@@ -1,0 +1,231 @@
+{
+  "measured_fact_count": 47,
+  "facts": [
+    {
+      "path": "metrics.link_layer.contract_version",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.link_layer.interface",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.link_layer.status",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.link_layer.sample_started_at",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.link_layer.sample_finished_at",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.link_layer.duration_seconds",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.link_layer.operstate",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.link_layer.speed_mbps",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.link_layer.duplex",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.gateway_ping.min_rtt_ms",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.gateway_ping.avg_rtt_ms",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.gateway_ping.max_rtt_ms",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.gateway_ping.packet_loss_pct",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.gateway_ping.jitter_ms",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.internet_ping.min_rtt_ms",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.internet_ping.avg_rtt_ms",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.internet_ping.max_rtt_ms",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.internet_ping.packet_loss_pct",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.internet_ping.jitter_ms",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.dns.system_ms",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.dns.google_ms",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.dns.resolved_ip",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.traceroute.hop_count",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.http.dns_ms",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.http.connect_ms",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.http.tls_ms",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.http.ttfb_ms",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.http.total_ms",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.http.status_code",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.tcp.captured_packets",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.tcp.retransmissions",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.tcp.retransmission_pct",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.tcp.duplicate_ack",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.tcp.rst",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.tcp.zero_window",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.throughput.udp_jitter_ms",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.throughput.udp_loss_pct",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.throughput.tcp_sender_mbps",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.throughput.tcp_receiver_mbps",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.throughput.tcp_retransmits",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.throughput.tcp_duration_seconds",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.throughput.udp_sender_mbps",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.throughput.udp_receiver_mbps",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.throughput.udp_lost_packets",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.throughput.udp_total_packets",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.throughput.udp_receiver_packets",
+      "matches_stored_measurement": true
+    },
+    {
+      "path": "metrics.throughput.udp_duration_seconds",
+      "matches_stored_measurement": true
+    }
+  ],
+  "measurement_observations": [
+    {
+      "evidence_id": "metrics.link_layer",
+      "matches_selected_measurement_fields": true
+    },
+    {
+      "evidence_id": "metrics.gateway_ping",
+      "matches_selected_measurement_fields": true
+    },
+    {
+      "evidence_id": "metrics.internet_ping",
+      "matches_selected_measurement_fields": true
+    },
+    {
+      "evidence_id": "metrics.dns",
+      "matches_selected_measurement_fields": true
+    },
+    {
+      "evidence_id": "metrics.traceroute",
+      "matches_selected_measurement_fields": true
+    },
+    {
+      "evidence_id": "metrics.http",
+      "matches_selected_measurement_fields": true
+    },
+    {
+      "evidence_id": "metrics.tcp",
+      "matches_selected_measurement_fields": true
+    },
+    {
+      "evidence_id": "metrics.tcp.controlled_probe",
+      "matches_selected_measurement_fields": true
+    }
+  ],
+  "tcp_probe_is_separate_evidence_not_merged": true,
+  "hypotheses": [],
+  "possible_causes": [],
+  "no_ai_analysis_post_used": true
+}

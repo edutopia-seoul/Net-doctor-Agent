@@ -29,3 +29,12 @@ Linux/Python>=3.10·표준라이브러리,buildsetuptools>=68,iproute2/iputils-p
 기본시연은data/validation/final_end_to_end_2026-11-30의원본을읽어#53/POST200/Collector/Score/LAB/OSI/AIv2를표시한다. 새진단은추가승인없이반복하지않는다. timer는disabled/Pending0/pfifo_fast/시간정상을유지한다. 운영NIC장애/reset은미지원이며Namespace결과는물리Ethernet으로해석하지않는다. 수집한netdevCounter는NIC전체트래픽이며Probe/TShark/iperf와분리한다.
 
 DNSCloudflare UDPrefusal위치·과거#43/JITTER-03근본원인·legacy26packet LOW_CONFIDENCE·L5/L6독립평가·IPv6전체경로관측등의기존한계는남는다. HealthScore100은전Collector성공이나전체경로정상확증이아니다. 최종수치는FINAL_END_TO_END_AGENT.md와원본JSON을사용한다.
+
+## 최종 릴리스 확정 단계 (2026-11-30)
+
+사용자가 annotated tag 생성을 명시적으로 승인했다. 제품 소스는 실측5a01e00과 동일하게 동결하고,
+최종 기술 문서·발표용 선별 사본만 문서 커밋으로 보존한 뒤 v3.0.0-demo를 로컬 생성한다.
+충돌·재현성 문제가 있으면 강제 생성하지 않으며 push는 하지 않는다. 이번 단계에서 측정/업로드/운영 설정 변경은 없다.
+최종 문서: FINAL_PROJECT_AGENT.md, RELEASE_NOTES.md, AGENT_INSTALLATION_GUIDE.md,
+AGENT_OPERATION_GUIDE.md, NETWORK_LAB_GUIDE.md, KNOWN_LIMITATIONS.md. 발표 자료는 release/presentation_agent/.
+최종 HEAD·tag·재현성·보존·ZIP hash는 release/FINAL_PACKAGE_METADATA.json 및 압축 내부 RELEASE_IDENTITY.json에 기록한다.
