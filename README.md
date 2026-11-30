@@ -48,7 +48,7 @@ Other collectors include Gateway/Internet RTT/loss, per-resolver DNS time/status
 
 ## Upload safety and actual timeouts
 
-The HTTP transport makes exactly one direct exchange: no retry and no redirect. A separate worker uses connect timeout5seconds and socket read/I/O timeout180seconds. The parent enforces an overall210-second deadline across startup/connect/headers/body; this is distinct from read inactivity timeout. Cleanup may add small process-reaping overhead. Registration has a smaller connect5/read10/deadline15 budget. SERVER-B itself has no guaranteed processing-time upper bound.
+The HTTP transport makes exactly one direct exchange: no retry and no redirect. A separate worker uses connect timeout5seconds and socket read/I/O timeout180seconds. The parent enforces an overall210-second deadline across startup/connect/headers/body; this is distinct from read inactivity timeout. Socket connect/TLS has the five-second limit; DNS resolution is covered by the overall deadline rather than a guaranteed five-second DNS limit. Cleanup may add small process-reaping overhead. Registration has a smaller connect5/read10/deadline15 budget. SERVER-B itself has no guaranteed processing-time upper bound.
 
 Before network transmission, `data/upload_state/` records a durable local attempt keyed by Agent ID/timestamp. Success needs a Measurement ID. Timeout, response loss, incomplete response or unknown sending state preserves the Pending JSON and blocks replay, including renamed copies. An exact authenticated GET match can confirm storage without sending another POST. A known connection failure before sending any request bytes is recorded as `not_sent`; any later attempt is an explicit single action, never an internal retry.
 
