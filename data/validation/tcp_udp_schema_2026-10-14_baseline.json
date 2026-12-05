@@ -1,0 +1,551 @@
+{
+  "server_api_version": "0.2.1",
+  "throughput_schema": {
+    "properties": {
+      "tcp_mbps": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Mbps"
+      },
+      "udp_mbps": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Mbps"
+      },
+      "udp_jitter_ms": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Jitter Ms"
+      },
+      "udp_loss_pct": {
+        "anyOf": [
+          {
+            "type": "number",
+            "maximum": 100,
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Loss Pct"
+      },
+      "tcp_target_mbps": {
+        "anyOf": [
+          {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Target Mbps"
+      },
+      "tcp_sender_mbps": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Sender Mbps"
+      },
+      "tcp_receiver_mbps": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Receiver Mbps"
+      },
+      "tcp_retransmits": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Retransmits"
+      },
+      "tcp_requested_duration_seconds": {
+        "anyOf": [
+          {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Requested Duration Seconds"
+      },
+      "tcp_duration_seconds": {
+        "anyOf": [
+          {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Duration Seconds"
+      },
+      "tcp_streams": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Streams"
+      },
+      "tcp_test_status": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "ok",
+              "error",
+              "timeout",
+              "skipped",
+              "unknown"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tcp Test Status"
+      },
+      "udp_target_mbps": {
+        "anyOf": [
+          {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Target Mbps"
+      },
+      "udp_sender_mbps": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Sender Mbps"
+      },
+      "udp_receiver_mbps": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Receiver Mbps"
+      },
+      "udp_lost_packets": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Lost Packets"
+      },
+      "udp_total_packets": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Total Packets"
+      },
+      "udp_receiver_packets": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Receiver Packets"
+      },
+      "udp_requested_duration_seconds": {
+        "anyOf": [
+          {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Requested Duration Seconds"
+      },
+      "udp_duration_seconds": {
+        "anyOf": [
+          {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Duration Seconds"
+      },
+      "udp_streams": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Streams"
+      },
+      "udp_datagram_bytes": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Datagram Bytes"
+      },
+      "udp_test_status": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "ok",
+              "error",
+              "timeout",
+              "skipped",
+              "unknown"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Udp Test Status"
+      },
+      "iperf_contract_version": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "iperf-summary-v1"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Iperf Contract Version"
+      },
+      "test_direction": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "agent_to_target"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Test Direction"
+      },
+      "test_status": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "error",
+              "skipped",
+              "unknown"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Test Status"
+      },
+      "iperf_version": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Iperf Version"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "ThroughputMetrics"
+  },
+  "target_schema": {
+    "properties": {
+      "internet_host": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Internet Host"
+      },
+      "dns_domain": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Dns Domain"
+      },
+      "http_url": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Http Url"
+      },
+      "iperf_host": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Iperf Host"
+      },
+      "iperf_port": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "maximum": 65535,
+            "minimum": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Iperf Port"
+      }
+    },
+    "type": "object",
+    "title": "TargetProfile"
+  },
+  "protected_measurement_hashes": {
+    "21": "95cbdee0e444d7a6b8efb0dbcf956109dbcbd555313dd3f56653e1ad3b4b4edf",
+    "22": "f4b122b7591a5763868f9b2211099de3115a9b7d4b139c8a41d00b7281e49fac",
+    "23": "f2ce09c675645c5179ea284b80af55b97a5710a891a3e4981c5d50b8b5e36a13",
+    "24": "8632a977a1f9fa7a631c72dfc57ac99b926596341ca8b225ae4072bbb8376598",
+    "25": "d5f9493643379e2ee3d1965671f2a8cc2ea6ebac23afb6db3fed930a777eff11",
+    "26": "4e8b46bc229ee992ab5601c9e1e1a90aa28caf157b936dedad31fc04f09cc39a",
+    "27": "56f19e3aabf20d545e601c056d64678062e4eab0eaff44b543c9f31e9f862257",
+    "28": "010e1c9ce253af587e7af5df0c138f04e9682529b919fca8fdaaed4b47132ee8",
+    "29": "55b3c514770d0c8be4f93d58f35be639b08e8b9c8890edbc78eb80d2a3836bcb",
+    "30": "78ed445b3cdd7f7e808b7570b79d361efd028aa71caa7eaea9a25b9be46826db",
+    "31": "58f1427ef2b26eeb93d38060bb4c2a3041e2a45f3e3dab8d5fe9590da243b495",
+    "32": "adaa08c7f4b75b937246146f441c450856f8accabbaf3b326c5e5603d163f41a",
+    "33": "80b535ff3f4e4bc168873a63ec9a46394e63523e2ec62cbea62e7572d93d7143",
+    "34": "94d9cdd9dbde946f7efc08b9ed55744228568aed80def722d21ac4857761857a",
+    "35": "6310660a7c9e50549a958b14977029e322ef1b5c9e304fbd007617f84cf8fbd8",
+    "36": "2df0ad8df03c7f69aafdd5b63b1ad2011cf00e3fa39effc58a0d622fbf5aca0f",
+    "37": "04768c9eba515c2e14970f29501eced58a81db4aae09dce36e00caf790901daf",
+    "38": "c884ccc007f2bd72b968874dcf27ffe8016e80858cf785c1a528056715ae494e",
+    "39": "b0ddc89c83505ef51106b688b6d45fa96fc570f4562bf7fa504a38f70d05247b",
+    "40": "c55ca3f3199e094e13049a262bd3bf862628d3de9a056ec07e086596efa7340a",
+    "41": "9e69c844b9aab4f0dfc92b0aad8e8b0f57a8f748969f62ffbd1c6dce9d42212b",
+    "42": "5e40c615291dd47e718d27dffd84929900bd544d21b4da005e7ddb25fc5e3add"
+  },
+  "agent_measurements_before": 33,
+  "protected_local_hashes": {
+    "data/experiments/final_four_conditions_2026-09-28.json": "467764a4dde0e0c55f7213457740fa12ee7edb7e48f234d34c36149a18b65251",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/measurements.csv": "4367cb3d93387ebde8a7d64ce29ebb7a4aceaf752b79a127c953b50603c09314",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/measurements.json": "31881a6ce98e7cc2686a5db06bbf540e7938816917951bd4474b21c0fe935d91",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/condition_summary.json": "e188a5653d60644996f00f382468829c0da24ce0561f5b8418d1c74de3ad3821",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/validation.json": "e8fe5e36faba14d1f74825f49158da03fcacab7a503b467a0f8d4028026dca8b",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/experiment_runner.py": "cb5f62eebf71277aa3568a9ec25b486477187e540ffd77fd06f6ec99453aed2a",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/recovery_measurement.csv": "33c4833ac15f22a04d62c8d19cbce4a8a93e34a517f3d68957b04f6ac412856b",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/final_checks.json": "784c2e45f5e60ac6f7629a0e8ad11c577363926a149a841b79e79e49de0c8cac",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/condition_summary.csv": "1258914a2950b19f4950606b696820fe4f739ecc3c372ecc11dc3f3ec9ba9d38",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/qdisc_snapshots.json": "8c5b72c79e54f92e433d3f68d503ef174251df20cc2ebb3e72e11d09e0342472",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/errors_and_events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/recovery_measurement.json": "e4ce7b8c514cfb617405ba0a416a5628b48c3284194c9ecd14577978910f8e14",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw_manifest.json": "b2eb02387902caf6fdf3d779ad75ebf72c2b04d4dee08a746a24230c690e6781",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/setup_notes.json": "9cf5293b13dd17c1f637885e994ae8fb8180b73eda2cd9ac18f13755e9b0aed5",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/config.json": "0334f2960853d34934461bb7497714acb105941df8bdd5559d52126e22f3b397",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-02_tcp.json": "909e2521888859575ec5ee4d7042f469d94ad7fe1d7beda1bf2729e557661bb5",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-01_udp.json": "f2501be2ea082b1114b3fe006d9781defdfdbe836d546e0ec6a4db8b295e2130",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-03_tcp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-01_tcp.summary.json": "0c80de6ddcc033007cadd869f299bc933347f0965e75b68174a3a29910601443",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-01_tcp.summary.json": "8b98b3b627906f2a06f643d1d397a075484a6b4c9f78608c5672d9d46600fbfa",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-03_tcp.json": "96d48d047703f3acc36f13b7f8c88ec6166c4f13f331cd565031159f3f8a66c5",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-02_udp.json": "a5a69d53526eb73cf74a4a5d79a9356dc90914d7ce0ad4c18cbcf0601df83df9",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/RECOVERY-01_tcp.summary.json": "15b2b26bd34d84a594ba218b5a3779b1c28f0c2ac12c7fb6a1e87bc6f94fc738",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-01_tcp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-03_udp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-03_tcp.json": "a254d1495a10939afff3054a077923513ef92b1d30d17e1710cc623c28225fd1",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-02_udp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-01_udp.json": "7fcc8b70353ff4aee951183e25c1bd4049cf129b02fc9a60a29cc3ff96d9e20a",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-03_tcp.summary.json": "5a6245c7e28943508ec14b149e52e370a8492426b2f346fadd008958858ce85e",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/RECOVERY-01_tcp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-02_tcp.summary.json": "b8283153cfcb8c2eee01d57cc7f077cb399a0f79e0fd0f40d4d4b86c1012785b",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-03_tcp.json": "e94e481511dbaaa84bd71768a1dd7fde2ea6e31371a432a941e98a03e3de6b51",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-03_udp.summary.json": "f8a2a1e62a55a3538d13815206b9c21e48f44a80d61886ac5b20b590f3b70f81",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-03_udp.json": "ce362f1e19d608210d109ece4e4768fddf0a6327db0dc72961f068913f23e582",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-01_udp.summary.json": "53de334315399465f6fb9f4f1add5777f24bc2441a4a37f11c164232187f1d19",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-01_tcp.json": "c7deb4824a48704bfcea5053b74aac5db3e5ad5f973eb2bc1f1b04b8e98b358a",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-02_tcp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-02_udp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-03_udp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-01_udp.summary.json": "180bf4ca170dbcd6848bc0df156e9ad53ef00a9e8790fcc81ca1b2694a66c1bf",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/RECOVERY-01_udp.json": "7693b27e31eea94888e47631a67a81bfbc3a350f6ec0a5d9d92fbc528d092cc2",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-02_udp.json": "810bde681818580eff5e4a3f274e1a8f4d8da345b51cd421d983e3f5db3a734b",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-03_udp.summary.json": "0f9cfc352e6fd910a25b25f39ad9ce40801f371a6ba0bfedac8a9c0e0880890f",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-01_udp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-01_udp.summary.json": "fd6625f71277293dd6af5942cd71d716bc24a9447fa1d62468a105ba04301b16",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-03_udp.summary.json": "2dd56b8d04acc709caa65d530ae51ccd47d9e306c520b48a8b193870c567694c",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-02_tcp.json": "706e3d7e5014cd738d0e2de76dd1889eebcc7be972e86ddcccdbece72b8ee54f",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-03_tcp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-02_udp.summary.json": "4b06df7e53a7190c3663a09e48adb44d0464d3b75fe6c8f20ed86f9e6816fb40",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-02_udp.json": "e8831f6819097e2ab7167ee192325de956ce104f32a73a1407a431a32b50d86b",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-01_tcp.json": "70ffcc2212dfe8f3fa821a38dbf2a62f44cc2f80932593d616c51b2d3f1426a1",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-01_tcp.summary.json": "e056f0fbaf335f40ffce42ef4505d728550546f18b9ed25462330abee929667c",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-03_udp.json": "19e9d26fb5345b2084001ab47bf53e2d94d48c518e1fab0ae91faa74d6d2b84d",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-02_tcp.summary.json": "b4ca49bc1b117663c014d3ade0b507fb07f465b1ef495f0076626dd1753b9274",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-02_udp.json": "024b1a03627cfae9a2e4070bac7ed7fe1b6a33512eb57e9507c504c5ae89d007",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-01_tcp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-02_tcp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-02_udp.summary.json": "d988ba73f7e7488dde923b774438cf07b7af38396a0015509e164dfaf0183df3",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-02_udp.summary.json": "7b8acc8f3b030ad7b5b365fbf4ada0f53cb312dfa6ef6421363c6fbdfa0cf438",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-01_udp.json": "166253893e228df0fb17149607afa05fbe2aa843e3c837161e2100a4934afb96",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-01_tcp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-01_udp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-03_tcp.summary.json": "6db6a391f5572c4aa8c7c15581f300de49b9da4e0c8aa5a6bb52e844ca89112e",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-02_tcp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-03_tcp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-02_tcp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-02_tcp.json": "706120b1cccdbf5e5c204e6e8ef5bda88a6a3044c862854b3b8a304c67753f61",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-03_udp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-03_udp.json": "a70b142d433176cdd40209f85c53404804d5eb1978388ad2365e300d7bbedfac",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-03_udp.json": "1dcbd3f398f18fb83b5e5a56f9efd4171a5e473f109160c46db49f14c42ed04b",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-02_udp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-03_udp.summary.json": "b510320ab628d4a14e326ebb39976e58c8aadcaf7e30fb299a9e558f509751e3",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-01_udp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-03_tcp.summary.json": "22f148f5990c64c3a47c320d1f229064de515ac1c6a871ea340f324770889e60",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-02_udp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-03_udp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-02_tcp.summary.json": "ba4072837a37d0bcf5a6e317af4ab153f80000438a8ef52de38b6967912c7d24",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/JITTER-01_tcp.json": "0b5ca5dc7f9de69ecdbff0423d65e83d310dbbc78b3c417eb84c89af69a22809",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-01_tcp.json": "0a66bc54413cd5ceb2c1b03379b5114fb0a1056dd2769cfd6d11405f9f54a8c6",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-01_tcp.summary.json": "e5425559934af74950fa5e58885e1b6df4a8331e63bffd4ec340a204bb18fa87",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-01_tcp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/RECOVERY-01_udp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/RECOVERY-01_tcp.json": "967fa938b272b9ad903a91f06e39d33ec330c66c252ba7574cb8311165a1b991",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-03_tcp.json": "39b6f4b4333276fcc713ee7fccaa72b74209e3c26d87b76d9d7e7c5c57967b2c",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-02_tcp.json": "78f8743820bf4104d315a0e1386033cd98ffb146f705dc608f4d78632abb2e79",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-01_udp.json": "ab2ecd18603be8438ae117fe936c12018eb1f9d51ea03509f3a18602fed4c599",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-03_tcp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/RECOVERY-01_udp.summary.json": "378be43606588275065eab80aa3ed07e31bcfc74f34e53bc902d79a6824b1eec",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-03_tcp.summary.json": "f21993b7c55e36b761e7f556777638a054546d0d1097c250b4c3abca62e6c982",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-02_udp.summary.json": "8a9877c1ec8cc4aeeeeb2f1576d22542b3986d249419e9b6e1a36ef76c4766a0",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/LOSS-02_tcp.summary.json": "a4b5d9667ca2a78cf6291a448116c732806040a7135cd77b7ae18499bdcee614",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/NORMAL-01_udp.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/experiments/tcp_udp_fault_comparison_2026-10-13/raw/DELAY-01_udp.summary.json": "a6ab91dc1b254819dc2c03583513d9a1abf5cde97160b2136994a8ecc3035114",
+    "data/validation/health_score_v11_2026-10-04_baseline.json": "5f047c4a4dc536b3ae081c104d05979b60a9935ac33bb71893332a222ea836d4",
+    "data/validation/iperf3_integration_2026-10-09_final_checks.json": "5196959a10cd6a228654d215fe85181c0e8c2744df8c859215e781e9c93b0172",
+    "data/validation/health_score_v11_2026-10-04_preflight.json": "fb984db0bc69b5cb62ca7d7c57540907b6dc032f9e52e445b83fa6b045896a9b",
+    "data/validation/health_score_v11_2026-10-08_result.json": "f39d757653ddbae0350d873bd131a72966c983bfc6ee921c6db77347696bac94",
+    "data/validation/iperf3_integration_2026-10-09_measurement.json": "dd19fbcbb2980973d751c39952850d9bea7f503fd7bdc17fc0a6caad80a09704",
+    "data/validation/health_score_v11_2026-10-08_queue_reconciliation.json": "4cd043533e5e6678f9cd4f0ab114b87f80c26afc503b3fc3b3aec87ace5f7928",
+    "data/validation/health_score_v11_2026-10-08_final_checks.json": "4996021b6bf967e47cd6d6cc2b390bafe1791617436f4c154d348e9527e0d00b",
+    "data/validation/health_score_v11_2026-10-08_time_snapshot.json": "a358d7e428e73cb8a7db3344514a6f822c61515bb900520a2b462015559a19db",
+    "data/validation/health_score_v11_2026-10-08_baseline.json": "f36196a7d0368ecb8c372136d3bb30af7e3c8214028f8088f740659f4d6bfe70",
+    "data/validation/iperf3_integration_2026-10-09_server_checks.json": "fee1bcfe43324a945504ea885a498248ee21d089e6acdb795402217229ef1799",
+    "data/validation/iperf3_integration_2026-10-09_smoke.json": "a9cd163d5f30d1fd98f26256eea4b23457220aeff57af8da95b96d1b69337188",
+    "config.yaml": "62c22235defd942ce277899dfa7898cdfb9d844124165441a99640932f16dacc",
+    "config.iperf-smoke.yaml": "81206a8a1af5441069e60844c346e1a7a216c1cfe314aac80c3d9156dffadfb5",
+    "data/agent-id": "8eac26e0b347ff87d9af4d6b8a4c5d06d349cce6dbc97087be7328f016b7e407"
+  }
+}

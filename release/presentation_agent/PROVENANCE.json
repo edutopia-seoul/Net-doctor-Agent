@@ -1,0 +1,239 @@
+{
+  "version": "presentation-provenance-v1",
+  "original_files_modified": false,
+  "copy_policy": "Shareable copies only. No environment files, credentials, PCAP, registration identity or whole data tree.",
+  "original_file_hashes_are_not_copy_hashes": true,
+  "files": [
+    {
+      "source": "data/experiments/final_tcp_udp_validation_2026-11-29/diagnostic_inputs.json",
+      "original_sha256": "9d31bd568d2761ac3e255078940ed184420aff80eba42b8616288fc670b3c375",
+      "presentation_file": "raw_json/diagnostic_inputs_28_sets.json",
+      "presentation_sha256": "ac34b8303db060d340f96390ffb5c8ad0187a5589f5730869f9fb0f9abc45fad",
+      "transformation": "merged existing isolated records; retained 27-field throughput, scope, session, qdisc, client errors; no new evaluation"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_supplement_2026-11-30/diagnostic_inputs.json",
+      "original_sha256": "6bae81adad1bb3a453176e40953078e30fec334d7a9ac5c0e0dbc610e3d0aef2",
+      "presentation_file": "raw_json/diagnostic_inputs_28_sets.json",
+      "presentation_sha256": "ac34b8303db060d340f96390ffb5c8ad0187a5589f5730869f9fb0f9abc45fad",
+      "transformation": "merged existing isolated records; retained 27-field throughput, scope, session, qdisc, client errors; no new evaluation"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_validation_2026-11-29/all_experiments.csv",
+      "original_sha256": "a1ff256c496ca65ac19dfb2397c9a6f53fe930b661991829f68d0678c67c8d7e",
+      "presentation_file": "csv/wired_baseline_46_50.csv",
+      "presentation_sha256": "0bcce5e7644262351d0745b95ab2a9cd289d648d39d692c68582d6d706497c1e",
+      "transformation": "filtered five physical Ethernet records; values unchanged"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_validation_2026-11-29/all_experiments.csv",
+      "original_sha256": "a1ff256c496ca65ac19dfb2397c9a6f53fe930b661991829f68d0678c67c8d7e",
+      "presentation_file": "csv/initial_session_all_30_planned_rows.csv",
+      "presentation_sha256": "a1ff256c496ca65ac19dfb2397c9a6f53fe930b661991829f68d0678c67c8d7e",
+      "transformation": "byte-identical selected CSV copy"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_validation_2026-11-29/condition_statistics.csv",
+      "original_sha256": "47eb44aea53bc5a91685406b0359092b72b44ebabbf339a447090e2335ea18f0",
+      "presentation_file": "csv/initial_session_statistics.csv",
+      "presentation_sha256": "47eb44aea53bc5a91685406b0359092b72b44ebabbf339a447090e2335ea18f0",
+      "transformation": "byte-identical selected CSV copy"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_supplement_2026-11-30/all_experiments.csv",
+      "original_sha256": "e5008775d07b084f6bbf81eb98d66494d56f0393d8f78ae30a53acb302748792",
+      "presentation_file": "csv/supplement_session_15_sets.csv",
+      "presentation_sha256": "e5008775d07b084f6bbf81eb98d66494d56f0393d8f78ae30a53acb302748792",
+      "transformation": "byte-identical selected CSV copy"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_supplement_2026-11-30/condition_statistics.csv",
+      "original_sha256": "4b38203d8dbf4897b561d57d6ee11f4cd64a7d1a4983349c65c0a5f877b5e4b7",
+      "presentation_file": "csv/supplement_session_statistics.csv",
+      "presentation_sha256": "4b38203d8dbf4897b561d57d6ee11f4cd64a7d1a4983349c65c0a5f877b5e4b7",
+      "transformation": "byte-identical selected CSV copy"
+    },
+    {
+      "source": "data/experiments/tcp_udp_fault_comparison_2026-10-13/measurements.csv",
+      "original_sha256": "4367cb3d93387ebde8a7d64ce29ebb7a4aceaf752b79a127c953b50603c09314",
+      "presentation_file": "csv/historical_wifi_12_sets.csv",
+      "presentation_sha256": "4367cb3d93387ebde8a7d64ce29ebb7a4aceaf752b79a127c953b50603c09314",
+      "transformation": "byte-identical selected CSV copy"
+    },
+    {
+      "source": "data/experiments/tcp_udp_fault_comparison_2026-10-13/condition_summary.csv",
+      "original_sha256": "1258914a2950b19f4950606b696820fe4f739ecc3c372ecc11dc3f3ec9ba9d38",
+      "presentation_file": "csv/historical_wifi_statistics.csv",
+      "presentation_sha256": "1258914a2950b19f4950606b696820fe4f739ecc3c372ecc11dc3f3ec9ba9d38",
+      "transformation": "byte-identical selected CSV copy"
+    },
+    {
+      "source": "data/experiments/tcp_udp_fault_comparison_2026-10-13/recovery_measurement.csv",
+      "original_sha256": "33c4833ac15f22a04d62c8d19cbce4a8a93e34a517f3d68957b04f6ac412856b",
+      "presentation_file": "csv/historical_wifi_recovery.csv",
+      "presentation_sha256": "33c4833ac15f22a04d62c8d19cbce4a8a93e34a517f3d68957b04f6ac412856b",
+      "transformation": "byte-identical selected CSV copy"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_supplement_2026-11-30/campaign_statistics.json",
+      "original_sha256": "9ce5c1716980efa681f4646937644c4756fc34677a4068ec6ba22fb17b58f873",
+      "presentation_file": "csv/lab_campaign_statistics.csv",
+      "presentation_sha256": "2aa6eeee486a46d8b43e7e28544d967cb816562b253e44290b38126d64a24d65",
+      "transformation": "existing statistics serialized as CSV; no recalculation"
+    },
+    {
+      "source": "data/experiments/final_four_conditions_2026-09-28.json",
+      "original_sha256": "467764a4dde0e0c55f7213457740fa12ee7edb7e48f234d34c36149a18b65251",
+      "presentation_file": "csv/historical_four_conditions_20_measurements.csv",
+      "presentation_sha256": "1164d7f9f1c842c0d08921546c872ca220676bb8f88ec5cdddb653395f6c988c",
+      "transformation": "records only; excluded enclosing agent identity"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/NORMAL-01/tcp.json",
+      "original_sha256": "d7b5c73193c8965aa3c37324a371f28e16a46b3afddf4868198c1c3a67682498",
+      "presentation_file": "raw_json/NORMAL-01_tcp.deidentified.json",
+      "presentation_sha256": "d5af4d65d8c3c422afebd6d0abc933d37192e143d571ab59a296bfc5e096f234",
+      "transformation": "deidentified tool JSON copy; host/session identifiers redacted, measured values unchanged"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/NORMAL-01/udp.json",
+      "original_sha256": "8fbb28212676b7bcdd0564efca587fd45ab48287d122e865811bd0dd64ca6d94",
+      "presentation_file": "raw_json/NORMAL-01_udp.deidentified.json",
+      "presentation_sha256": "641ae4a582743075a49f8cc9ac4e5ff267be9a483ffefe9675b791babe94e2ea",
+      "transformation": "deidentified tool JSON copy; host/session identifiers redacted, measured values unchanged"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/JITTER-03/tcp.json",
+      "original_sha256": "6d81742d6de203ec68d44b10c07858772307ee9faac4c12f787fc9d8aa3e6101",
+      "presentation_file": "raw_json/JITTER-03_tcp.deidentified.json",
+      "presentation_sha256": "320bcf016909fbcd4f60ee6d27695f419e1db8417c8cbbbeec0b9a9b0aa28dc3",
+      "transformation": "deidentified tool JSON copy; host/session identifiers redacted, measured values unchanged"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/JITTER-03/udp.json",
+      "original_sha256": "e329c5bf90abfaef5b76b665584c0f76bb5b22fa2313126c03bae1ddf47b2e71",
+      "presentation_file": "raw_json/JITTER-03_udp.deidentified.json",
+      "presentation_sha256": "0391b5306d9617e3958a4454544d2f02beb28a9eb48c97f5ba8975a30e76573f",
+      "transformation": "deidentified tool JSON copy; host/session identifiers redacted, measured values unchanged"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/BANDWIDTH-03/tcp.json",
+      "original_sha256": "4eacb305d8731bc7b649d9cf87f8cac40357cffaedb0732eaadb10c908de9238",
+      "presentation_file": "raw_json/BANDWIDTH-03_tcp.deidentified.json",
+      "presentation_sha256": "bc2f45511f7292f185e0ed340f496575db8c5ff78c15e91c0ba97060df397a6f",
+      "transformation": "deidentified tool JSON copy; host/session identifiers redacted, measured values unchanged"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/BANDWIDTH-03/udp.json",
+      "original_sha256": "030c548d9f282a1d6be17fa15eecc11c0938c0daaaf84b0529a0619a64874c8e",
+      "presentation_file": "raw_json/BANDWIDTH-03_udp.deidentified.json",
+      "presentation_sha256": "3d1ca8c4a0ccd6c1a8ae85026e149ad216605cb4704a7ec53688533013ff33c6",
+      "transformation": "deidentified tool JSON copy; host/session identifiers redacted, measured values unchanged"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/JITTER_HIGH-01/tcp.json",
+      "original_sha256": "a4b79fff846de91aa9fb9ebb6900f918fe5e7e5007b17820639b5afefb400aca",
+      "presentation_file": "raw_json/JITTER_HIGH-01_tcp.deidentified.json",
+      "presentation_sha256": "1e0cbdcd4312172844ab0850701b91b025651c31a7ca26d1045c9270c0eaa035",
+      "transformation": "deidentified tool JSON copy; host/session identifiers redacted, measured values unchanged"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/JITTER_HIGH-01/udp.json",
+      "original_sha256": "18dae4b3bea7dc4242cb14f7849d36451cd6dea4dc07059c0f84c27a18d59bb0",
+      "presentation_file": "raw_json/JITTER_HIGH-01_udp.deidentified.json",
+      "presentation_sha256": "0fe75b13006aaf403583bd94a7b090f48e757ec842796245aff93128c98a808c",
+      "transformation": "deidentified tool JSON copy; host/session identifiers redacted, measured values unchanged"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/JITTER_HIGH-02/tcp.json",
+      "original_sha256": "8206154b1bf8dc6557d782f95fb0e6d48050670135363e1b62499a191deaf28d",
+      "presentation_file": "raw_json/JITTER_HIGH-02_tcp.deidentified.json",
+      "presentation_sha256": "1c85767b867c43bb8862e2816e8f845439815a49f4fc5d90b90e1d0089e3d905",
+      "transformation": "deidentified tool JSON copy; host/session identifiers redacted, measured values unchanged"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/JITTER_HIGH-02/udp.json",
+      "original_sha256": "6c681751f2bd55e89ab79a76941a88f241026a08c27fb2a8c6438e6a7c515786",
+      "presentation_file": "raw_json/JITTER_HIGH-02_udp.deidentified.json",
+      "presentation_sha256": "153afd102f15b01404d7ba6e764e1f5af959d6f81bf967d70d96537b00c20534",
+      "transformation": "deidentified tool JSON copy; host/session identifiers redacted, measured values unchanged"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/JITTER_HIGH-03/tcp.json",
+      "original_sha256": "473053c97c523ba72588997c09942c4614c957fbfb353ad3aeb11e74d65b1ba0",
+      "presentation_file": "raw_json/JITTER_HIGH-03_tcp.deidentified.json",
+      "presentation_sha256": "aa69b3da07c71a42bae77ff123ccbc751ec682972632606d453d9a31021878e4",
+      "transformation": "deidentified tool JSON copy; host/session identifiers redacted, measured values unchanged"
+    },
+    {
+      "source": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/JITTER_HIGH-03/udp.json",
+      "original_sha256": "12eb07177ad424c5095d2679a7f34dc0679d0ea6655898d660be94ba07fcf5c0",
+      "presentation_file": "raw_json/JITTER_HIGH-03_udp.deidentified.json",
+      "presentation_sha256": "77e2c0154d5291cca9139bee79e8c825a0597c7326e23957664c6d1b327fba8e",
+      "transformation": "deidentified tool JSON copy; host/session identifiers redacted, measured values unchanged"
+    },
+    {
+      "source": "data/validation/measurement_quality_2026-11-30/measurement.json",
+      "original_sha256": "0f5fb340d47135dea6dc6732d4168b88c4cbcd6b7b9a334dc91040a4990ea5fa",
+      "presentation_file": "raw_json/measurement_51.deidentified.json",
+      "presentation_sha256": "31e8625e6e9771cf92f54f52d8098b356e4a988d7879a53034318de4fb406089",
+      "transformation": "deidentified Payload; replaced agent_id with synthetic UUID; all actual metrics, timestamps and LAN addresses unchanged; NOT FOR POST"
+    },
+    {
+      "source": "data/validation/link_layer_integration_2026-11-30/measurement.json",
+      "original_sha256": "4258d3a307250bedd47dd372eec138750c5f6f3e759f5d235451a5a36fb4f7bd",
+      "presentation_file": "raw_json/measurement_52.deidentified.json",
+      "presentation_sha256": "cca24056b2453fe78fa8e180a4efb1b8828349820fdd2f03bd9db70b0a1407af",
+      "transformation": "deidentified Payload; replaced agent_id with synthetic UUID; all actual metrics, timestamps and LAN addresses unchanged; NOT FOR POST"
+    },
+    {
+      "source": "data/validation/final_end_to_end_2026-11-30/measurement.json",
+      "original_sha256": "daa91d305e99f65664e5cac818b3cb3406c7f5370d3a029170c96d03d1c630d5",
+      "presentation_file": "raw_json/measurement_53.deidentified.json",
+      "presentation_sha256": "37273a4870a6dac1e06a95c6a8dfc9474357c2aca0290229cf2de46a28b0a2a6",
+      "transformation": "deidentified Payload; replaced agent_id with synthetic UUID; all actual metrics, timestamps and LAN addresses unchanged; NOT FOR POST"
+    },
+    {
+      "source": "data/validation/final_end_to_end_2026-11-30/get_measurement.json",
+      "original_sha256": "41f6d3c6f9d88a9bd78b36dd871869560649b131f8e2d92cb91f0785c601e98b",
+      "presentation_file": "raw_json/53_get_measurement.deidentified.json",
+      "presentation_sha256": "6ff5ec4ea0b6efc2a44545d3ace45cee19c98428c09c385ab66e6536df3ecb25",
+      "transformation": "deidentified existing server/verification response copy; not a new evaluation"
+    },
+    {
+      "source": "data/validation/final_end_to_end_2026-11-30/diagnosis.json",
+      "original_sha256": "3c4a9db16f5caf8c59f9ea92155177c61c8b67e2c84fe4900d2359fdc2127ac6",
+      "presentation_file": "raw_json/53_diagnosis.deidentified.json",
+      "presentation_sha256": "ac0d8cb0fde04a876963e0454b19b51624f7b63effb3c75378efefba90f9fe3b",
+      "transformation": "deidentified existing server/verification response copy; not a new evaluation"
+    },
+    {
+      "source": "data/validation/final_end_to_end_2026-11-30/health_score.json",
+      "original_sha256": "b8aecf5c5bed5d4b3696b8adec10eb8ae8335cc788e5f3bf21568c0c326aa2d1",
+      "presentation_file": "raw_json/53_health_score.deidentified.json",
+      "presentation_sha256": "b8aecf5c5bed5d4b3696b8adec10eb8ae8335cc788e5f3bf21568c0c326aa2d1",
+      "transformation": "deidentified existing server/verification response copy; not a new evaluation"
+    },
+    {
+      "source": "data/validation/final_end_to_end_2026-11-30/performance.json",
+      "original_sha256": "95aa8001f996cc9795926b55c4b6d7de953ebdb5aa794dbe79b3e5edd271d742",
+      "presentation_file": "raw_json/53_performance.deidentified.json",
+      "presentation_sha256": "95aa8001f996cc9795926b55c4b6d7de953ebdb5aa794dbe79b3e5edd271d742",
+      "transformation": "deidentified existing server/verification response copy; not a new evaluation"
+    },
+    {
+      "source": "data/validation/final_end_to_end_2026-11-30/network_layers_v1_1.json",
+      "original_sha256": "c52c9df52f01d4ec7e9e865b9570557de22b6635eaa7fc2ca16ce6657b4ccbe5",
+      "presentation_file": "raw_json/53_network_layers_v1_1.deidentified.json",
+      "presentation_sha256": "c52c9df52f01d4ec7e9e865b9570557de22b6635eaa7fc2ca16ce6657b4ccbe5",
+      "transformation": "deidentified existing server/verification response copy; not a new evaluation"
+    },
+    {
+      "source": "data/validation/final_end_to_end_2026-11-30/ai_grounding_verification.json",
+      "original_sha256": "747b12e3efb1372fbed3bfc55b1345ebbdbc038bfd66648650bdd874e167a62d",
+      "presentation_file": "raw_json/53_ai_grounding_verification.deidentified.json",
+      "presentation_sha256": "747b12e3efb1372fbed3bfc55b1345ebbdbc038bfd66648650bdd874e167a62d",
+      "transformation": "deidentified existing server/verification response copy; not a new evaluation"
+    }
+  ]
+}

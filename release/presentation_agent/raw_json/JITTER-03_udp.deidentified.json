@@ -1,0 +1,10 @@
+{
+  "start": {
+    "connected": [],
+    "version": "iperf 3.20",
+    "system_info": "<redacted>"
+  },
+  "intervals": [],
+  "end": {},
+  "error": "unable to receive control message - port may not be available, the other side may have stopped running, etc.: Connection reset by peer"
+}

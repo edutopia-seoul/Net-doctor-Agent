@@ -1,0 +1,139 @@
+{
+  "all_raw_json_are_shareable_copies_not_originals": true,
+  "agent_id_is_synthetic_in_measurement_copies": true,
+  "raw_json_not_for_api_upload": true,
+  "preserved": "Numeric precision, null, actual timestamps, measurement IDs, LAN experiment addresses and metric values.",
+  "redaction_rules": [
+    "agent_hostname",
+    "agent_id",
+    "api_key",
+    "authorization",
+    "boot_id",
+    "cookie",
+    "hostname",
+    "mac",
+    "mac_address",
+    "machine_id",
+    "netdoctor_api_key",
+    "password",
+    "private_key",
+    "system_info",
+    "x-netdoctor-key"
+  ],
+  "applied_redactions": [
+    {
+      "field": "start.system_info",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.cookie",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.system_info",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.cookie",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.system_info",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.cookie",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.system_info",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.system_info",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.cookie",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.system_info",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.cookie",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.system_info",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.cookie",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.system_info",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.cookie",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.system_info",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.cookie",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.system_info",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.cookie",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.system_info",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.cookie",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.system_info",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "start.cookie",
+      "action": "redacted host or session identifier"
+    },
+    {
+      "field": "agent_id",
+      "action": "replaced agent identity with synthetic UUID"
+    },
+    {
+      "field": "agent_id",
+      "action": "replaced agent identity with synthetic UUID"
+    },
+    {
+      "field": "agent_id",
+      "action": "replaced agent identity with synthetic UUID"
+    },
+    {
+      "field": "agent_id",
+      "action": "replaced agent identity with synthetic UUID"
+    },
+    {
+      "field": "measurement.agent_id",
+      "action": "replaced agent identity with synthetic UUID"
+    }
+  ],
+  "payload_53_source_sha256": "daa91d305e99f65664e5cac818b3cb3406c7f5370d3a029170c96d03d1c630d5",
+  "payload_53_copy_sha256": "37273a4870a6dac1e06a95c6a8dfc9474357c2aca0290229cf2de46a28b0a2a6"
+}

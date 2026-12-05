@@ -1,0 +1,23 @@
+{
+  "verified_at": "2026-11-29T13:11:50.143295+00:00",
+  "old_data_files_checked": 181,
+  "old_data_unchanged": true,
+  "agent_id_preserved": true,
+  "existing_server_measurements_checked": 36,
+  "old_server_measurements_unchanged": true,
+  "ids_21_to_45_unchanged": true,
+  "new_ids": [
+    50,
+    49,
+    48,
+    47,
+    46
+  ],
+  "isolated_measurements_uploaded": 0,
+  "isolated_sets_attempted": 13,
+  "isolated_sets_not_executed": 12,
+  "stopped_after_first_lab_error": true,
+  "api_key_absent_from_artifacts": true,
+  "lock_reacquired": true,
+  "tool_commit": "bff0ab6adc64a2bfc485f3f15eb3fbcd1100dd9b"
+}

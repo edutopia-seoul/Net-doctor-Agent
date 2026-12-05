@@ -1,0 +1,17 @@
+Obtaining file:///tmp/netdoctor-rc-f0a1ilvd/checkout
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: netdoctor-agent
+  Building editable for netdoctor-agent (pyproject.toml): started
+  Building editable for netdoctor-agent (pyproject.toml): finished with status 'done'
+  Created wheel for netdoctor-agent: filename=netdoctor_agent-0.1.0-0.editable-py3-none-any.whl size=3069 sha256=5c526faf88c3490aa9a6189d78d2fc87d253c2946dd76857ac84accc62f74581
+  Stored in directory: /tmp/pip-ephem-wheel-cache-70ob0t6n/wheels/0f/63/5f/17d1a5210e951383dd526db8e361bf6ed576dc000b40a92435
+Successfully built netdoctor-agent
+Installing collected packages: netdoctor-agent
+  Attempting uninstall: netdoctor-agent
+    Found existing installation: netdoctor-agent 0.1.0
+    Not uninstalling netdoctor-agent at /home/ikeawolf/NetDoctor-Agent/.venv/lib/python3.14/site-packages, outside environment /tmp/netdoctor-rc-f0a1ilvd/venv
+    Can't uninstall 'netdoctor-agent'. No files were found to uninstall.
+Successfully installed netdoctor-agent-0.1.0

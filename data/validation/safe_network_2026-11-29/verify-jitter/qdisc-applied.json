@@ -1,0 +1,51 @@
+{
+  "qdiscs": [
+    {
+      "kind": "netem",
+      "handle": "10:",
+      "root": true,
+      "refcnt": 9,
+      "options": {
+        "limit": 1000,
+        "delay": {
+          "delay": 0.05,
+          "jitter": 0.02,
+          "correlation": 0
+        },
+        "seed": 8429243578363237129,
+        "ecn": false,
+        "gap": 0
+      }
+    }
+  ],
+  "statistics": [
+    {
+      "kind": "netem",
+      "handle": "10:",
+      "root": true,
+      "refcnt": 9,
+      "options": {
+        "limit": 1000,
+        "delay": {
+          "delay": 0.05,
+          "jitter": 0.02,
+          "correlation": 0
+        },
+        "seed": 8429243578363237129,
+        "ecn": false,
+        "gap": 0
+      },
+      "bytes": 0,
+      "packets": 0,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0
+    }
+  ],
+  "classes": [],
+  "filters": [],
+  "ingress_filters": [],
+  "egress_filters": []
+}

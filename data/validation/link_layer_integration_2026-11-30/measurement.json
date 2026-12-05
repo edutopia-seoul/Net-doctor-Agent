@@ -1,0 +1,292 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "549dc09b-4438-4e02-ad3b-2e70c4110b95",
+  "timestamp": "2026-11-29T17:48:40.025365+00:00",
+  "target_profile": {
+    "internet_host": "1.1.1.1",
+    "dns_domain": "example.com",
+    "http_url": "https://example.com",
+    "iperf_host": null,
+    "iperf_port": 5201
+  },
+  "network": {
+    "default_interface": "enp1s0",
+    "local_ip": "192.168.0.4",
+    "gateway": "192.168.0.1",
+    "dns_servers": [
+      "1.0.0.1",
+      "8.8.4.4"
+    ]
+  },
+  "metrics": {
+    "link_layer": {
+      "contract_version": "link-layer-v1",
+      "interface": "enp1s0",
+      "status": "ok",
+      "sample_started_at": "2026-11-29T17:48:40.026508+00:00",
+      "sample_finished_at": "2026-11-29T17:49:21.161544+00:00",
+      "duration_seconds": 41.13504068800012,
+      "carrier": true,
+      "operstate": "up",
+      "speed_mbps": 100,
+      "duplex": "full",
+      "counters_before": {
+        "rx_packets": 61701,
+        "tx_packets": 73799,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 0,
+        "tx_dropped": 0
+      },
+      "counters_after": {
+        "rx_packets": 63382,
+        "tx_packets": 76569,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 0,
+        "tx_dropped": 0
+      },
+      "counters_delta": {
+        "rx_packets": 1681,
+        "tx_packets": 2770,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 0,
+        "tx_dropped": 0
+      },
+      "counter_interval_valid": true,
+      "counter_invalid_reason": null
+    },
+    "gateway_ping": {
+      "min_rtt_ms": 0.227,
+      "avg_rtt_ms": 0.374,
+      "max_rtt_ms": 0.47,
+      "packet_loss_pct": 0.0,
+      "jitter_ms": 0.085
+    },
+    "internet_ping": {
+      "min_rtt_ms": 0.409,
+      "avg_rtt_ms": 0.75,
+      "max_rtt_ms": 2.47,
+      "packet_loss_pct": 0.0,
+      "jitter_ms": 0.32
+    },
+    "dns": {
+      "system_ms": 27,
+      "cloudflare_ms": null,
+      "google_ms": 61,
+      "resolved_ip": "172.66.147.243",
+      "query_success": {
+        "system": true,
+        "cloudflare": false,
+        "google": true
+      },
+      "resolver_results": {
+        "system": {
+          "status": "ok",
+          "rcode": "NOERROR",
+          "transport": "udp"
+        },
+        "cloudflare": {
+          "status": "connection_refused",
+          "rcode": null,
+          "transport": "udp"
+        },
+        "google": {
+          "status": "ok",
+          "rcode": "NOERROR",
+          "transport": "udp"
+        }
+      }
+    },
+    "traceroute": {
+      "hop_count": 12,
+      "latency_jump_hop": null,
+      "latency_jump_ms": null,
+      "hops": [
+        {
+          "hop": 1,
+          "address": "192.168.0.1",
+          "avg_rtt_ms": 0.299,
+          "timeout": false
+        },
+        {
+          "hop": 2,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 3,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 4,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 5,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 6,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 7,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 8,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 9,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 10,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 11,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 12,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        }
+      ]
+    },
+    "http": {
+      "dns_ms": 26.4,
+      "connect_ms": 110.06,
+      "tls_ms": 103.575,
+      "ttfb_ms": 300.274,
+      "total_ms": 300.933,
+      "status_code": 200
+    },
+    "tcp": {
+      "captured_packets": 26,
+      "retransmissions": 0,
+      "retransmission_pct": 0.0,
+      "duplicate_ack": 0,
+      "rst": 0,
+      "zero_window": 0,
+      "controlled_probe": {
+        "status": "ok",
+        "target": "http://192.168.0.3:8000/health",
+        "duration_seconds": 16.079212121000637,
+        "requested_connections": 20,
+        "successful_connections": 20,
+        "captured_packets": 240,
+        "retransmissions": 0,
+        "retransmission_pct": 0.0,
+        "duplicate_ack": 0,
+        "rst": 0,
+        "zero_window": 0
+      }
+    },
+    "throughput": {
+      "iperf_contract_version": "iperf-summary-v1",
+      "test_direction": "agent_to_target",
+      "test_status": "skipped",
+      "iperf_version": null,
+      "tcp_mbps": null,
+      "tcp_receiver_mbps": null,
+      "tcp_sender_mbps": null,
+      "tcp_target_mbps": null,
+      "tcp_requested_duration_seconds": null,
+      "tcp_duration_seconds": null,
+      "tcp_streams": null,
+      "tcp_test_status": "skipped",
+      "tcp_retransmits": null,
+      "udp_mbps": null,
+      "udp_receiver_mbps": null,
+      "udp_sender_mbps": null,
+      "udp_target_mbps": null,
+      "udp_requested_duration_seconds": null,
+      "udp_duration_seconds": null,
+      "udp_streams": null,
+      "udp_test_status": "skipped",
+      "udp_jitter_ms": null,
+      "udp_loss_pct": null,
+      "udp_lost_packets": null,
+      "udp_total_packets": null,
+      "udp_receiver_packets": null,
+      "udp_datagram_bytes": null
+    }
+  },
+  "collector_status": [
+    {
+      "name": "interface",
+      "status": "ok",
+      "message": ""
+    },
+    {
+      "name": "link_layer",
+      "status": "ok",
+      "message": ""
+    },
+    {
+      "name": "gateway_ping",
+      "status": "ok",
+      "message": ""
+    },
+    {
+      "name": "internet_ping",
+      "status": "ok",
+      "message": ""
+    },
+    {
+      "name": "dns",
+      "status": "partial",
+      "message": "some resolver queries failed"
+    },
+    {
+      "name": "traceroute",
+      "status": "ok",
+      "message": ""
+    },
+    {
+      "name": "http",
+      "status": "ok",
+      "message": ""
+    },
+    {
+      "name": "tshark",
+      "status": "ok",
+      "message": ""
+    },
+    {
+      "name": "tcp_controlled_probe",
+      "status": "ok",
+      "message": ""
+    },
+    {
+      "name": "iperf3",
+      "status": "skipped",
+      "message": "not configured"
+    }
+  ]
+}

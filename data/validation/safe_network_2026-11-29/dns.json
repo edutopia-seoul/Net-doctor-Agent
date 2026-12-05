@@ -1,0 +1,74 @@
+[
+  {
+    "label": "system",
+    "command": [
+      "dig",
+      "+tries=1",
+      "+time=2",
+      "+noall",
+      "+answer",
+      "+comments",
+      "+stats",
+      "example.com",
+      "A"
+    ],
+    "returncode": 0,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 10499\n;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 65494\n;; ANSWER SECTION:\nexample.com.\t\t300\tIN\tA\t172.66.147.243\nexample.com.\t\t300\tIN\tA\t104.20.23.154\n\n;; Query time: 63 msec\n;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)\n;; WHEN: Sun Nov 29 21:27:53 KST 2026\n;; MSG SIZE  rcvd: 72\n\n",
+    "stderr": ""
+  },
+  {
+    "label": "cloudflare",
+    "command": [
+      "dig",
+      "+tries=1",
+      "+time=2",
+      "+noall",
+      "+answer",
+      "+comments",
+      "+stats",
+      "example.com",
+      "A",
+      "@1.1.1.1"
+    ],
+    "returncode": 9,
+    "stdout": ";; communications error to 1.1.1.1#53: connection refused\n;; no servers could be reached\n",
+    "stderr": ""
+  },
+  {
+    "label": "google",
+    "command": [
+      "dig",
+      "+tries=1",
+      "+time=2",
+      "+noall",
+      "+answer",
+      "+comments",
+      "+stats",
+      "example.com",
+      "A",
+      "@8.8.8.8"
+    ],
+    "returncode": 0,
+    "stdout": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 25439\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n;; ANSWER SECTION:\nexample.com.\t\t300\tIN\tA\t104.20.23.154\nexample.com.\t\t300\tIN\tA\t172.66.147.243\n\n;; Query time: 60 msec\n;; SERVER: 8.8.8.8#53(8.8.8.8) (UDP)\n;; WHEN: Sun Nov 29 21:27:53 KST 2026\n;; MSG SIZE  rcvd: 72\n\n",
+    "stderr": ""
+  },
+  {
+    "label": "cloudflare-tcp",
+    "command": [
+      "dig",
+      "+tries=1",
+      "+time=2",
+      "+noall",
+      "+answer",
+      "+comments",
+      "+stats",
+      "example.com",
+      "A",
+      "@1.1.1.1",
+      "+tcp"
+    ],
+    "returncode": 9,
+    "stdout": ";; Connection to 1.1.1.1#53(1.1.1.1) for example.com failed: connection refused.\n;; no servers could be reached\n",
+    "stderr": ""
+  }
+]

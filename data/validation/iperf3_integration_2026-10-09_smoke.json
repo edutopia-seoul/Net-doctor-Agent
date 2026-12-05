@@ -1,0 +1,118 @@
+{
+  "baseline": {
+    "checked_at": "2026-10-08T16:08:32.296346+00:00",
+    "before_count": 32,
+    "before_ids": [
+      41,
+      40,
+      39,
+      38,
+      37,
+      36,
+      35,
+      34,
+      33,
+      32,
+      31,
+      30,
+      29,
+      28,
+      27,
+      26,
+      25,
+      24,
+      23,
+      22,
+      21,
+      20,
+      19,
+      18,
+      17,
+      16,
+      15,
+      14,
+      13,
+      12,
+      11,
+      10
+    ],
+    "old_ids_21_to_41_hashes": {
+      "21": "ef1e8ff74e13ce9d0feb78ce03fcae05a313ea33d0cbc6f62974c591ec69771f",
+      "22": "dc110fffe9457645617f71e53b79a18e34caf99f5f7adc0d3728c73f4dffd4a9",
+      "23": "792369187055b96d73457e1c7391f841ed049ecaf5d7a97f657d21ea9903b332",
+      "24": "967134d64ae439e68ed4aa0079ee23a32b63c009b5568463987f5f35633d43a6",
+      "25": "c8dfbbb169578c507a5ec691fc7ba15bdefc865595572b000095c37e5bbe5137",
+      "26": "9b464ca89fc5fe39f626ff19a9baa3026c6b2f98c365f3bfbbd9f9ec453ae3fd",
+      "27": "38f2a83c7a844153c8a7b7fd26ca885e8a0c9a40ae77dfe61087fc81e102134b",
+      "28": "e2f59a4d7e9f91c54010a339b5804733a5dc719a4ae789dbd9b3ccc3ca58c6f0",
+      "29": "a8d9065445f1fe53a1020a52f632c00d52b6f2f2db20672a0ed0c3ab45eda725",
+      "30": "45b46edc52c6e4a6394db735a53649f5918fc7d72f20f0cf5d62a9a6bd5d66a1",
+      "31": "f1630a914544708a2c8e8ca3112a340ae1cdb1216b75c128b25bcbe2491cb489",
+      "32": "2c824b0e118f072031618af642b3198eab8ea08dab56d01f1ee5cd82590f4bad",
+      "33": "11e268a91e31b642534320e678cdaff455ffdf6b503ac69104ceb53e1f885306",
+      "34": "52eb5799747d2fb6435ee41a309d68c75f3b22a2878f9c7b48b40ed0e94d7d83",
+      "35": "14821064b5c490e1a1728a06165730fbc2e91df9d83ddd9438f064e16089fa1f",
+      "36": "7fece7c102cccc25960e052ccee584a2ef7429e62898c19fd09c74e375d538e4",
+      "37": "5457850d0096cb3a814df711e6aa4c72ecde1ff7b92d2a5a7a44c83276d5aa53",
+      "38": "6dd635f6d20840f83e0a8947ae36832854b60b95e6f63aa8379db2dfdba29166",
+      "39": "4b189992dc1330fb733642d71c7b1958d07c0e37f1a0eb0824b91880e4cd81d5",
+      "40": "d56a6dc619dbcfe3f3c370214c0ce87dbd35336bb20b24a354e6f6852954c451",
+      "41": "374f78419b4bf396976c013c47d17f9f854675effa99923278a8de8121148503"
+    },
+    "ntp_synchronized": true,
+    "chrony_tracking": "Reference ID    : D8EF2308 (time3.google.com)\nStratum         : 2\nRef time (UTC)  : Thu Oct 08 16:08:19 2026\nSystem time     : 0.000057021 seconds fast of NTP time\nLast offset     : +0.000167180 seconds\nRMS offset      : 0.000087657 seconds\nFrequency       : 19.805 ppm slow\nResidual freq   : +0.171 ppm\nSkew            : 3.567 ppm\nRoot delay      : 0.057338357 seconds\nRoot dispersion : 0.000737256 seconds\nUpdate interval : 16.1 seconds\nLeap status     : Normal\n"
+  },
+  "smoke": {
+    "started_at": "2026-10-08T16:08:32.309205+00:00",
+    "ended_at": "2026-10-08T16:08:38.346484+00:00",
+    "settings": {
+      "host": "192.168.0.201",
+      "port": 5201,
+      "tcp_duration_s": 3,
+      "tcp_target_mbps": 5,
+      "udp_duration_s": 3,
+      "udp_target_mbps": 2,
+      "parallel_streams": 1
+    },
+    "tcp": {
+      "status": "ok",
+      "error_code": "",
+      "message": "",
+      "exit_code": 0,
+      "details": {
+        "receiver_mbps": 5.235,
+        "sender_mbps": 5.239,
+        "retransmissions": 0,
+        "sender_duration_s": 3.002159,
+        "receiver_duration_s": 3.004283
+      }
+    },
+    "udp": {
+      "status": "ok",
+      "error_code": "",
+      "message": "",
+      "exit_code": 0,
+      "details": {
+        "receiver_mbps": 1.999,
+        "sender_mbps": 2.003,
+        "jitter_ms": 0.206697817544009,
+        "lost_packets": 0,
+        "receiver_packets": 518,
+        "sender_packets": 519,
+        "loss_pct": 0,
+        "sender_duration_s": 3.001553,
+        "receiver_duration_s": 3.00222,
+        "summary_source": "end.sum_received"
+      }
+    },
+    "metrics": {
+      "tcp_mbps": 5.235,
+      "udp_mbps": 1.999,
+      "udp_jitter_ms": 0.206697817544009,
+      "udp_loss_pct": 0
+    },
+    "status": "ok",
+    "message": "",
+    "ntp_synchronized_after": true
+  }
+}

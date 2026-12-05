@@ -553,3 +553,261 @@ Cloudflare DNS 결측은 Coverage와 Data Quality에 반영됐다. 각 Category 
 - 증거: `data/validation/health_score_v11_2026-10-08_time_snapshot.json`, `..._baseline.json`, `..._result.json`, `..._queue_reconciliation.json`, `..._final_checks.json`. result JSON에는 실제 Agent 요청, POST 응답, Rule/AI, 두 버전 조회 및 재조회 결과를 보존했다. 최종 점검에서 임시 소스 제거·선택 옵션 복원·설정파일 해시 일치·pending 0·기존 ID 보존을 확인했다. 증거 파일 권한은 600이며, 보고서/증거에 인증키 값이 없는지도 검사했다.
 
 **최종: v1.1 자동 처리 경로 PASS / 전체 WARNING (신규 v1 미저장, 원래 NTS 동기화 장애 및 브라우저 렌더링 직접 확인 미실시).** Health Score 정책 변경이나 기존 실험 수정 없이 신규 정상 실측 1건으로 핵심 목표를 검증했다.
+
+## 21. TCP/UDP iperf3 Collector 개선 및 실제 연동 검증 (2026-10-09)
+
+### 21.1 Git 및 사전 점검
+
+- 브랜치 `feature/iperf3-safe-integration`. 복구 지점 `093a03d`, checkpoint branch `checkpoint/pre-iperf3-integration-20261009`. 기본 개선 commit `276f424`, TCP reporting sender flag 수정 commit `8b60aff`. push/merge 미실행.
+- Agent iperf3 `/usr/bin/iperf3` 3.20 (패키지 3.20-2). SERVER-B TCP 5201/8000/3001 연결 성공, Backend `/health` HTTP 200.
+- 기존 root 전용 환경파일은 URL/Key 설정 존재 및 예상 Server URL 일치만 Boolean으로 검사했다. 인증키 값은 출력/저장하지 않았고 파일 권한 root:root 600을 유지했다.
+- default route `wlp1s0`, qdisc `noqueue`, timer disabled/inactive, pending 0건.
+- 최초 시간 사전 조건은 미충족이었다. 사용자 승인 후 임시 일반 NTP `216.239.35.8` 및 NTS source의 런타임 noselect로 `NTPSynchronized=yes`, `Leap status: Normal`, 선택 소스를 확인한 뒤 재개했다. 기존 NTS의 미해결 pool ID에도 require가 적용되어 `selectdata -a`로 확인 후 런타임 noselect가 필요했다. 설정 파일/인증 정책을 영구 변경하지 않았다.
+
+### 21.2 구현 및 Schema 보존
+
+- TCP/UDP를 순차 실행·즉시 파싱하며 독립 결과 객체로 실패를 격리한다. 한쪽 실패 시 성공한 다른 쪽 결과를 보존하고 overall `partial`, 양쪽 실패는 `error`다.
+- subprocess TimeoutExpired, 파일 미설치, nonzero 종료, JSON 오류/내부 error, 필수 Receiver 누락을 처리한다. null을 임의의 0으로 바꾸지 않는다.
+- TCP/UDP 모두 `end.sum_received`의 receiver Mbps를 저장한다. UDP legacy sum/Sender fallback은 없다. UDP jitter/loss 누락은 null/partial로 보존한다.
+- TCP의 sum_received.sender가 forward Client에서도 true인 3.20 원본 의미를 반영했다. Sender/Receiver는 flag가 아닌 summary 키로 구분하며, 이 경우의 regression test와 실제 Client 측정 성공을 확인했다.
+- Sender/Receiver, retransmission, duration, packet counters는 내부 결과에만 유지한다. Server로는 기존 Schema 1.0 throughput 네 필드만 전송한다. API/Rule/Health Score 정책 변경 없음.
+- 기본 profile은 host null / enabled false다. 별도 `config.iperf-smoke.yaml`도 enabled false이고 `--with-throughput`으로 일회성 opt-in 한다. TCP 최대 5 Mbps, UDP 최대 2 Mbps, 각 기본 3초/최대 5초, 1 stream, connect 2초/process 기본 15초를 적용한다.
+- literal IPv4 allowlist/port/duration/finite bitrate/bool 설정을 검증한다. Raw packet, Cookie, 사용자 browsing 기록 또는 원시 stdout/stderr를 저장/업로드하지 않는다.
+
+### 21.3 테스트 및 실제 결과
+
+- 기존 13개 + 신규 37개 = **50/50 PASS**, `git diff --check` 통과. 자동 테스트는 fixture/mock이며 아래는 실제 허가된 SERVER-B 측정 결과다.
+- 단독 Smoke TCP → UDP 각 3초 1회 성공 후 전체 진단을 정확히 1회 실행했다. 무제한 시험/성능 시험 재시도/동시 실행은 없었다. 모든 iperf 종료 코드는 0이고 status ok다.
+
+| 실행 | TCP Target / Sender / Receiver Mbps | TCP Retransmits | UDP Target / Receiver Mbps | UDP Jitter ms | UDP Lost / Receiver packets / Sender packets | UDP Loss |
+|---|---|---:|---|---:|---|---:|
+| 단독 Smoke | 5 / 5.239 / 5.235 | 0 | 2 / 1.999 | 0.206698 | 0 / 518 / 519 | 0% |
+| 신규 ID 42 | 5 / 5.240 / 5.236 | 0 | 2 / 2.002 | 0.410180 | 0 / 519 / 519 | 0% |
+
+짧은 capped 결과는 최대 링크 capacity가 아니다. 목표보다 조금 높은 TCP/UDP 실제 값도 그대로 보존했고 reported UDP loss를 counter 차이로 임의 재계산하지 않았다. jitter 원본 precision, 각 measured duration은 증거 JSON에 보존했다.
+
+- 신규 **Measurement ID 42**, timestamp `2026-10-08T16:09:54.300488+00:00` (2026-10-09 01:09:54.300488 KST). Agent ID/hostname/interface/capabilities 등록 HTTP 200.
+- 일반 지표: Gateway RTT 2.494 ms/Loss 0%, Internet RTT 2.875 ms/Loss 0%, DNS System 64/Google 61/Cloudflare null ms, traceroute 12 hops, HTTP TTFB 194.935/Total 195.070 ms, TShark 27 packets/재전송 0/duplicate ACK 1. dns만 partial, 나머지 Collector 및 iperf3는 ok.
+- Measurement POST **HTTP 200**, 1회, **53.342초**, timeout/재전송 없음. 네 throughput 값은 `5.236`, `2.002`, `0.4101799845633257`, `0.0`이고 Server 조회와 모두 일치했다.
+- DNS 보조 query_success만 기존 Server 계약의 제외 필드로 구분했으며 계약 내 전체 metrics/network/target_profile/collector_status가 일치했다. 새 필드 추가/Schema 변경 없음.
+- 전체 Agent 행 수 32→33, agent_id+timestamp 일치 행 1건. 사전/사후 기존 ID 21~41 API 반환값 hash가 전부 동일했다. PostgreSQL 직접 접속 없이 POST+GET으로 저장을 검증했다.
+- Queue 0→1→0. 증거 보존 및 성공 저장 확인 후 성공 item만 제거했다. 기존 ID 21~41 수정/삭제/Backfill 요청 없음.
+- Rule Diagnosis HTTP 200, severity normal, findings/triggered_rules 빈 목록. AI available=true, severity normal, confidence MEDIUM, 모델 qwen3.5:4b-q4_K_M, error null. AI measured_facts에 새 throughput 네 값도 포함됐다.
+- 첫 POST 응답에 `health-score-v1.1`, measurement_id=42, created_at `2026-10-08T16:10:24.822004Z`가 포함되어 자동 생성을 확인했다. Overall 100/normal, coverage 0.95, guard 없음, quality low_confidence. 기존 다섯 Category 점수는 모두 100이다.
+- TCP quality는 TShark sample_size=27/low_sample=true이며 iperf 수집 성공과 별개다. DNS coverage 0.6667/partial도 유지했다. 현재 Score evidence/weights에 throughput 전용 항목은 없으며 이번 Rule은 해당 finding을 반환하지 않았다. 모든 Rule 정책 소스를 조사했다고 주장하지 않는다.
+- History HTTP 200 및 ID 42 포함, Dashboard 루트 HTTP 200. 브라우저 직접 렌더링은 미검증이다. Rule/Score 정책을 변경하지 않았다.
+- 상세 기록: [IPERF3_AGENT_INTEGRATION.md](IPERF3_AGENT_INTEGRATION.md).
+
+### 21.4 복구 및 최종 판정
+
+**TCP/UDP Collector·제한된 실측·기존 Schema 저장·Rule/AI/v1.1 API 통합 PASS / 운영 WARNING.** 검증 종료 후 임시 NTP 소스를 삭제하고 chrony를 재시작해 noselect 런타임 변경도 복원했다. 설정 파일 3개의 hash는 원본과 동일하며 현재 원래 NTS 환경에서 다시 Not synchronised다. NTS 영구 복구, DNS 결측 및 TShark 저표본은 남은 이슈다.
+
+종료 점검: 기존 4종 실험 및 ID 41 원본 hash 동일, 기존 REPORT 1~20절 보존, Agent ID 유지, pending 0, timer disabled/inactive, qdisc noqueue, iperf3 프로세스 없음. production host null/enabled false, 인증 환경파일 600 유지. API Key 및 raw payload/cookie/개인정보 필드 미노출을 검사했다. 증거 파일은 `data/validation/iperf3_integration_2026-10-09_{smoke,measurement,server_checks,final_checks}.json` (각 600)에 보존했다.
+
+## 22. TCP/UDP 상세 Measurement 계약 연동 (2026-10-14)
+
+### 22.1 계약 확인 및 구현
+
+전달 계약 `TCP_UDP_API_CONTRACT.md` 전체/참조 Fixture와 배포 OpenAPI 0.2.1을 대조했다. Schema 1.0 유지, `iperf-summary-v1`의 정확한 throughput 27필드와 `target_profile.iperf_port`를 적용했다. TCP/UDP의 원문 metadata와 실제 receiver duration, sender/receiver, retransmits/count를 구분한다. UDP loss 분모는 3.20 단일 stream/omit=0의 sender packets 우선이며 receiver counter를 별도 유지한다. legacy receiver alias는 동일 변수에서 복사하고 불필요한 3자리 반올림을 제거했다. 과거 수치/파일 재계산은 없다.
+
+내부 부분 성공과 서버 계약 상태를 구분하여 timeout/optional/skipped를 정확히 표현한다. 실패 protocol의 실측은 null, 다른 성공 protocol은 보존한다. 기본 disabled와 허가 host/제한 bitrate/순차 실행은 그대로다. 새 Rule/AI/Health Score/자동 실행 정책을 구현하지 않았다.
+
+### 22.2 테스트 및 사전 상태
+
+Feature branch `feature/tcp-udp-detail-contract`, 기준 `3d98b1d`. 기존 50개 테스트 목적을 유지하며 확장 payload/precision assertion을 갱신했고, 신규 계약 테스트 30개를 추가했다. **80/80 PASS**, diff check PASS. 가상 Fixture는 운영 POST에 사용하지 않는다.
+
+시간 synchronized=yes/Leap Normal, timer disabled/inactive, netem noqueue, pending0, Backend200, TCP5201 정상. 기존 ID21~42 22개/로컬 원본107개 hash를 사전 기록했다. API Key는 존재만 확인하고 값은 출력/저장하지 않는다.
+
+### 22.3 실제 검증 진행 상태
+
+실제 신규 **ID43**, timestamp `2026-10-14T13:32:53.729192+00:00`(KST22:32:53.729192). 등록200, production client.upload POST200/60.966755초/1회, timeout·422·재전송 없음. TCP→UDP 각1회, 신규 진단1회만 수행했다. 운영 Fixture/예상값 전송 없음.
+
+| 항목 | TCP | UDP |
+|---|---:|---:|
+| Target Mbps | 5 | 2 |
+| Sender Mbps | 5.241903258692798 | null |
+| Receiver Mbps (=legacy alias) | 5.24022844440713 | null |
+| Requested / measured duration s | 3 / 3.001518 | 3 / null |
+| Streams | 1 | 1 |
+| Retransmits | 0 | 해당 없음 |
+| Jitter / loss | 해당 없음 | null / null |
+| Lost / denominator / receiver counter | 해당 없음 | null / null / null |
+| Status / exit | ok / 0 | error / 1 |
+
+UDP는 TCP 직후 KST22:33:21.349855에 연결 실패(`connection_failed`)했다. 실제 Receiver summary가 없으며 값을 0/목표값으로 합성하지 않았다. UDP datagram도 불명확하여 null. 공통 contract/version/direction은 iperf-summary-v1/iperf3.20/agent_to_target, aggregate 및 Collector는 partial, target port5201이다. 성공 TCP는 그대로 보존했다.
+
+### 22.4 Server 저장·진단 및 보호 확인
+
+27개 필드 전체(UDP null 포함), port, Collector 상태가 POST 및 독립 GET에서 원본과 정확히 같다. Diagnosis의 Measurement/History/Dashboard API proxy에서도 동일했다. PostgreSQL 저장값의 API round-trip을 확인했으며 직접 SQL 조회는 미실시다. 기존 DNS query_success 제외는 별도 기존 보조 필드 정책이다.
+
+Rule normal/findings없음, AI available=true/error=null/MEDIUM, v1.1은 최초 POST에 자동 저장되었으며 이후 GET200이다. Score100/normal, Coverage0.95/low_confidence, TShark30 low_sample=true, DNS System58/Google62/Cloudflare null. 신규 성능 Rule이 없어 Score100을 UDP 성공으로 해석하지 않는다. Dashboard root/proxy200, History ID43 포함; 브라우저 DOM 미검증.
+
+기존 ID21~42 22개와 원본107개 파일 hash 전부 동일. 행 수33→34/새 timestamp일치1행, Queue0→1→0. 성공 저장 및 증거 보존 확인 후 해당 성공 Queue item만 제거했다. timer disabled/inactive, netem noqueue, iperf 프로세스없음. 시간 시작/종료yes/Normal, 최종 offset0.000068084s fast/RMS0.000527705s/Reach377. 기본 config/Agent ID/chrony/Server 보호/기존 실험 데이터를 바꾸지 않았다.
+
+### 22.5 결과·남은 문제
+
+**상세 계약 구현/80개 테스트/ID43 partial 저장 및 API 일치 PASS / 전체 WARNING: UDP 실제 성공 실측 미완료.** 재확인 B서버5201/8000/3001 및 health는 정상이나 UDP 당시 서버 listen 공백/restart 여부는 B서버 journal 확인이 필요하다. 신규1건 원칙에 따라 추가 진단·iperf 반복·실패값 덮어쓰기를 하지 않았다. 다음 별도 운영 단계에서 원인 확인 후 UDP 성공 검증을 권장한다. 이번 단계 새 Rule/Health Score/AI prompt/Schema 변경 없음.
+
+구현 commit `9f235a6`. Git 작성자 미설정 문제는 기존 작성자를 commit 인자로 사용해 해결했으며 Git 설정/push/merge는 변경하지 않았다. 계약/Fixture 수신 SHA-256과 종료 SHA-256은 동일하고 송신자 제공 별도 checksum은 없었다. 전송 JSON에 API Key/packet payload/cookie/인증정보/HTTP body/방문기록이 없음을 확인했다.
+
+상세 문서: [TCP_UDP_SCHEMA_INTEGRATION.md](TCP_UDP_SCHEMA_INTEGRATION.md). 비공개 증거: `data/validation/tcp_udp_schema_2026-10-14_{baseline,measurement,server_checks,final_checks}.json`(권한600, commit 제외). 기존 실험 원본/미추적 문서 유지.
+
+## 23. SERVER-C 전체 이관 (2026-11-26)
+
+### 23.1 범위·복구 지점
+
+기존 SERVER-C를 새 Ubuntu 컴퓨터로 완전히 대체하는 사용자 요청으로 진행했다. 원본 컴퓨터는 현재 `.9`이고 새 컴퓨터는 `.4`이며 IP/route/DNS/interface 설정을 변경하지 않았다. 새 SERVER-B는 `.3`이다. 코드·숨김 파일·전체 .git·미커밋 실험 문서·기존 JSON/CSV/data·설정을 모두 복사했다. 원본 프로젝트는 삭제하지 않았다.
+
+프로젝트 경로 `/home/ikeawolf/net-proj-agent/NetDoctor-Agent`, 브랜치 `feature/tcp-udp-detail-contract`, 기준 HEAD `a913303115693d5cced0cbf8047920a4a2937eef`, Stable ID `549dc09b-4438-4e02-ad3b-2e70c4110b95`를 유지한다. 기존 측정 원본을 재전송/수정하지 않았다.
+
+수정 전 전체 복사 **1,220개 regular file SHA-256 / 5개 symlink target 모두 일치**. 원본 압축 백업 SHA-256 `92f1731dde2eb252f9162e3798563cc31d11ee93f86243a518bc7af9304a5936`도 양쪽에서 같았다.
+
+- 원본 백업: `/home/ikeawolf/netdoctor-migration-20261126-iGGfBj7n/`
+- 새 서버 백업·검증: `/home/ikeawolf/netdoctor-migration-20261126/`
+- 새 서버 시스템 설정 백업: `/var/backups/netdoctor-agent-migration-20261126/` (root 전용)
+- 원본 .venv도 새 서버 백업의 `venv-original`로 별도 보존하고 새 .venv를 재생성했다.
+
+### 23.2 신규 환경·도구·설정
+
+Ubuntu26.04.1/Python3.14.4/kernel7.0.0-44-generic/x86_64, 새 interface는 유선 `enp1s0`/IP `.4`다. Python/venv/setuptools, iproute2(ip/tc), ping, traceroute, bind9-dnsutils(dig), curl, ethtool, iw, TShark4.6.4/dumpcap, iperf3 3.20, chrony4.8, git/gh, rsync/SSH, ripgrep를 설치·확인했다. pip는 Ubuntu wheel로 offline 설치하고 프로젝트를 editable 설치했으며 불필요한 서버용 FastAPI/PostgreSQL/Ollama는 설치하지 않았다. iperf3 server daemon은 disabled/inactive로 둔다.
+
+새 API 환경파일은 root:root0600, URL을 `http://192.168.0.3:8000`으로 변경하고 DATA_DIR을 기존 프로젝트 data 경로로 지정했다. API Key는 SSH 암호화 전송·동일 값 유지, 출력/보고서/명령 인자/저장소에 노출하지 않았다. 개인 GitHub/SSH/Codex 로그인 토큰이나 sudo password 파일을 새 서버에 복제하지 않았다. gh 재인증은 별도다.
+
+production config의 허용 iperf host만 `.3`으로 변경하고 host=null/enabled=false를 유지했다. 새 `config.iperf-current.yaml`은 `.3:5201`, 5/2Mbps·각3초·1stream의 disabled profile이다. 역사적 `config.iperf-smoke.yaml`, 원본 fixture/계약/실험 JSON/CSV는 수정하지 않았다.
+
+systemd unit을 기존 설치 스크립트로 설치했다. User=ikeawolf/SupplementaryGroups=wireshark/원래 WorkingDirectory/EnvironmentFile 로딩을 확인했다. transient systemd status에서 stable ID·pending0·server_configured=true를 확인했다. timer는 disabled/inactive, 정기 실행/신규 서버 업로드는 수행하지 않았다. 기존 컴퓨터의 Agent도 inactive/timer disabled를 유지한다. 같은 ID로 두 컴퓨터에서 동시에 진단하지 않는다.
+
+### 23.3 실제 문제·안전한 해결
+
+1. 새 서버가 NTS-KE timeout으로 stratum0/Leap Not synchronised였고 실제 시계가 약8시간 앞서 있었다. 기존 chrony 전체 설정을 root 전용 백업 후, 이전 SERVER-C에서 검증한 일반 NTP 3개 endpoint 정책을 복원했다. chrony의 정상 makestep/동기화로 시계를 교정했고 date-s/RTC-local/route/DNS/UFW 변경은 하지 않았다. timezone은 원본과 같은 Asia/Seoul로 맞췄다. 일반 NTP이므로 NTS 암호 인증은 없다는 차이를 유지·명시한다. 이후 수분 간 yes/Normal 및 selected source/Reach 증가를 확인했다.
+2. kr.archive.ubuntu.com의 IPv4/IPv6 연결 실패로 설치가 실패했다. apt sources를 백업하고 정상 HTTP200인 공식 archive.ubuntu.com으로 해당 URI만 교체했다. 서명 검증/Release 검증을 끄지 않았다. 재시도 다운로드는 dpkg 실행 전 안전하게 중단했으며 이후 정상 설치를 완료했다.
+3. wireshark 그룹 추가 후 기존 multiplexed SSH 연결은 이전 그룹 목록을 유지했다. SSH를 새로 연결해 wireshark 그룹 반영을 확인했다. dumpcap cap_net_admin,cap_net_raw 및 비root 인터페이스 접근/실제 capture를 검증했다. 무조건 sudo tshark를 사용하지 않았다.
+4. SERVER-B `.3`는 ping 성공이나 TCP8000/3001/5201이 연결 timeout이다. Backend health HTTP200/인증/등록/신규 저장을 확인하지 못했다. 새 Agent 및 B서버 firewall/listen 상태의 최종 확인이 필요하며, B서버/UFW/보호 정책을 임의 변경하지 않았다.
+5. 새 Ethernet root qdisc는 pfifo_fast다. 기존 fault_test.sh는 noqueue/fq_codel만 허용하므로 현재 fault apply를 안전하게 거부한다. migration 중 netem 주입/보호 우회/스크립트 확장은 하지 않았다. 추후 장애 실험 호환성 검토가 필요하다.
+
+### 23.4 테스트·실측 결과
+
+원본 80/80 및 신규 환경 80/80 unit test PASS. 프로그램 설치 후 editable CLI·interface 자동 탐지·Stable ID·systemd 환경 로딩·dumpcap 비root 권한을 검증했다. 신규 환경 테스트 중 Packet payload/pcap/cookie/사용자 웹 내용은 저장하지 않았다.
+
+정상 로컬 실제 diagnose 1회: timestamp `2026-11-26T08:50:43.397725+00:00`, interface enp1s0/local IP `.4`, Gateway RTT0.342ms/loss0%, Internet RTT0.848ms/loss0%, DNS System67/Google60/Cloudflare null ms, traceroute12 hops, HTTP200/TTFB265.7/total266.02ms, TShark32 packets/재전송0(0%). DNS partial, 나머지 일반 Collector ok, iperf3 skipped. .3으로 대역폭 시험/netem/Measurement POST는 수행하지 않았다. 로컬 검증용으로만 보존했고 queue에는 넣지 않아 pending0이다.
+
+### 23.5 최종 상태 및 재개 방법
+
+**파일·이력·실험 원본·프로그램·로컬 진단 이관 완료 / 실서버 재연동은 WARNING(Backend LAN TCP 차단/미준비).** 원본·새 서버 모두 timer 비활성. 서버 `.3`에서 새 Agent `.4`의 TCP8000/3001 및 iperf 사용 시 TCP+UDP5201 접근을 확인한 뒤 새 서버에서 `sudo systemctl start netdoctor-agent.service`로 1회 검증하고 journal/pending/Server 실제 저장값을 확인한다. 자동 timer는 그 전까지 켜지 않는다.
+
+기존 컴퓨터는 복구용으로 남기며 삭제/인증 무효화/원격 Server 데이터 변경을 하지 않았다. GitHub 계정 재로그인 및 추후 pfifo_fast fault 지원은 별도다. 사용자 채팅에 공유된 SSH 비밀번호는 이관 후 교체를 권장하며 보고서에는 값/해시를 남기지 않았다.
+
+### 23.6 최종 재확인
+
+초기 완전 일치 후, .venv 재생성/운영 config/README/본 보고서 및 runtime cache를 제외한 원본 **318개 파일(그중 data110개)**도 사후 SHA-256이 모두 동일했다. Git 객체·원본 코드·과거 실험/검증/Agent ID 보존을 확인했다. 새 로컬 실측 요약과 최종 패키지 버전·운영 상태는 private migration 백업 디렉터리의 `migration-local-validation.json`, `final-verification.json`에 보존한다. 패키지 상세 버전은 최종 검증 JSON의 packages를 따른다.
+
+API Key의 원본/새 서버 값은 메모리 내 hash 비교로 동일함을 확인했고 값이나 비교 hash를 출력/보고서에 저장하지 않았다. 새 Agent UFW는 inactive로 차단 원인이 아니며 이를 변경하지 않았다. 최종 `.3` TCP8000/3001/5201은 여전히 timeout이다. pending0, timer disabled/inactive, Agent service inactive, iperf daemon inactive, netem 없음, 시간yes/Normal/stratum4 유지. 최종 system offset1.322247ms slow/RMS2.857659ms이다.
+
+원본 서버의 프로젝트/Git/과거 데이터는 별도 수정하지 않았고 source archive와 manifest도 남아 있다. 이관된 운영 config 및 README/보고서 변경은 새 서버의 working tree에 남기며 임의 push/merge/전체 미커밋 자료 commit은 하지 않았다.
+
+## 24. 이전 환경 복구 및 TCP/UDP 상세 통합 완료 (2026-11-29)
+
+SERVER-B 담당자의 복구 결과를 전달받고 새 SERVER-C `.4/enp1s0`에서 `.3`의 Backend 8000, Dashboard 3001, iperf3 5201 연결을 확인했다. Backend health·인증 GET과 Dashboard 루트가 HTTP 200이었다. Agent ID `549dc09b-4438-4e02-ad3b-2e70c4110b95`를 유지했다.
+
+운영 코드의 기본 iperf allowlist를 `.201`에서 `.3`으로 정리하고 config 기본값은 같은 상수를 재사용한다. `.env.example`도 `.3:8000`으로 갱신했다. production은 host=null/enabled=false, current profile은 `.3:5201`/enabled=false다. 과거 profile·fixture·실험 데이터는 보존했다. 설정 회귀 테스트 2개를 추가해 기존 80개와 함께 **82/82 PASS**다.
+
+Agent/chrony의 디스크 unit과 로드된 실행 경로·사용자·환경파일·보안 설정을 대조하고 구문 확인 뒤 daemon-reload했다. NeedDaemonReload=no이며 chrony PID도 유지됐다. 서비스 재시작은 0회다. fault script는 독립 network/mount namespace에서 pfifo_fast와 미지원 qdisc를 안전하게 거부했다. root 삭제·재생성만으로 실제 enp1s0의 handle 0과 원본 상태 복구를 입증하지 못해 허용 범위 확장은 보류했다. 실제 운영 netem 주입은 0회이고 pfifo_fast는 전후 동일하다.
+
+UDP 단독 시험을 2Mbps·3초·1stream으로 1회 실행했다. exit 0, receiver 2.0026701842746935Mbps, jitter 0.02626913592662246ms, lost 0/total 519, loss 0%였다. 이어 기존 registration/diagnose/queue/client.upload 경로로 전체 진단을 1회 실행했다. 새 Measurement는 **ID 45**, timestamp `2026-11-29T11:39:37.963885+00:00`이다.
+
+TCP는 target 5 / sender 5.23940103771096 / receiver 5.2387536084077775Mbps, retransmits 0, requested 3초 / receiver 3.002363초, stream 1, status ok다. UDP는 target 2 / sender 2.003001122089165 / receiver 2.0027202182570414Mbps, jitter 0.021665299997132167ms, lost 0 / total 519 / receiver 519, loss 0%, datagram 1448bytes, requested 3초 / receiver 3.001965초, stream 1, status ok다. TCP→UDP 순차 실행, overall ok, client iperf 3.20, 계약 iperf-summary-v1이다. 두 protocol 모두 stderr는 빈 문자열, JSON error는 null, exit는 0이다. timestamp와 오류 원문을 비공개 증거에 보존했고 session cookie·connection 식별자는 제외했다.
+
+등록은 HTTP 200이었다. Measurement POST는 20:40:08.933789~20:40:45.856961 KST, 약 36.923초, HTTP 200, 1회다. 독립 GET에서 상세 27필드·receiver alias·network·target_profile·collector_status 및 계약 metrics가 모두 일치했다. POST 응답과 GET도 같았다. Rule normal, AI available=true/error=null이다. v1.1은 최초 POST 응답에 자동 생성돼 있었으며 score 100, coverage 0.95, quality low_confidence다. History에도 ID 45가 반영됐다. TCP sample 30개와 DNS Cloudflare 결측이 남아 있다.
+
+현재 유선 초기 관측은 Gateway RTT 0.413ms/loss 0%, Internet RTT 1.138ms/loss 0%, DNS system 64/Google 60/Cloudflare null ms, HTTP TTFB 262.284ms/HTTP 200, TCP sample 30개다. 초기 관측 1건과 5/2Mbps 제한 시험의 해석 범위는 현재 조건의 연결·수집 결과까지다. baseline 분포와 최대 대역폭은 후속 검증이 필요하다.
+
+기존 Agent Measurement 35건의 전후 해시 35/35와 #43/#44 Diagnosis가 동일하며 목록은 35→36건이다. 과거 data 110개·Agent ID·실험 원본을 보존했다. #43의 과거 근본 원인은 여전히 미확정이다. sleep 추가·반복 재시도·기존 측정값 변경은 0회다. 최종 timer disabled/inactive, service inactive, pending 0, netem 없음, synchronized yes/Leap Normal이다.
+
+전체 판정은 **TCP/UDP 상세 성공 통합 PASS / 운영 장애 실험 준비 WARNING**이다. 상세 보고서는 [AGENT_RELOCATION_RECOVERY.md](AGENT_RELOCATION_RECOVERY.md), 비공개 증거는 `data/validation/relocation_recovery_2026-11-29/`에 있다. Ethernet qdisc 복구·SSH 관리 보호, DNS 결측·TShark 저표본, #43 과거 로그 확인이 남았다. 결과는 현재 브랜치의 미커밋 작업으로 보존했다.
+
+## 25. 유선 환경의 안전한 장애 실험 도구 (2026-11-29)
+
+운영 enp1s0의 pfifo_fast/handle0 복구가 미검증인 상태에서 실제 NIC를 변경하는 A안과 Namespace·veth B안을 비교해 B를 구현했다. `scripts/network_lab.py`는 private network/mount/PID namespace에 nd-client와 내부 server namespace의 nd-server를 veth로 연결한다. 외부 bridge·NAT·default route 없이 `198.18.0.1/30 ↔ 198.18.0.2/30` 사이에서 기존 TCP/UDP Collector를 재사용한다. API·queue 접근이나 Measurement 업로드 기능은 없다.
+
+NORMAL, DELAY100ms, JITTER50±20ms, LOSS5%, BANDWIDTH_LIMIT를 지원한다. rate limit은 기본1Mbps TBF root1과 netem child10/parent1:1이며 추가 지연0~100ms도 지정할 수 있다. 가상 TCP5Mbps·UDP2Mbps, 각3초·1stream 순차 시험으로 제한한다. 원본 qdisc/options/handle/parent/class/filter를 기록하고 noqueue인 새 veth만 허용한다. 미지원 구성·외부 root 삭제는 거부한다. 복구 결과를 원본과 대조하고 생성한 링크와 namespace만 제거한다.
+
+flock으로 중복 실행을 거부하고 기존 결과 폴더를 덮어쓰지 않는다. worker alarm85초, 외부 timeout90초, PID namespace와 unshare kill-child를 사용한다. SIGTERM 정상 정리와 worker/unshare SIGKILL 시 namespace 프로세스 소멸·잠금 해제를 실제 검증했다. SIGKILL에서는 Python finally가 실행되지 않아 복구 결과 파일이 없을 수 있다는 한계를 기록했다.
+
+5개 조건의 생성·적용·가상 Ping·복구·제거, NORMAL 및 TBF1Mbps+netem20ms에서 기존 Collector의 실제 TCP/UDP 각1회가 모두 통과했다. 정상 가상 receiver는 TCP5.238689Mbps/UDP2.002583Mbps, 제한+지연 조건은 TCP0.831740Mbps/UDP0.984488Mbps였다. 이 가상 링크 결과는 물리적 Ethernet 성능을 대표하지 않는다. 호스트 links/routes/qdisc와 namespace 목록은 전후 동일하다.
+
+기존 `fault_test.sh`의 latency/loss/mixed/reset은 운영 설정 복구를 입증할 때까지 변경 전 거부하도록 수정했다. normal의 일반 진단 동작은 유지했다. 이번에는 운영 장애 주입과 normal 진단·업로드 모두0회다. 실제 SSH 경로에 장애를 넣어 무중단을 보장한 것으로 해석하지 않는다.
+
+기존82개와 신규15개로 **97/97 PASS**다. Interface 검증·pfifo_fast/미지원 qdisc·자식/parent/filter 관계·원본 기록·부분 오류 rollback·setup/cleanup 실패·동시 실행·host worker 거부·운영 script 차단을 검증했다. 기존 data123개·Agent ID·#45 포함 증거를 보존했다. Timer disabled/inactive, pending0, enp1s0 pfifo_fast 유지다.
+
+DNS 소규모 조회에서 시스템·Google은 성공, Cloudflare1.1.1.1은 UDP/TCP 모두 exit9/connection refused였다. 거부 지점은 미확정이며 resolver 설정은 유지했다. TShark는 현재5초·요청1회의 저표본을 개선하기 위해 통제한 시험 host·요청 수·바이트·시간 한도를 둔 전용 트래픽 검증을 제안했다. 새 캡처와 생산 Collector 변경은0회다.
+
+설계·실행 예시·향후 실제 유선 실험 순서는 [SAFE_NETWORK_EXPERIMENT_DESIGN.md](SAFE_NETWORK_EXPERIMENT_DESIGN.md), 비공개 증거는 `data/validation/safe_network_2026-11-29/`에 있다. **격리 도구 PASS / 운영 NIC 장애 실험 WARNING**이다. 물리적 qdisc 복구·SSH 보호 입증과 정상 유선 baseline 반복 수집이 다음 조건이다. 변경은 현재 브랜치의 미커밋 작업으로 남겼다.
+
+## 26. 최종 TCP/UDP 진단 검증 실험 (2026-11-29)
+
+검증한 network_lab.py·fault_test.sh·관련 테스트·설계서 4개 파일을 `bff0ab6` commit으로 별도 보존했다. 이전 설정·문서·실측 자료의 미커밋 변경은 분리해 유지했다. 기존 테스트 97개가 실행 전후 통과했고 원격 push/reset은 수행하지 않았다.
+
+사용자 지정 조건은 TCP 5Mbps·UDP 2Mbps, 각 6초·1stream·순차 실행이다. 운영 Collector의 기본 3초/최대 5초와 production config는 유지하고, 별도 실험 실행기의 명시적 -t6 명령과 기존 파서·결과 구조·Namespace 수명 관리를 사용했다. 서버의 10Mbps/최대10초 정책 변경은 없다.
+
+실제 SERVER-B `.3:5201` 대상 전체 NetDoctor 진단 5회가 신규 ID **46~50**으로 저장됐다. 각각 이전 POST와 AI 처리가 완료된 뒤 실행했다. 등록·POST·독립 GET이 모두 성공했고 서버 LAB `iperf-lab-v1` 평가는 전 건 NO_VIOLATION, AI available=true다. Health Score v1.1과 일반 지표도 함께 보존했다. 유선 평균 TCP receiver 5.066002Mbps, UDP receiver 2.001347Mbps, UDP jitter 0.080353ms, loss 0%였다. UDP 표본은 전 건1037개, 두 protocol 실측은 모두6초 이상이다.
+
+격리25세트는 반복마다 NORMAL→DELAY100ms→JITTER50±20ms→LOSS5%→BANDWIDTH3Mbps로 교차 계획했다. NORMAL3·DELAY3·JITTER3·LOSS2·BANDWIDTH2, 총13세트 시도 후 JITTER-03의 UDP 제어 연결 오류에서 후속12세트를 중단했다. 완전 성공12세트, TCP성공/UDP실패 partial1세트다. 오류 원문은 `Connection reset by peer`를 포함하며 stderr는 빈 문자열이다. 기존 도구가 listener 로그를 버려 server 측 근본 원인은 미확정이다. 재시도·sleep 추가·Threshold 변경은0회다.
+
+JITTER의 TCP receiver 평균0.807224Mbps(n=3), UDP jitter15.228053ms(n=2), LOSS의 UDP loss5.930569%(n=2), BANDWIDTH의 TCP receiver2.812654Mbps/UDP receiver2.001347Mbps(n=2)를 관측했다. 실패 세트의 성공 TCP는 포함하고 실패 UDP는 null로 남겼다. 로컬 후보 기준 비교에서는 JITTER의 TCP 비율 저하3건, BANDWIDTH의 TCP 비율 저하2건, LOSS의 UDP 손실 기준 초과2건이 있었다. UDP jitter>20ms 양성 표본은 없었다. 이 비교는 Namespace 자료에 대한 서버 엔진 실행 결과와 구분해 제공한다.
+
+성공 protocol35회는 모두 실측5초 이상이며, 성공 UDP17회는 전부1037패킷이다. 전체 원본36회 중 UDP 오류1회를 보존했다. all_experiments.csv에는 계획30행(실제시도18·미실행12)을 명시했고, 조건별 mean/표본SD/min/max/valid_n/missing_n/not_executed_n을 JSON·CSV로 제공한다. diagnostic_inputs.json은 실제유선5건과 격리13건을 분리한 iperf-summary-v1 입력과 실제 metadata이며 격리 PostgreSQL 업로드는0회다.
+
+기존 data181개와 Agent ID, 기존 Agent Measurement36건의 전후 해시가 일치하며 ID21~45가 보존됐다. 운영 links/routes/qdisc와 namespace 목록·iperf3 process는 전후 동일, 잠금 재획득 성공, 시간 synchronized=yes, timer disabled/inactive, pending0이다. 운영 enp1s0에는 netem을 주입하지 않았다.
+
+최종 판정은 **WARNING — 유선 기준선 완료 / 격리25세트 미완료**다. 상세 보고서는 [FINAL_TCP_UDP_VALIDATION_AGENT.md](FINAL_TCP_UDP_VALIDATION_AGENT.md), 자료는 `data/experiments/final_tcp_udp_validation_2026-11-29/`다. 실패 원인과 listener 로그 확보를 검토한 뒤 별도 실험 재개가 필요하다. 실패·결측·미실행을 숨기거나 목표에 맞춰 결과를 보정하지 않았다.
+
+
+## 27. 최종 장애 실험 보완 및 UDP Jitter 검증 (2026-11-30)
+
+Listener/Client 원문·명령·시각·종료 코드·JSON error, qdisc 통계, cleanup 결과를 기록하도록 개선했다. socket LISTEN 조회와 protocol별 one-off Listener 종료 확인을 사용하며 TCP→UDP 고정 sleep은 추가하지 않았다. _subtest의 선택적 runner로 기존 파서·계약27필드를 재사용했고 운영 duration validator·설정·Threshold는 유지했다.
+
+미실행12세트와 사전 고정 JITTER_HIGH delay100ms50ms 3세트가 모두 성공했다. HIGH의 UDP jitter는 28.804832738516748, 35.633955695726875, 30.470721024818136ms, >20ms는3/3건이다. 전15세트가 실제5초/UDP500패킷 조건을 만족했다. SERVER-B 실제 Rule 평가는 수행하지 않았으며 신규 양성 후보 입력을 제공했다. 기존 JITTER-03 partial과 #43의 원인 미확정 상태는 유지했고 원래25세트는 완전24·부분1로 기록했다.
+
+사전 격리6조건 생성/복구·NORMAL1초·의도한 오류 로그/정리가 통과했고 기존97+신규12=109/109 PASS다. 기존 data436개·Agent ID와 원본 SHA256SUMS254개가 보존됐다. 운영 link/route/qdisc·namespace·iperf3 목록이 같고 잠금이 해제됐다. Timer disabled/inactive·Pending0·시간 synchronized=yes다. 운영 장애 주입·신규 Measurement 업로드·push/reset은0회다.
+
+자료는 data/experiments/final_tcp_udp_supplement_2026-11-30/에 새로 저장했다. SSH는 B 호스트 키 부재로 실패해 전송하지 않았으며 설정을 변경하지 않았다. 상세 결과·수동 SCP·체크섬 검증은 [FINAL_TCP_UDP_SUPPLEMENT_AGENT.md](FINAL_TCP_UDP_SUPPLEMENT_AGENT.md)에 있다. HEAD bff0ab6 유지, 이번 변경은 미커밋이다. 최종 WARNING은 B 전달·실제 양성 Rule 평가가 남았기 때문이다.
+
+
+## 28. TShark 및 DNS 측정 품질 개선 (2026-11-30)
+
+직전 Listener 로그 개선을 c048b19로 분리 보존했다. 배포 OpenAPI의 DNS query_success/resolver_results와 TCP controlled_probe 자료형·상태를 직접 확인하고 구현했다. 기존5초·HTTP1회 TShark 의미는 유지하며 별도 opt-in Probe를 추가했다. SERVER-B /health만20개의 고유 socket으로 순차 요청하고 2Hz·20초·16초 캡처·4096패킷 한도와 정확한 TCP4tuple 검증을 적용했다. PCAP/HTTP Payload/인증정보를 저장하지 않는다.
+
+전체 진단1회가 신규 #51로 POST200 저장됐으며 독립 GET 신규/기존 상세 필드가 일치했다. 기존 TCP30개, Probe236개/성공20연결/16.077735초이며 재전송0·0.0%, duplicateACK/RST/zeroWindow0이다. iperf3는 skipped다. System62ms/Google63ms는 NOERROR/UDP 성공, Cloudflare는 UDP connection_refused/RCODE null/응답시간null이다. 원인은 미확정이며 DNS/방화벽 설정을 유지했다.
+
+Rule normal·AI available=true, Health Score v1.1=100과 기존 low_confidence/TCP sample30을 그대로 유지했다. 올바른 score_version=health-score-v1.1로 독립 조회200과 History 반영을 확인했다. 기존 data963개·Agent ID·서버 ID21~50 hash가 보존됐다. 운영 link/route/pfifo_fast·Timer disabled·Pending0·시간동기 정상, capture 잔여 프로세스0이다. 기존109+신규23=132/132 PASS다.
+
+[MEASUREMENT_QUALITY_AGENT.md](MEASUREMENT_QUALITY_AGENT.md)에 구조·계약·실측·오류 원문·검증을 기록했고, 증거는 data/validation/measurement_quality_2026-11-30/에 보존했다. 기존 다른 미커밋 변경은 유지했다. 최종 WARNING은 Cloudflare 거부 원인 미확정과 기존 저표본 상태가 남았기 때문이다.
+
+
+## 29. L1/L2 계측 코어 준비·배포 계약 확인 (2026-11-30)
+
+실제 .3:8000 OpenAPI를 직접·cache배제 재조회했으나 Metrics에link_layer와관련모델이 없어 확정계약 mapping과신규 Measurement는 보류했다. network-layers API존재만으로 입력계약배포를 가정하지 않았다.
+
+독립 sysfs snapshot/Counter구간 계산을 구현하고, ifindex/sysfs경로·inode/boot_id·일관성을검증한다. 누락·감소·재생성·잘못된monotonic구간은Delta null이며실측0은0이다. 코어와신규21테스트를 09acc7e로별도보존했고기존132+신규21=153/153 PASS다. 기존main/config와다른미커밋작업은유지했다.
+
+신규진단/POST/장애주입/iperf3는0회이며#21~51·Agent ID·기존원본을유지했다. 기존#51 network-layers readonly결과L1/L2는 INSUFFICIENT_DATA였다. Timer disabled·Pending0·pfifo_fast유지다. [LINK_LAYER_MEASUREMENT_AGENT.md](LINK_LAYER_MEASUREMENT_AGENT.md)에근거·미완료범위·통합재개조건을기록했고Inventory를갱신했다. 최종WARNING은배포계약확인대기이며실제통합완료가아니다.
+
+
+## 30. L1/L2 link-layer-v1 최종 통합 (2026-11-30)
+
+새 OpenAPI의MeasurementIn→Metrics→LinkLayerMetrics/LinkCounters와전달계약을확인해이전보류를해소했다.09acc7e코어를재사용하고진단첫네트워크Collector전/마지막Collector후snapshot을연결했다. UTC·monotonic차이≤0.01초,동일Interface생명주기, Counter감소/미지원/0/null및error/skipped를검증한다.관련코드4파일만9e7283a로커밋했고다른미커밋작업은유지했다.
+
+정상전체진단1회가실제응답ID#52/POST200으로저장됐다. Carriertrue/up/100Mbps/Full, 41.135040688초유효구간에서RX61701→63382(+1681), TX73799→76569(+2770), errors/drops모두0→0(+0)이다. POST는종료관측후수행했고독립GET신규/기존필드·collector_status가일치했다. network-layer-v1.1 L1/L2는각NO_VIOLATION/complete,Rule normal·AI available=true·Health Score100/LOW_CONFIDENCE 유지·History반영이다.
+
+기존153+신규24=177/177 PASS다. 기존원본1568파일검증과ID21~51의31개서버응답hash를보존했고Agent ID·pfifo_fast·route/link·Timerdisabled·Pending0·시간동기정상·잔여capture/iperf없음을확인했다. 추가iperf/장애주입/AI·HealthScore정책변경/push는0회다.이전보류보고서는새근거폴더에별도보존했다. 상세결과는[LINK_LAYER_MEASUREMENT_AGENT.md](LINK_LAYER_MEASUREMENT_AGENT.md),근거는data/validation/link_layer_integration_2026-11-30/다. 최종PASS는이번관측구간의통합성공이며전체링크무장애확증이아니다.
+
+
+## 31. 최종 End-to-End 검증·RC 재현성 (2026-11-30)
+
+운영주소/프로파일/테스트/실행문서를선별정리하고runtime 5a01e00를깨끗한worktree·새venv에설치해193/193 PASS를재현했다. HTTPconnect5/read180/전체210초를분리하고localattemptledger로불명POST재전송·무인batch를차단했다. oneshot600초를실제drop-in에반영했고Timerdisabled를유지했다.
+
+실제전체진단1회/MeasurementPOST1회로응답ID#53이한건생성됐다. Collector53.00초,HTTP58.80초,진단→POST결과111.80초다. TCP수신5.065981Mbps/retrans0,UDP수신2.001272Mbps/jitter0.056575ms/loss0%,각실제6초이상/UDP1037개다. L1true/up/100/Full,전체NIC RX+3693/TX+6872,errors/drops+0유효구간이다. 기존TShark26·Probe240/20연결을분리했다. DNSCloudflareconnection_refused는partial로보존했다.
+
+독립GET전체입력일치·중복timestamp1건·새ID1건을확인했고기존#21~52응답hash와#52진단을보존했다. Rule normal,Score100/LOW_CONFIDENCE,LAB NO_VIOLATION,OSI v1.1 L1/L2 NO_VIOLATION/complete·L7WARNING이다. ai-diagnosis-v2가새POST처리로자동저장됐고sourceollama/Fallback없음,서버AI58.639초,measured_facts47개와별도ProbeEvidence를대조했다. 기존AI재생성이나AI-analysisPOST는없다.
+
+사전점검의disabled종료코드해석오류1회는수집/POST전에중단됐으며원본을보존하고수정했다. 이후정상결과를위한재측정은없다. qdisc/route/link·Agent ID·원본·Timerdisabled/Pending0/시간동기화를유지했고운영NIC장애·Threshold/HealthScore/AI기능변경·push/tag는없다. FINAL_END_TO_END_AGENT.md와data/validation/final_end_to_end_2026-11-30/에상세근거를보존했다. 최종WARNING은기존DNS부분실패와legacy저표본이며통합/재현성/안전성은PASS다.

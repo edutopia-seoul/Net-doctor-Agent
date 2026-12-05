@@ -1,0 +1,23 @@
+[
+  ".gitignore",
+  ".env.example",
+  "README.md",
+  "config.yaml",
+  "config.iperf-current.yaml",
+  "config.final-e2e.yaml",
+  "netdoctor/config.py",
+  "netdoctor/api/client.py",
+  "netdoctor/api/_http_worker.py",
+  "netdoctor/api/upload_guard.py",
+  "netdoctor/collectors/throughput.py",
+  "netdoctor/main.py",
+  "scripts/network_lab.py",
+  "systemd/netdoctor-agent.service",
+  "tests/test_api.py",
+  "tests/test_throughput.py",
+  "tests/test_throughput_contract.py",
+  "tests/test_measurement_quality.py",
+  "tests/test_link_layer_contract.py",
+  "tests/test_network_lab.py",
+  "tests/test_upload_safety.py"
+]

@@ -1,0 +1,14 @@
+{
+  "phase": "complete",
+  "measurement_posts": 1,
+  "diagnoses": 1,
+  "updated_at": "2026-11-30T00:30:13.821060+00:00",
+  "timestamp": "2026-11-30T00:28:20.875307+00:00",
+  "pending_filename": "2026-11-30T00-28-20.875307+00-00-5f328c650bfd4fce813d29f315e000b8.json",
+  "collector_seconds": 52.999248680000164,
+  "post_started_at": "2026-11-30T00:29:13.876000+00:00",
+  "post_finished_at": "2026-11-30T00:30:12.678808+00:00",
+  "http_seconds": 58.80102164100026,
+  "measurement_id": 53,
+  "created_measurement_count": 1
+}

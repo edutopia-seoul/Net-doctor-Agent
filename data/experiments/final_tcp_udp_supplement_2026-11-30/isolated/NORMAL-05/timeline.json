@@ -1,0 +1,38 @@
+[
+  {
+    "event": "listener_ready",
+    "protocol": "tcp",
+    "at": "2026-11-29T15:42:49.529269+00:00",
+    "sockets": "LISTEN 0      4096   198.18.0.2:5201 0.0.0.0:*\n"
+  },
+  {
+    "event": "client_finished",
+    "protocol": "tcp",
+    "started_at": "2026-11-29T15:42:49.529286+00:00",
+    "at": "2026-11-29T15:42:55.537097+00:00"
+  },
+  {
+    "event": "listener_finished",
+    "protocol": "tcp",
+    "at": "2026-11-29T15:42:55.553529+00:00",
+    "exit_code": 0
+  },
+  {
+    "event": "listener_ready",
+    "protocol": "udp",
+    "at": "2026-11-29T15:42:55.568173+00:00",
+    "sockets": "LISTEN 0      4096   198.18.0.2:5201 0.0.0.0:*\n"
+  },
+  {
+    "event": "client_finished",
+    "protocol": "udp",
+    "started_at": "2026-11-29T15:42:55.568193+00:00",
+    "at": "2026-11-29T15:43:01.575348+00:00"
+  },
+  {
+    "event": "listener_finished",
+    "protocol": "udp",
+    "at": "2026-11-29T15:43:01.591444+00:00",
+    "exit_code": 0
+  }
+]

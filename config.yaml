@@ -3,6 +3,12 @@ dns_domain: example.com
 http_url: https://example.com
 iperf_host: null
 iperf_port: 5201
+iperf_enabled: false
+iperf_allowed_hosts: "192.168.0.3"
+iperf_tcp_duration: 3
+iperf_tcp_bitrate_mbps: 5
+iperf_udp_duration: 3
+iperf_udp_bitrate_mbps: 2
 ping_count: 10
 traceroute_max_hops: 12
 tshark_duration_seconds: 5

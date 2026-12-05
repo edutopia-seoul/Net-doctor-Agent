@@ -1,0 +1,6 @@
+{
+  "dns_query_success": true,
+  "dns_resolver_results": true,
+  "tcp_controlled_probe": true,
+  "legacy_tcp": true
+}

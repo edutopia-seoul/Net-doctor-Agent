@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "549dc09b-4438-4e02-ad3b-2e70c4110b95",
+  "timestamp": "2026-11-29T13:03:07.105049+00:00",
+  "target_profile": {
+    "internet_host": "1.1.1.1",
+    "dns_domain": "example.com",
+    "http_url": "https://example.com",
+    "iperf_host": "192.168.0.3",
+    "iperf_port": 5201
+  },
+  "network": {
+    "default_interface": "enp1s0",
+    "local_ip": "192.168.0.4",
+    "gateway": "192.168.0.1",
+    "dns_servers": [
+      "1.0.0.1",
+      "8.8.4.4"
+    ]
+  },
+  "metrics": {
+    "gateway_ping": {
+      "min_rtt_ms": 0.258,
+      "avg_rtt_ms": 0.381,
+      "max_rtt_ms": 0.478,
+      "packet_loss_pct": 0.0,
+      "jitter_ms": 0.083
+    },
+    "internet_ping": {
+      "min_rtt_ms": 0.436,
+      "avg_rtt_ms": 1.041,
+      "max_rtt_ms": 3.88,
+      "packet_loss_pct": 0.0,
+      "jitter_ms": 0.906
+    },
+    "dns": {
+      "system_ms": 0,
+      "cloudflare_ms": null,
+      "google_ms": 61,
+      "resolved_ip": "104.20.23.154",
+      "query_success": {
+        "system": true,
+        "cloudflare": false,
+        "google": true
+      }
+    },
+    "traceroute": {
+      "hop_count": 12,
+      "latency_jump_hop": null,
+      "latency_jump_ms": null,
+      "hops": [
+        {
+          "hop": 1,
+          "address": "192.168.0.1",
+          "avg_rtt_ms": 0.257,
+          "timeout": false
+        },
+        {
+          "hop": 2,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 3,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 4,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 5,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 6,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 7,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 8,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 9,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 10,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 11,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        },
+        {
+          "hop": 12,
+          "address": null,
+          "avg_rtt_ms": null,
+          "timeout": true
+        }
+      ]
+    },
+    "http": {
+      "dns_ms": 0.606,
+      "connect_ms": 87.009,
+      "tls_ms": 108.187,
+      "ttfb_ms": 289.625,
+      "total_ms": 289.78,
+      "status_code": 200
+    },
+    "tcp": {
+      "captured_packets": 29,
+      "retransmissions": 0,
+      "retransmission_pct": 0.0,
+      "duplicate_ack": 0,
+      "rst": 0,
+      "zero_window": 0
+    },
+    "throughput": {
+      "iperf_contract_version": "iperf-summary-v1",
+      "test_direction": "agent_to_target",
+      "test_status": "ok",
+      "iperf_version": "iperf 3.20",
+      "tcp_mbps": 5.066098493083841,
+      "tcp_receiver_mbps": 5.066098493083841,
+      "tcp_sender_mbps": 5.066326386955544,
+      "tcp_target_mbps": 5.0,
+      "tcp_requested_duration_seconds": 6,
+      "tcp_duration_seconds": 6.002391,
+      "tcp_streams": 1,
+      "tcp_test_status": "ok",
+      "tcp_retransmits": 0,
+      "udp_mbps": 2.001306814527966,
+      "udp_receiver_mbps": 2.001306814527966,
+      "udp_sender_mbps": 2.001413180768013,
+      "udp_target_mbps": 2.0,
+      "udp_requested_duration_seconds": 6,
+      "udp_duration_seconds": 6.002382,
+      "udp_streams": 1,
+      "udp_test_status": "ok",
+      "udp_jitter_ms": 0.021364256182028654,
+      "udp_loss_pct": 0,
+      "udp_lost_packets": 0,
+      "udp_total_packets": 1037,
+      "udp_receiver_packets": 1037,
+      "udp_datagram_bytes": 1448
+    }
+  },
+  "collector_status": [
+    {
+      "name": "interface",
+      "status": "ok",
+      "message": ""
+    },
+    {
+      "name": "gateway_ping",
+      "status": "ok",
+      "message": ""
+    },
+    {
+      "name": "internet_ping",
+      "status": "ok",
+      "message": ""
+    },
+    {
+      "name": "dns",
+      "status": "partial",
+      "message": "some resolver queries failed"
+    },
+    {
+      "name": "traceroute",
+      "status": "ok",
+      "message": ""
+    },
+    {
+      "name": "http",
+      "status": "ok",
+      "message": ""
+    },
+    {
+      "name": "tshark",
+      "status": "ok",
+      "message": ""
+    },
+    {
+      "name": "iperf3",
+      "status": "ok",
+      "message": ""
+    }
+  ]
+}

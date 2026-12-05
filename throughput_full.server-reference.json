@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "demo-agent",
+  "timestamp": "2026-10-13T00:00:00Z",
+  "target_profile": {
+    "internet_host": "1.1.1.1",
+    "dns_domain": "example.com",
+    "http_url": "https://example.com",
+    "iperf_host": "192.168.0.201",
+    "iperf_port": 5201
+  },
+  "network": {"default_interface": "test-interface", "local_ip": "192.0.2.2", "gateway": "192.0.2.1", "dns_servers": []},
+  "metrics": {
+    "gateway_ping": {"min_rtt_ms": 1.1, "avg_rtt_ms": 2, "max_rtt_ms": 3.2, "packet_loss_pct": 0, "jitter_ms": 0.8},
+    "internet_ping": {"min_rtt_ms": 15, "avg_rtt_ms": 18, "max_rtt_ms": 24, "packet_loss_pct": 0, "jitter_ms": 3},
+    "dns": {"system_ms": 25, "cloudflare_ms": 20, "google_ms": 23, "resolved_ip": "93.184.216.34"},
+    "traceroute": {"hop_count": 8, "latency_jump_hop": null, "latency_jump_ms": null, "hops": []},
+    "http": {"dns_ms": 20, "connect_ms": 35, "tls_ms": 60, "ttfb_ms": 110, "total_ms": 180, "status_code": 200},
+    "tcp": {"captured_packets": 500, "retransmissions": 2, "retransmission_pct": 0.4, "duplicate_ack": 1, "rst": 0, "zero_window": 0},
+    "throughput": {
+      "tcp_mbps": 5.1,
+      "udp_mbps": 1.984,
+      "udp_jitter_ms": 0.4,
+      "udp_loss_pct": 0.8,
+      "tcp_target_mbps": 5,
+      "tcp_sender_mbps": 5.12,
+      "tcp_receiver_mbps": 5.1,
+      "tcp_retransmits": 2,
+      "tcp_requested_duration_seconds": 3,
+      "tcp_duration_seconds": 3.01,
+      "tcp_streams": 1,
+      "tcp_test_status": "ok",
+      "udp_target_mbps": 2,
+      "udp_sender_mbps": 2,
+      "udp_receiver_mbps": 1.984,
+      "udp_lost_packets": 5,
+      "udp_total_packets": 625,
+      "udp_receiver_packets": 625,
+      "udp_requested_duration_seconds": 3,
+      "udp_duration_seconds": 3,
+      "udp_streams": 1,
+      "udp_datagram_bytes": 1200,
+      "udp_test_status": "ok",
+      "iperf_contract_version": "iperf-summary-v1",
+      "test_direction": "agent_to_target",
+      "test_status": "ok",
+      "iperf_version": "iperf 3.20"
+    }
+  },
+  "collector_status": [
+    {"name": "tshark", "status": "ok", "message": "synthetic fixture; not a real Agent measurement"},
+    {"name": "iperf3", "status": "ok", "message": "synthetic fixture; not a real Agent measurement"}
+  ]
+}

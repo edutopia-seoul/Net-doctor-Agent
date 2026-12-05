@@ -1,0 +1,431 @@
+{
+  "source": "http://192.168.0.3:8000/openapi.json",
+  "retrieved_date_kst": "2026-11-30",
+  "components": {
+    "schemas": {
+      "ControlledTCPProbe": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "error",
+              "skipped"
+            ],
+            "title": "Status"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2048,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          },
+          "duration_seconds": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Seconds"
+          },
+          "requested_connections": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Connections"
+          },
+          "successful_connections": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Successful Connections"
+          },
+          "captured_packets": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captured Packets"
+          },
+          "retransmissions": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retransmissions"
+          },
+          "retransmission_pct": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retransmission Pct"
+          },
+          "duplicate_ack": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duplicate Ack"
+          },
+          "rst": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rst"
+          },
+          "zero_window": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zero Window"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "ControlledTCPProbe"
+      },
+      "DNSMetrics": {
+        "properties": {
+          "system_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "System Ms"
+          },
+          "cloudflare_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cloudflare Ms"
+          },
+          "google_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Google Ms"
+          },
+          "resolved_ip": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved Ip"
+          },
+          "query_success": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DNSQuerySuccess"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resolver_results": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DNSResolverResults"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "DNSMetrics"
+      },
+      "DNSQuerySuccess": {
+        "properties": {
+          "system": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "System"
+          },
+          "google": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Google"
+          },
+          "cloudflare": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cloudflare"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "DNSQuerySuccess"
+      },
+      "DNSResolverResults": {
+        "properties": {
+          "system": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DNSResolverResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "google": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DNSResolverResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cloudflare": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DNSResolverResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "DNSResolverResults"
+      },
+      "DNSResolverResult": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "timeout",
+              "connection_refused",
+              "dns_error",
+              "no_answer",
+              "error",
+              "skipped"
+            ],
+            "title": "Status"
+          },
+          "rcode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rcode"
+          },
+          "transport": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "udp",
+                  "tcp",
+                  "unknown"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transport"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "DNSResolverResult"
+      },
+      "TCPMetrics": {
+        "properties": {
+          "captured_packets": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captured Packets"
+          },
+          "retransmissions": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retransmissions"
+          },
+          "retransmission_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retransmission Pct"
+          },
+          "duplicate_ack": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duplicate Ack"
+          },
+          "rst": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rst"
+          },
+          "zero_window": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zero Window"
+          },
+          "controlled_probe": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ControlledTCPProbe"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "TCPMetrics"
+      }
+    }
+  }
+}

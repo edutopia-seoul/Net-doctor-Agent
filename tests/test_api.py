@@ -17,7 +17,9 @@ class Handler(BaseHTTPRequestHandler):
         self.received.append((self.path, self.headers.get("X-NetDoctor-Key"),
                               json.loads(self.rfile.read(length))))
         self.send_response(200)
+        self.send_header("Content-Type", "application/json")
         self.end_headers()
+        self.wfile.write(b'{"id":1}')
 
     def log_message(self, *_args):
         pass

@@ -1,0 +1,20 @@
+{
+  "checked_existing_files": 1543,
+  "allowed_document_updates": [
+    "NETWORK_LAYER_METRIC_INVENTORY.md",
+    "REPORT_AGENT.md"
+  ],
+  "unexpected_changes": [],
+  "missing": [],
+  "host_unchanged": {
+    "links": true,
+    "routes": true,
+    "qdisc": true,
+    "timer": true,
+    "time": true
+  },
+  "pending_count": 0,
+  "diagnoses_this_task": 0,
+  "measurement_posts_this_task": 0,
+  "existing_agent_id_hash_matches": true
+}

@@ -1,0 +1,270 @@
+{
+  "recorded_at": "2026-11-29T13:01:41.831552+00:00",
+  "measurement_count": 36,
+  "hashes": {
+    "45": "c27457abe8f0046413b559ef5720438fbb384f764a9d513fc10d2e5353a879bf",
+    "44": "d58e06824d4ba53264608c5d98d5f1e216cb3647b4119a8d137011a356bb8c2e",
+    "43": "ffa917a74b2b6e647efa52c8b4534346d421b02914e0488b7805bebc2a3fd216",
+    "42": "6b23d61fbf3b3cf016e7e2412c1267bc7c7da12d2a366e2a793f70a823d50d66",
+    "41": "24d4ef202dad1490c8bfc2b064fce425e9e35137eb37851bfa77a4d60d3304c2",
+    "40": "d9c99931585907766147d005696b68c754976811105b23311faa2cbe7a3025dc",
+    "39": "250e7f0528ccd6d46558f605be7229d9965f127c570ace6a89a608a3c6979ed1",
+    "38": "79a08d4f80919c73b39f0cc862fb295a690431afd778c89889ff2f6c30356280",
+    "37": "f56ed696932d6c2d0b246d16fccf5399c0fd79fbe71718fe9015e26e79ef45b7",
+    "36": "47ba7f42dc98696430b3a549ae057f5d203ab00a78b2de66da7ed798a32cd16b",
+    "35": "d629efb33a1eb48d754f29d2c2c88262bde51f617d4ae5626501fc785402a854",
+    "34": "0036cf47ecf5ebefa5d64c33e2359863fa7b751bc8e354acf987cf9356a19648",
+    "33": "fceeb51c2c3d2e0e569a51cdb7e10047f1c5b4cbd1cac5df05d72e20d04f2db7",
+    "32": "3b094a6249ba76b09cb9a99d73fbc844d80b5122b0824c4b78a084e537e462fa",
+    "31": "a513aee3d6e1518dcd10009b2fda25296d8bea2fc902cf78936f8c7befdf031e",
+    "30": "9ec4216a454e1fea5544345bcc7123d76d418429b1bbb99f192dc10571df8baf",
+    "29": "f70c492bb04948db4e8a8b8f1112602f40f5b6512148004aa33d2f1364856160",
+    "28": "f53fb1ad68fce99a9a1be1158f8b78a9c91add52574fefa375b94809b15de5b6",
+    "27": "00f51ec8994145bece38e3e7ac9d74adfdd67ba07f0c947320955968fc378074",
+    "26": "ed1b0f820993d2076073fb330d4636ac33d621080d8de4bf15a212ec90d9724a",
+    "25": "08760b0c8496246143ba5fc5f14ab95964e848d8c648369f9c6d8ef5c69ad5e9",
+    "24": "be7bf9fee364af2cdee96c56ed93dcaae35787ab05d90cf08f1167a3ad41e838",
+    "23": "f81372a791a4b185784dcfea8409c00ec41bb3f5b5a01eef15d0523daeeb5d06",
+    "22": "8eaaded2f2da57e807c766e6ff61d5a95cfbe3a08f9bc4fa36cb0690f7f19efa",
+    "21": "b6084b048cd664992c1447c40fbb3976f3e0f9e8f444dc62fdfd93ab7912fcb5",
+    "20": "8b8f83a5f426adf419f54f1cc4db65e42a8103f74777464fbb9a3c4fc7efe9f0",
+    "19": "a54f90863a5d5b5c590ed5b9444a531c16727aefe6ab5e5d61a4e8720a608ece",
+    "18": "d73bd1bc763fd91146c8474cdb831e711c80ede5abd41cef97122fb5ff920106",
+    "17": "1edb0a7e90dabf485d2bea6409daee8946ff92ee3bbec8b68fd48728827abeb3",
+    "16": "23b52b15b980c45ed05734f00903be27e675bb19d0750695c6fc0b44baccc10a",
+    "15": "63c2a518c19224787e09d17fb0ff433acd615cbac613f36a459cd0e25e66ce70",
+    "14": "18d7001f39cffac6e94b3c103bec098720a44452f3eda56da2e905969a086440",
+    "13": "5a28b10db1fba9ea4be058c0889778fe2f6461f5bc6743f3bf808672095d41e9",
+    "12": "5cad3db5edb27ad762305ba0a978d151abc2cea5f964756f14f172838ef0f071",
+    "11": "f54587c910c70bb312e279cb5ac22a771e325fbfa29c963d8f28d22afbc1fffb",
+    "10": "829472d7f63a719ac5f932e2f77a95125c1c6a43c4426b0cdd1ec4d6241a6673"
+  },
+  "performance_policy": {
+    "http": 200,
+    "body": {
+      "measurement_id": 45,
+      "policy_version": "iperf-lab-v1",
+      "policy_hash": "6226a99a068e35162bfbb94e5c52764083f02771d226a14ccac4fa389a03cd1f",
+      "policy_snapshot": {
+        "policy_version": "iperf-lab-v1",
+        "mode": "LAB",
+        "min_duration_seconds": 5.0,
+        "min_udp_packets": 500,
+        "min_udp_lost_packets": 3,
+        "supported_streams": 1,
+        "direction": "agent_to_target",
+        "receiver_target_min_ratio": 0.9,
+        "udp_loss_warning_pct": 3.0,
+        "udp_jitter_warning_ms": 20.0,
+        "tcp_retransmits_warning_count": null
+      },
+      "mode": "LAB",
+      "computed_on_read": true,
+      "status": "INSUFFICIENT_DATA",
+      "quality": "partial",
+      "tcp": {
+        "execution_status": "ok",
+        "quality": "short_test",
+        "observed": {
+          "sender_mbps": 5.23940103771096,
+          "receiver_mbps": 5.2387536084077775,
+          "retransmits": 0,
+          "duration_seconds": 3.002363
+        },
+        "configured": {
+          "target_mbps": 5.0,
+          "requested_duration_seconds": 3.0,
+          "streams": 1,
+          "target": "192.168.0.3",
+          "port": 5201,
+          "direction": "agent_to_target",
+          "iperf_version": "iperf 3.20"
+        },
+        "derived": {
+          "receiver_target_ratio": 1.0477507216815556
+        },
+        "rules": [
+          {
+            "code": "IPERF_TCP_THROUGHPUT_BELOW_TARGET",
+            "state": "LOW_SAMPLE",
+            "unit": "ratio",
+            "value": 1.0477507216815556,
+            "threshold": {
+              "operator": "<",
+              "value": 0.9
+            },
+            "evidence": {
+              "sender_mbps": 5.23940103771096,
+              "receiver_mbps": 5.2387536084077775,
+              "retransmits": 0,
+              "duration_seconds": 3.002363
+            },
+            "missing_fields": [],
+            "reason": "최소 시험 시간 또는 패킷 수에 미달하여 평가를 보류합니다.",
+            "recommendation": "같은 목표 전송률·방향·시간·stream 조건으로 반복 측정하세요.",
+            "cause_group": "TCP_DELIVERY"
+          },
+          {
+            "code": "IPERF_TCP_RETRANSMITS_ELEVATED",
+            "state": "LOW_SAMPLE",
+            "unit": "count",
+            "value": 0.0,
+            "threshold": {
+              "operator": "disabled",
+              "value": null
+            },
+            "evidence": {
+              "sender_mbps": 5.23940103771096,
+              "receiver_mbps": 5.2387536084077775,
+              "retransmits": 0,
+              "duration_seconds": 3.002363
+            },
+            "missing_fields": [],
+            "reason": "최소 시험 시간 또는 패킷 수에 미달하여 평가를 보류합니다.",
+            "recommendation": "재전송 횟수와 TShark 재전송률을 구분하고 동일 조건의 반복 baseline을 확보하세요.",
+            "cause_group": "TCP_RELIABILITY"
+          }
+        ]
+      },
+      "udp": {
+        "execution_status": "ok",
+        "quality": "short_test",
+        "observed": {
+          "sender_mbps": 2.003001122089165,
+          "receiver_mbps": 2.0027202182570414,
+          "jitter_ms": 0.021665299997132167,
+          "loss_pct": 0.0,
+          "lost_packets": 0,
+          "total_packets": 519,
+          "receiver_packets": 519,
+          "duration_seconds": 3.001965
+        },
+        "configured": {
+          "target_mbps": 2.0,
+          "requested_duration_seconds": 3.0,
+          "streams": 1,
+          "target": "192.168.0.3",
+          "port": 5201,
+          "direction": "agent_to_target",
+          "iperf_version": "iperf 3.20",
+          "datagram_bytes": 1448
+        },
+        "derived": {
+          "receiver_target_ratio": 1.0013601091285207
+        },
+        "rules": [
+          {
+            "code": "IPERF_UDP_THROUGHPUT_BELOW_TARGET",
+            "state": "LOW_SAMPLE",
+            "unit": "ratio",
+            "value": 1.0013601091285207,
+            "threshold": {
+              "operator": "<",
+              "value": 0.9
+            },
+            "evidence": {
+              "sender_mbps": 2.003001122089165,
+              "receiver_mbps": 2.0027202182570414,
+              "jitter_ms": 0.021665299997132167,
+              "loss_pct": 0.0,
+              "lost_packets": 0,
+              "total_packets": 519,
+              "receiver_packets": 519,
+              "duration_seconds": 3.001965
+            },
+            "missing_fields": [],
+            "reason": "최소 시험 시간 또는 패킷 수에 미달하여 평가를 보류합니다.",
+            "recommendation": "같은 목표 전송률·방향·시간·stream 조건으로 반복 측정하세요.",
+            "cause_group": "UDP_DELIVERY"
+          },
+          {
+            "code": "IPERF_UDP_PACKET_LOSS_HIGH",
+            "state": "LOW_SAMPLE",
+            "unit": "%",
+            "value": 0.0,
+            "threshold": {
+              "operator": ">",
+              "value": 3.0
+            },
+            "evidence": {
+              "sender_mbps": 2.003001122089165,
+              "receiver_mbps": 2.0027202182570414,
+              "jitter_ms": 0.021665299997132167,
+              "loss_pct": 0.0,
+              "lost_packets": 0,
+              "total_packets": 519,
+              "receiver_packets": 519,
+              "duration_seconds": 3.001965
+            },
+            "missing_fields": [],
+            "reason": "최소 시험 시간 또는 패킷 수에 미달하여 평가를 보류합니다.",
+            "recommendation": "송수신 호스트와 경로 상태를 함께 점검하고 충분한 시간으로 반복하세요.",
+            "cause_group": "UDP_DELIVERY"
+          },
+          {
+            "code": "IPERF_UDP_JITTER_HIGH",
+            "state": "LOW_SAMPLE",
+            "unit": "ms",
+            "value": 0.021665299997132167,
+            "threshold": {
+              "operator": ">",
+              "value": 20.0
+            },
+            "evidence": {
+              "sender_mbps": 2.003001122089165,
+              "receiver_mbps": 2.0027202182570414,
+              "jitter_ms": 0.021665299997132167,
+              "loss_pct": 0.0,
+              "lost_packets": 0,
+              "total_packets": 519,
+              "receiver_packets": 519,
+              "duration_seconds": 3.001965
+            },
+            "missing_fields": [],
+            "reason": "최소 시험 시간 또는 패킷 수에 미달하여 평가를 보류합니다.",
+            "recommendation": "같은 datagram 크기와 목표 전송률로 지연 변동을 재측정하세요.",
+            "cause_group": "UDP_DELAY_VARIATION"
+          }
+        ]
+      },
+      "findings": [],
+      "limitations": [
+        "LAB/Preview 기준이며 운영 장애 경보나 Health Score에 반영하지 않습니다.",
+        "제한된 송신 목표의 끝단 간 시험으로 최대 링크 대역폭이나 장애 장비를 확정하지 않습니다.",
+        "기존 측정은 현재 정책으로 읽기 전용 평가하며 당시 저장 진단이 아닙니다."
+      ]
+    }
+  },
+  "agent": {
+    "http": 200,
+    "body": {
+      "agent_id": "549dc09b-4438-4e02-ad3b-2e70c4110b95",
+      "hostname": "ikeawolf-server-c",
+      "os": "Ubuntu 26.04.1 LTS",
+      "agent_version": "0.1.0",
+      "last_seen": "2026-11-29T11:40:08.948283Z",
+      "created_at": "2026-09-28T08:44:04.519538Z",
+      "metadata": {
+        "interfaces": [
+          {
+            "mac": "1c:1b:0d:a7:20:dc",
+            "ipv4": [
+              "192.168.0.4"
+            ],
+            "name": "enp1s0",
+            "link_speed_mbps": 100
+          }
+        ],
+        "capabilities": [
+          "ping",
+          "traceroute",
+          "dns",
+          "http",
+          "tshark",
+          "iperf3",
+          "ethtool"
+        ]
+      }
+    }
+  }
+}

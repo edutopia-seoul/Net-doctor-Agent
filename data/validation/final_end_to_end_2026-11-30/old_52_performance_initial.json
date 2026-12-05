@@ -1,0 +1,227 @@
+{
+  "measurement_id": 52,
+  "policy_version": "iperf-lab-v1",
+  "policy_hash": "6226a99a068e35162bfbb94e5c52764083f02771d226a14ccac4fa389a03cd1f",
+  "policy_snapshot": {
+    "policy_version": "iperf-lab-v1",
+    "mode": "LAB",
+    "min_duration_seconds": 5.0,
+    "min_udp_packets": 500,
+    "min_udp_lost_packets": 3,
+    "supported_streams": 1,
+    "direction": "agent_to_target",
+    "receiver_target_min_ratio": 0.9,
+    "udp_loss_warning_pct": 3.0,
+    "udp_jitter_warning_ms": 20.0,
+    "tcp_retransmits_warning_count": null
+  },
+  "mode": "LAB",
+  "computed_on_read": true,
+  "status": "SKIPPED",
+  "quality": "partial",
+  "tcp": {
+    "execution_status": "skipped",
+    "quality": "unavailable",
+    "observed": {
+      "sender_mbps": null,
+      "receiver_mbps": null,
+      "retransmits": null,
+      "duration_seconds": null
+    },
+    "configured": {
+      "target_mbps": null,
+      "requested_duration_seconds": null,
+      "streams": null,
+      "target": null,
+      "port": 5201,
+      "direction": "agent_to_target",
+      "iperf_version": null
+    },
+    "derived": {
+      "receiver_target_ratio": null
+    },
+    "rules": [
+      {
+        "code": "IPERF_TCP_THROUGHPUT_BELOW_TARGET",
+        "state": "SKIPPED",
+        "unit": "ratio",
+        "value": null,
+        "threshold": {
+          "operator": "<",
+          "value": 0.9
+        },
+        "evidence": {
+          "sender_mbps": null,
+          "receiver_mbps": null,
+          "retransmits": null,
+          "duration_seconds": null
+        },
+        "missing_fields": [
+          "receiver_mbps",
+          "duration_seconds",
+          "target",
+          "iperf_version",
+          "streams (single-stream profile required)"
+        ],
+        "reason": "시험이 실행되지 않았습니다.",
+        "recommendation": "같은 목표 전송률·방향·시간·stream 조건으로 반복 측정하세요.",
+        "cause_group": "TCP_DELIVERY"
+      },
+      {
+        "code": "IPERF_TCP_RETRANSMITS_ELEVATED",
+        "state": "SKIPPED",
+        "unit": "count",
+        "value": null,
+        "threshold": {
+          "operator": "disabled",
+          "value": null
+        },
+        "evidence": {
+          "sender_mbps": null,
+          "receiver_mbps": null,
+          "retransmits": null,
+          "duration_seconds": null
+        },
+        "missing_fields": [
+          "retransmits",
+          "duration_seconds",
+          "target",
+          "iperf_version",
+          "streams (single-stream profile required)"
+        ],
+        "reason": "시험이 실행되지 않았습니다.",
+        "recommendation": "재전송 횟수와 TShark 재전송률을 구분하고 동일 조건의 반복 baseline을 확보하세요.",
+        "cause_group": "TCP_RELIABILITY"
+      }
+    ]
+  },
+  "udp": {
+    "execution_status": "skipped",
+    "quality": "unavailable",
+    "observed": {
+      "sender_mbps": null,
+      "receiver_mbps": null,
+      "jitter_ms": null,
+      "loss_pct": null,
+      "lost_packets": null,
+      "total_packets": null,
+      "receiver_packets": null,
+      "duration_seconds": null
+    },
+    "configured": {
+      "target_mbps": null,
+      "requested_duration_seconds": null,
+      "streams": null,
+      "target": null,
+      "port": 5201,
+      "direction": "agent_to_target",
+      "iperf_version": null,
+      "datagram_bytes": null
+    },
+    "derived": {
+      "receiver_target_ratio": null
+    },
+    "rules": [
+      {
+        "code": "IPERF_UDP_THROUGHPUT_BELOW_TARGET",
+        "state": "SKIPPED",
+        "unit": "ratio",
+        "value": null,
+        "threshold": {
+          "operator": "<",
+          "value": 0.9
+        },
+        "evidence": {
+          "sender_mbps": null,
+          "receiver_mbps": null,
+          "jitter_ms": null,
+          "loss_pct": null,
+          "lost_packets": null,
+          "total_packets": null,
+          "receiver_packets": null,
+          "duration_seconds": null
+        },
+        "missing_fields": [
+          "receiver_mbps",
+          "duration_seconds",
+          "total_packets",
+          "target",
+          "iperf_version",
+          "streams (single-stream profile required)"
+        ],
+        "reason": "시험이 실행되지 않았습니다.",
+        "recommendation": "같은 목표 전송률·방향·시간·stream 조건으로 반복 측정하세요.",
+        "cause_group": "UDP_DELIVERY"
+      },
+      {
+        "code": "IPERF_UDP_PACKET_LOSS_HIGH",
+        "state": "SKIPPED",
+        "unit": "%",
+        "value": null,
+        "threshold": {
+          "operator": ">",
+          "value": 3.0
+        },
+        "evidence": {
+          "sender_mbps": null,
+          "receiver_mbps": null,
+          "jitter_ms": null,
+          "loss_pct": null,
+          "lost_packets": null,
+          "total_packets": null,
+          "receiver_packets": null,
+          "duration_seconds": null
+        },
+        "missing_fields": [
+          "loss_pct",
+          "duration_seconds",
+          "total_packets",
+          "lost_packets",
+          "target",
+          "iperf_version",
+          "streams (single-stream profile required)"
+        ],
+        "reason": "시험이 실행되지 않았습니다.",
+        "recommendation": "송수신 호스트와 경로 상태를 함께 점검하고 충분한 시간으로 반복하세요.",
+        "cause_group": "UDP_DELIVERY"
+      },
+      {
+        "code": "IPERF_UDP_JITTER_HIGH",
+        "state": "SKIPPED",
+        "unit": "ms",
+        "value": null,
+        "threshold": {
+          "operator": ">",
+          "value": 20.0
+        },
+        "evidence": {
+          "sender_mbps": null,
+          "receiver_mbps": null,
+          "jitter_ms": null,
+          "loss_pct": null,
+          "lost_packets": null,
+          "total_packets": null,
+          "receiver_packets": null,
+          "duration_seconds": null
+        },
+        "missing_fields": [
+          "jitter_ms",
+          "duration_seconds",
+          "total_packets",
+          "target",
+          "iperf_version",
+          "streams (single-stream profile required)"
+        ],
+        "reason": "시험이 실행되지 않았습니다.",
+        "recommendation": "같은 datagram 크기와 목표 전송률로 지연 변동을 재측정하세요.",
+        "cause_group": "UDP_DELAY_VARIATION"
+      }
+    ]
+  },
+  "findings": [],
+  "limitations": [
+    "LAB/Preview 기준이며 운영 장애 경보나 Health Score에 반영하지 않습니다.",
+    "제한된 송신 목표의 끝단 간 시험으로 최대 링크 대역폭이나 장애 장비를 확정하지 않습니다.",
+    "기존 측정은 현재 정책으로 읽기 전용 평가하며 당시 저장 진단이 아닙니다."
+  ]
+}

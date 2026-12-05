@@ -1,0 +1,30 @@
+{
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5",
+    "90",
+    "unshare",
+    "--net",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--kill-child=KILL",
+    "--mount-proc",
+    "--propagation",
+    "private",
+    "/usr/bin/python3",
+    "-B",
+    "/tmp/netdoctor-final-validation-axu3k4mm/experiment_runner.py",
+    "--lab-worker",
+    "--condition",
+    "DELAY",
+    "--output",
+    "/home/ikeawolf/NetDoctor-Agent/data/experiments/final_tcp_udp_validation_2026-11-29/isolated/DELAY-02",
+    "--host-namespace",
+    "net:[4026531833]"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"condition\": \"DELAY\", \"started_at\": \"2026-11-29T13:09:24.501308+00:00\", \"scope\": \"isolated_veth\", \"physical_ethernet_measurement\": false, \"success\": true, \"cleanup_verified\": true, \"finished_at\": \"2026-11-29T13:09:38.195688+00:00\"}\n",
+  "stderr": ""
+}

@@ -1,0 +1,17 @@
+[Unit]
+Description=NetDoctor periodic diagnosis
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ikeawolf
+SupplementaryGroups=wireshark
+WorkingDirectory=/home/ikeawolf/NetDoctor-Agent
+EnvironmentFile=-/etc/netdoctor-agent.env
+ExecStart=/usr/bin/python3 -m netdoctor.main diagnose
+TimeoutStartSec=180
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+ReadWritePaths=/home/ikeawolf/NetDoctor-Agent/data

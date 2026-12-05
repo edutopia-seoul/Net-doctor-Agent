@@ -1,0 +1,13 @@
+{
+  "scope": "selected source, six technical documents, final evidence documents and presentation copies",
+  "api_key_found": false,
+  "live_agent_id_found": false,
+  "host_mac_found": false,
+  "host_name_found": false,
+  "private_home_path_found": false,
+  "private_key_found": false,
+  "pcap_found": false,
+  "protected_environment_copied": false,
+  "files_scanned": 112,
+  "note": "Only booleans recorded; actual private values remain in protected deployment files."
+}

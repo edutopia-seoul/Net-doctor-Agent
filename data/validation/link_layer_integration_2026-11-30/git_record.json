@@ -1,0 +1,12 @@
+{
+  "branch": "feature/tcp-udp-detail-contract",
+  "core_commit": "09acc7e",
+  "integration_commit": "9e7283ac41108477d44c34b064af87cfbd8f8b33",
+  "source_changes_committed_only": [
+    "netdoctor/main.py",
+    "netdoctor/collectors/link_layer_payload.py",
+    "fixtures/link_layer_openapi.json",
+    "tests/test_link_layer_contract.py"
+  ],
+  "push_performed": false
+}

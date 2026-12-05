@@ -1,0 +1,9 @@
+{
+  "tests_run": 153,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "existing_tests": 132,
+  "new_core_tests": 21,
+  "new_wire_contract_tests": "not implemented: deployed contract missing"
+}

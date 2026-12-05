@@ -1,0 +1,345 @@
+{
+  "recorded_at": "2026-10-14T13:33:21.364572+00:00",
+  "measurement": {
+    "schema_version": "1.0",
+    "agent_id": "549dc09b-4438-4e02-ad3b-2e70c4110b95",
+    "timestamp": "2026-10-14T13:32:53.729192+00:00",
+    "target_profile": {
+      "internet_host": "1.1.1.1",
+      "dns_domain": "example.com",
+      "http_url": "https://example.com",
+      "iperf_host": "192.168.0.201",
+      "iperf_port": 5201
+    },
+    "network": {
+      "default_interface": "wlp1s0",
+      "local_ip": "192.168.0.202",
+      "gateway": "192.168.0.1",
+      "dns_servers": [
+        "1.1.1.1",
+        "8.8.8.8"
+      ]
+    },
+    "metrics": {
+      "gateway_ping": {
+        "min_rtt_ms": 1.28,
+        "avg_rtt_ms": 2.307,
+        "max_rtt_ms": 3.45,
+        "packet_loss_pct": 0,
+        "jitter_ms": 0.987
+      },
+      "internet_ping": {
+        "min_rtt_ms": 1.79,
+        "avg_rtt_ms": 4.549,
+        "max_rtt_ms": 17.1,
+        "packet_loss_pct": 0,
+        "jitter_ms": 3.154
+      },
+      "dns": {
+        "system_ms": 58,
+        "cloudflare_ms": null,
+        "google_ms": 62,
+        "resolved_ip": "104.20.23.154",
+        "query_success": {
+          "system": true,
+          "cloudflare": false,
+          "google": true
+        }
+      },
+      "traceroute": {
+        "hop_count": 12,
+        "latency_jump_hop": null,
+        "latency_jump_ms": null,
+        "hops": [
+          {
+            "hop": 1,
+            "address": "192.168.0.1",
+            "avg_rtt_ms": 3.326,
+            "timeout": false
+          },
+          {
+            "hop": 2,
+            "address": null,
+            "avg_rtt_ms": null,
+            "timeout": true
+          },
+          {
+            "hop": 3,
+            "address": null,
+            "avg_rtt_ms": null,
+            "timeout": true
+          },
+          {
+            "hop": 4,
+            "address": null,
+            "avg_rtt_ms": null,
+            "timeout": true
+          },
+          {
+            "hop": 5,
+            "address": null,
+            "avg_rtt_ms": null,
+            "timeout": true
+          },
+          {
+            "hop": 6,
+            "address": null,
+            "avg_rtt_ms": null,
+            "timeout": true
+          },
+          {
+            "hop": 7,
+            "address": null,
+            "avg_rtt_ms": null,
+            "timeout": true
+          },
+          {
+            "hop": 8,
+            "address": null,
+            "avg_rtt_ms": null,
+            "timeout": true
+          },
+          {
+            "hop": 9,
+            "address": null,
+            "avg_rtt_ms": null,
+            "timeout": true
+          },
+          {
+            "hop": 10,
+            "address": null,
+            "avg_rtt_ms": null,
+            "timeout": true
+          },
+          {
+            "hop": 11,
+            "address": null,
+            "avg_rtt_ms": null,
+            "timeout": true
+          },
+          {
+            "hop": 12,
+            "address": null,
+            "avg_rtt_ms": null,
+            "timeout": true
+          }
+        ]
+      },
+      "http": {
+        "dns_ms": 65.224,
+        "connect_ms": 125.156,
+        "tls_ms": 66.629,
+        "ttfb_ms": 258.329,
+        "total_ms": 259.771,
+        "status_code": 200
+      },
+      "tcp": {
+        "captured_packets": 30,
+        "retransmissions": 0,
+        "retransmission_pct": 0,
+        "duplicate_ack": 0,
+        "rst": 0,
+        "zero_window": 0
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "partial",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 5.24022844440713,
+        "tcp_receiver_mbps": 5.24022844440713,
+        "tcp_sender_mbps": 5.241903258692798,
+        "tcp_target_mbps": 5,
+        "tcp_requested_duration_seconds": 3,
+        "tcp_duration_seconds": 3.001518,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": null,
+        "udp_receiver_mbps": null,
+        "udp_sender_mbps": null,
+        "udp_target_mbps": 2,
+        "udp_requested_duration_seconds": 3,
+        "udp_duration_seconds": null,
+        "udp_streams": 1,
+        "udp_test_status": "error",
+        "udp_jitter_ms": null,
+        "udp_loss_pct": null,
+        "udp_lost_packets": null,
+        "udp_total_packets": null,
+        "udp_receiver_packets": null,
+        "udp_datagram_bytes": null
+      }
+    },
+    "collector_status": [
+      {
+        "name": "interface",
+        "status": "ok",
+        "message": ""
+      },
+      {
+        "name": "gateway_ping",
+        "status": "ok",
+        "message": ""
+      },
+      {
+        "name": "internet_ping",
+        "status": "ok",
+        "message": ""
+      },
+      {
+        "name": "dns",
+        "status": "partial",
+        "message": "some resolver queries failed"
+      },
+      {
+        "name": "traceroute",
+        "status": "ok",
+        "message": ""
+      },
+      {
+        "name": "http",
+        "status": "ok",
+        "message": ""
+      },
+      {
+        "name": "tshark",
+        "status": "ok",
+        "message": ""
+      },
+      {
+        "name": "iperf3",
+        "status": "partial",
+        "message": "udp: iperf3 udp connection_failed (exit 1)"
+      }
+    ]
+  },
+  "queue_path": "/home/ikeawolf/net-proj-agent/NetDoctor-Agent/data/pending/2026-10-14T13-32-53.729192+00-00-43a2d59853ab4b09a319087f7f13ca44.json",
+  "registration_http_status": 200,
+  "registration_agent_id": "549dc09b-4438-4e02-ad3b-2e70c4110b95",
+  "runs": [
+    {
+      "protocol": "tcp",
+      "command": [
+        "iperf3",
+        "-4",
+        "-c",
+        "192.168.0.201",
+        "-p",
+        "5201",
+        "-P",
+        "1",
+        "-J",
+        "--connect-timeout",
+        "2000",
+        "-t",
+        "3",
+        "-b",
+        "5M"
+      ],
+      "started": "2026-10-14T13:33:18.301092+00:00",
+      "elapsed_seconds": 3.0485254380037077,
+      "exit_code": 0,
+      "summary": {
+        "start": {
+          "version": "iperf 3.20",
+          "test_start": {
+            "protocol": "TCP",
+            "num_streams": 1,
+            "blksize": 131072,
+            "omit": 0,
+            "duration": 3,
+            "bytes": 0,
+            "blocks": 0,
+            "reverse": 0,
+            "tos": 0,
+            "target_bitrate": 5000000,
+            "bidir": 0,
+            "fqrate": 0,
+            "interval": 1
+          }
+        },
+        "end": {
+          "sum_sent": {
+            "start": 0,
+            "end": 3.000559,
+            "seconds": 3.000559,
+            "bytes": 1966080,
+            "bits_per_second": 5241903.258692797,
+            "retransmits": 0,
+            "sender": true
+          },
+          "sum_received": {
+            "start": 0,
+            "end": 3.001518,
+            "seconds": 3.001518,
+            "bytes": 1966080,
+            "bits_per_second": 5240228.44440713,
+            "sender": true
+          }
+        }
+      }
+    },
+    {
+      "protocol": "udp",
+      "command": [
+        "iperf3",
+        "-4",
+        "-c",
+        "192.168.0.201",
+        "-p",
+        "5201",
+        "-P",
+        "1",
+        "-J",
+        "--connect-timeout",
+        "2000",
+        "-u",
+        "-t",
+        "3",
+        "-b",
+        "2M"
+      ],
+      "started": "2026-10-14T13:33:21.349855+00:00",
+      "elapsed_seconds": 0.007296230993233621,
+      "exit_code": 1,
+      "summary": {
+        "start": {
+          "version": "iperf 3.20",
+          "test_start": null
+        },
+        "end": {
+          "sum_sent": null,
+          "sum_received": null
+        }
+      }
+    }
+  ],
+  "collector_details": {
+    "tcp": {
+      "status": "ok",
+      "error_code": "",
+      "details": {
+        "target_mbps": 5,
+        "requested_duration_s": 3,
+        "streams": 1,
+        "datagram_bytes": 131072,
+        "iperf_version": "iperf 3.20",
+        "receiver_mbps": 5.24022844440713,
+        "sender_mbps": 5.241903258692798,
+        "retransmissions": 0,
+        "sender_duration_s": 3.000559,
+        "receiver_duration_s": 3.001518
+      }
+    },
+    "udp": {
+      "status": "error",
+      "error_code": "connection_failed",
+      "details": {}
+    }
+  },
+  "pre_time_tracking": "Reference ID    : A29FC87B (time.cloudflare.com)\nStratum         : 4\nRef time (UTC)  : Wed Oct 14 13:20:15 2026\nSystem time     : 0.000713789 seconds fast of NTP time\nLast offset     : -0.000036748 seconds\nRMS offset      : 0.000514534 seconds\nFrequency       : 17.089 ppm slow\nResidual freq   : -0.004 ppm\nSkew            : 0.050 ppm\nRoot delay      : 0.140963584 seconds\nRoot dispersion : 0.002088962 seconds\nUpdate interval : 1041.9 seconds\nLeap status     : Normal\n",
+  "pre_qdisc": "qdisc noqueue 0: root refcnt 2 \n",
+  "pending_before": 0,
+  "pending_after_measurement": 1
+}

@@ -1,0 +1,25 @@
+{
+  "verified_at": "2026-11-29T11:44:27.653319+00:00",
+  "existing_data_files_checked": 110,
+  "existing_data_unchanged": true,
+  "old_report_prefix_preserved": true,
+  "changed_existing_files": [
+    ".env.example",
+    "REPORT_AGENT.md",
+    "tests/test_throughput_contract.py",
+    "tests/test_throughput.py",
+    "netdoctor/config.py",
+    "netdoctor/collectors/throughput.py"
+  ],
+  "tests": {
+    "existing": 80,
+    "added_configuration_regressions": 2,
+    "passed": 82,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "contract_fields": 27,
+  "all_get_matches": true,
+  "production_netem_injections": 0
+}

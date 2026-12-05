@@ -1,0 +1,187 @@
+{
+  "finished_at": "2026-11-29T13:10:50.526666+00:00",
+  "error": "RuntimeError: Lab failure in JITTER-03; subsequent runs stopped.",
+  "completed_lab_sets": [
+    {
+      "label": "NORMAL-01",
+      "exit_code": 0,
+      "result": {
+        "condition": "NORMAL",
+        "started_at": "2026-11-29T13:08:07.481741+00:00",
+        "scope": "isolated_veth",
+        "physical_ethernet_measurement": false,
+        "success": true,
+        "cleanup_verified": true,
+        "finished_at": "2026-11-29T13:08:19.663801+00:00"
+      }
+    },
+    {
+      "label": "DELAY-01",
+      "exit_code": 0,
+      "result": {
+        "condition": "DELAY",
+        "started_at": "2026-11-29T13:08:19.830241+00:00",
+        "scope": "isolated_veth",
+        "physical_ethernet_measurement": false,
+        "success": true,
+        "cleanup_verified": true,
+        "finished_at": "2026-11-29T13:08:33.517617+00:00"
+      }
+    },
+    {
+      "label": "JITTER-01",
+      "exit_code": 0,
+      "result": {
+        "condition": "JITTER",
+        "started_at": "2026-11-29T13:08:33.679505+00:00",
+        "scope": "isolated_veth",
+        "physical_ethernet_measurement": false,
+        "success": true,
+        "cleanup_verified": true,
+        "finished_at": "2026-11-29T13:08:46.578892+00:00"
+      }
+    },
+    {
+      "label": "LOSS-01",
+      "exit_code": 0,
+      "result": {
+        "condition": "LOSS",
+        "started_at": "2026-11-29T13:08:46.750790+00:00",
+        "scope": "isolated_veth",
+        "physical_ethernet_measurement": false,
+        "success": true,
+        "cleanup_verified": true,
+        "finished_at": "2026-11-29T13:08:58.936902+00:00"
+      }
+    },
+    {
+      "label": "BANDWIDTH-01",
+      "exit_code": 0,
+      "result": {
+        "condition": "BANDWIDTH_LIMIT",
+        "started_at": "2026-11-29T13:08:59.106562+00:00",
+        "scope": "isolated_veth",
+        "physical_ethernet_measurement": false,
+        "success": true,
+        "cleanup_verified": true,
+        "finished_at": "2026-11-29T13:09:11.996618+00:00"
+      }
+    },
+    {
+      "label": "NORMAL-02",
+      "exit_code": 0,
+      "result": {
+        "condition": "NORMAL",
+        "started_at": "2026-11-29T13:09:12.174590+00:00",
+        "scope": "isolated_veth",
+        "physical_ethernet_measurement": false,
+        "success": true,
+        "cleanup_verified": true,
+        "finished_at": "2026-11-29T13:09:24.359483+00:00"
+      }
+    },
+    {
+      "label": "DELAY-02",
+      "exit_code": 0,
+      "result": {
+        "condition": "DELAY",
+        "started_at": "2026-11-29T13:09:24.501308+00:00",
+        "scope": "isolated_veth",
+        "physical_ethernet_measurement": false,
+        "success": true,
+        "cleanup_verified": true,
+        "finished_at": "2026-11-29T13:09:38.195688+00:00"
+      }
+    },
+    {
+      "label": "JITTER-02",
+      "exit_code": 0,
+      "result": {
+        "condition": "JITTER",
+        "started_at": "2026-11-29T13:09:38.350806+00:00",
+        "scope": "isolated_veth",
+        "physical_ethernet_measurement": false,
+        "success": true,
+        "cleanup_verified": true,
+        "finished_at": "2026-11-29T13:09:51.234581+00:00"
+      }
+    },
+    {
+      "label": "LOSS-02",
+      "exit_code": 0,
+      "result": {
+        "condition": "LOSS",
+        "started_at": "2026-11-29T13:09:51.395316+00:00",
+        "scope": "isolated_veth",
+        "physical_ethernet_measurement": false,
+        "success": true,
+        "cleanup_verified": true,
+        "finished_at": "2026-11-29T13:10:04.196231+00:00"
+      }
+    },
+    {
+      "label": "BANDWIDTH-02",
+      "exit_code": 0,
+      "result": {
+        "condition": "BANDWIDTH_LIMIT",
+        "started_at": "2026-11-29T13:10:04.360365+00:00",
+        "scope": "isolated_veth",
+        "physical_ethernet_measurement": false,
+        "success": true,
+        "cleanup_verified": true,
+        "finished_at": "2026-11-29T13:10:17.253950+00:00"
+      }
+    },
+    {
+      "label": "NORMAL-03",
+      "exit_code": 0,
+      "result": {
+        "condition": "NORMAL",
+        "started_at": "2026-11-29T13:10:17.426342+00:00",
+        "scope": "isolated_veth",
+        "physical_ethernet_measurement": false,
+        "success": true,
+        "cleanup_verified": true,
+        "finished_at": "2026-11-29T13:10:29.604591+00:00"
+      }
+    },
+    {
+      "label": "DELAY-03",
+      "exit_code": 0,
+      "result": {
+        "condition": "DELAY",
+        "started_at": "2026-11-29T13:10:29.775441+00:00",
+        "scope": "isolated_veth",
+        "physical_ethernet_measurement": false,
+        "success": true,
+        "cleanup_verified": true,
+        "finished_at": "2026-11-29T13:10:43.466141+00:00"
+      }
+    },
+    {
+      "label": "JITTER-03",
+      "exit_code": 1,
+      "result": {
+        "condition": "JITTER",
+        "started_at": "2026-11-29T13:10:43.635778+00:00",
+        "scope": "isolated_veth",
+        "physical_ethernet_measurement": false,
+        "success": false,
+        "error": "Lab Collector failed: udp: iperf3 udp connection_failed (exit 1)",
+        "cleanup_verified": true,
+        "finished_at": "2026-11-29T13:10:50.466285+00:00"
+      }
+    }
+  ],
+  "host_unchanged": {
+    "links": true,
+    "routes": true,
+    "qdisc": true,
+    "namespaces": true,
+    "iperf3_pids": true
+  },
+  "time": "Reference ID    : A29FC801 (time.cloudflare.com)\nStratum         : 4\nRef time (UTC)  : Sun Nov 29 13:06:56 2026\nSystem time     : 0.000293584 seconds fast of NTP time\nLast offset     : -0.000021101 seconds\nRMS offset      : 0.000145294 seconds\nFrequency       : 18.369 ppm slow\nResidual freq   : -0.000 ppm\nSkew            : 0.011 ppm\nRoot delay      : 0.137811884 seconds\nRoot dispersion : 0.001534730 seconds\nUpdate interval : 1036.2 seconds\nLeap status     : Normal\n",
+  "synchronized": "yes",
+  "timer": "ActiveState=inactive\nUnitFileState=disabled\n",
+  "pending": 0
+}

@@ -1,0 +1,33 @@
+{
+  "protocol": "udp",
+  "command": [
+    "iperf3",
+    "-4",
+    "-c",
+    "198.18.0.2",
+    "-p",
+    "5201",
+    "-P",
+    "1",
+    "-J",
+    "--connect-timeout",
+    "2000",
+    "-t",
+    "6",
+    "-b",
+    "2M",
+    "-u"
+  ],
+  "started_at": "2026-11-29T13:10:50.252157+00:00",
+  "finished_at": "2026-11-29T13:10:50.342686+00:00",
+  "elapsed_seconds": 0.09053556999424472,
+  "exit_code": 1,
+  "requested_duration_seconds": 6,
+  "target_mbps": 2,
+  "scope": "isolated_veth",
+  "json_error": "unable to receive control message - port may not be available, the other side may have stopped running, etc.: Connection reset by peer",
+  "status": "error",
+  "error_code": "connection_failed",
+  "message": "iperf3 udp connection_failed (exit 1)",
+  "details": {}
+}

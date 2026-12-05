@@ -1,0 +1,12 @@
+{
+  "scratch": "/tmp/netdoctor-rc-f0a1ilvd",
+  "checkout": "/tmp/netdoctor-rc-f0a1ilvd/checkout",
+  "venv": "/tmp/netdoctor-rc-f0a1ilvd/venv",
+  "runtime_commit": "5a01e001e9c6a374f97f700b6d22a8eb96f4cff5",
+  "editable_install": true,
+  "external_downloads": false,
+  "build_backend_from_existing_environment": true,
+  "runtime_pythonpath_removed": true,
+  "tests_return_code": 0,
+  "git_status": ""
+}

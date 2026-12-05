@@ -1,1 +1,1 @@
-{"end":{"sum":{"bits_per_second":10000000,"jitter_ms":1.2,"lost_percent":0.5}}}
+{"end":{"sum":{"bits_per_second":10000000,"jitter_ms":1.2,"lost_percent":0.5},"sum_sent":{"sender":true,"bits_per_second":10000000,"seconds":3,"packets":2000},"sum_received":{"sender":false,"bits_per_second":9500000,"seconds":3.1,"jitter_ms":1.2,"lost_packets":10,"packets":1980,"lost_percent":0.5}}}

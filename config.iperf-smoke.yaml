@@ -1,0 +1,9 @@
+# Explicit test profile: never enables throughput without an opt-in flag.
+iperf_host: 192.168.0.201
+iperf_port: 5201
+iperf_enabled: false
+iperf_allowed_hosts: "192.168.0.201"
+iperf_tcp_duration: 3
+iperf_tcp_bitrate_mbps: 5
+iperf_udp_duration: 3
+iperf_udp_bitrate_mbps: 2

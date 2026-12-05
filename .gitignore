@@ -8,5 +8,9 @@ __pycache__/
 data/agent-id
 data/pending/*
 !data/pending/.gitkeep
+data/upload_state/
 .local-tools/
 *.egg-info/
+
+# Local migration archive and old virtual environment; preserve outside Git.
+/netdoctor-migration-20261126/

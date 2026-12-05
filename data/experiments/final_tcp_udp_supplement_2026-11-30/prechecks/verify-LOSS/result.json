@@ -1,0 +1,9 @@
+{
+  "condition": "LOSS",
+  "started_at": "2026-11-29T15:41:57.307951+00:00",
+  "scope": "isolated_veth",
+  "physical_ethernet_measurement": false,
+  "success": true,
+  "cleanup_verified": true,
+  "finished_at": "2026-11-29T15:41:59.465050+00:00"
+}

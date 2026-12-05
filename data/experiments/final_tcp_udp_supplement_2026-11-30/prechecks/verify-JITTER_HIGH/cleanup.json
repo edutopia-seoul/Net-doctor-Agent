@@ -1,0 +1,29 @@
+{
+  "events": [
+    {
+      "action": "qdisc_restored",
+      "at": "2026-11-29T15:41:57.162855+00:00"
+    },
+    {
+      "action": [
+        "ip",
+        "link",
+        "del",
+        "nd-client"
+      ],
+      "at": "2026-11-29T15:41:57.173165+00:00",
+      "success": true
+    },
+    {
+      "action": [
+        "ip",
+        "netns",
+        "del",
+        "nd-server"
+      ],
+      "at": "2026-11-29T15:41:57.175673+00:00",
+      "success": true
+    }
+  ],
+  "errors": []
+}

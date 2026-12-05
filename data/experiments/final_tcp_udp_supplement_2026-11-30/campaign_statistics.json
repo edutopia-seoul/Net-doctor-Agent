@@ -1,0 +1,983 @@
+{
+  "notes": "Original 13 sets + executed supplements. Historical JITTER-03 partial is retained. JITTER_HIGH remains separate; physical baselines are excluded.",
+  "source_records": [
+    {
+      "label": "BANDWIDTH-01",
+      "session": "2026-11-29-original"
+    },
+    {
+      "label": "BANDWIDTH-02",
+      "session": "2026-11-29-original"
+    },
+    {
+      "label": "DELAY-01",
+      "session": "2026-11-29-original"
+    },
+    {
+      "label": "DELAY-02",
+      "session": "2026-11-29-original"
+    },
+    {
+      "label": "DELAY-03",
+      "session": "2026-11-29-original"
+    },
+    {
+      "label": "JITTER-01",
+      "session": "2026-11-29-original"
+    },
+    {
+      "label": "JITTER-02",
+      "session": "2026-11-29-original"
+    },
+    {
+      "label": "JITTER-03",
+      "session": "2026-11-29-original"
+    },
+    {
+      "label": "LOSS-01",
+      "session": "2026-11-29-original"
+    },
+    {
+      "label": "LOSS-02",
+      "session": "2026-11-29-original"
+    },
+    {
+      "label": "NORMAL-01",
+      "session": "2026-11-29-original"
+    },
+    {
+      "label": "NORMAL-02",
+      "session": "2026-11-29-original"
+    },
+    {
+      "label": "NORMAL-03",
+      "session": "2026-11-29-original"
+    },
+    {
+      "label": "NORMAL-04",
+      "session": "2026-11-30-supplement"
+    },
+    {
+      "label": "NORMAL-05",
+      "session": "2026-11-30-supplement"
+    },
+    {
+      "label": "DELAY-04",
+      "session": "2026-11-30-supplement"
+    },
+    {
+      "label": "DELAY-05",
+      "session": "2026-11-30-supplement"
+    },
+    {
+      "label": "JITTER-04",
+      "session": "2026-11-30-supplement"
+    },
+    {
+      "label": "JITTER-05",
+      "session": "2026-11-30-supplement"
+    },
+    {
+      "label": "LOSS-03",
+      "session": "2026-11-30-supplement"
+    },
+    {
+      "label": "LOSS-04",
+      "session": "2026-11-30-supplement"
+    },
+    {
+      "label": "LOSS-05",
+      "session": "2026-11-30-supplement"
+    },
+    {
+      "label": "BANDWIDTH-03",
+      "session": "2026-11-30-supplement"
+    },
+    {
+      "label": "BANDWIDTH-04",
+      "session": "2026-11-30-supplement"
+    },
+    {
+      "label": "BANDWIDTH-05",
+      "session": "2026-11-30-supplement"
+    },
+    {
+      "label": "JITTER_HIGH-01",
+      "session": "2026-11-30-supplement"
+    },
+    {
+      "label": "JITTER_HIGH-02",
+      "session": "2026-11-30-supplement"
+    },
+    {
+      "label": "JITTER_HIGH-03",
+      "session": "2026-11-30-supplement"
+    }
+  ],
+  "statistics": [
+    {
+      "condition": "NORMAL",
+      "metric": "tcp_sender_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 5.066278614210967,
+      "sample_stddev": 0.00011968231211567055,
+      "min": 5.066091740985563,
+      "max": 5.06641839436509
+    },
+    {
+      "condition": "NORMAL",
+      "metric": "tcp_receiver_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 5.066099845583493,
+      "sample_stddev": 0.0001147089775888379,
+      "min": 5.065938135611997,
+      "max": 5.066254640377221
+    },
+    {
+      "condition": "NORMAL",
+      "metric": "tcp_retransmits",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 0,
+      "sample_stddev": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "condition": "NORMAL",
+      "metric": "tcp_duration_seconds",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 6.0023894,
+      "sample_stddev": 0.00013590916083913853,
+      "min": 6.002206,
+      "max": 6.002581
+    },
+    {
+      "condition": "NORMAL",
+      "metric": "udp_sender_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 2.0014883480577232,
+      "sample_stddev": 9.862905061091796e-05,
+      "min": 2.001435188987932,
+      "max": 2.0016639697559415
+    },
+    {
+      "condition": "NORMAL",
+      "metric": "udp_receiver_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 2.0014330592690164,
+      "sample_stddev": 0.0001053111828075574,
+      "min": 2.001374834268494,
+      "max": 2.0016209443067
+    },
+    {
+      "condition": "NORMAL",
+      "metric": "udp_jitter_ms",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 0.011707616655273954,
+      "sample_stddev": 0.0035549222797040636,
+      "min": 0.007346754069319005,
+      "max": 0.016967446212669574
+    },
+    {
+      "condition": "NORMAL",
+      "metric": "udp_loss_pct",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 0,
+      "sample_stddev": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "condition": "NORMAL",
+      "metric": "udp_lost_packets",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 0,
+      "sample_stddev": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "condition": "NORMAL",
+      "metric": "udp_total_packets",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 1037,
+      "sample_stddev": 0.0,
+      "min": 1037,
+      "max": 1037
+    },
+    {
+      "condition": "NORMAL",
+      "metric": "udp_receiver_packets",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 1037,
+      "sample_stddev": 0.0,
+      "min": 1037,
+      "max": 1037
+    },
+    {
+      "condition": "NORMAL",
+      "metric": "udp_duration_seconds",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 6.0020033999999995,
+      "sample_stddev": 0.0003157907535063095,
+      "min": 6.00144,
+      "max": 6.002178
+    },
+    {
+      "condition": "DELAY",
+      "metric": "tcp_sender_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 5.066325881095155,
+      "sample_stddev": 6.129034836653267e-05,
+      "min": 5.066264769182735,
+      "max": 5.066423459090178
+    },
+    {
+      "condition": "DELAY",
+      "metric": "tcp_receiver_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 4.982898965769018,
+      "sample_stddev": 7.947553236142563e-05,
+      "min": 4.98281894718593,
+      "max": 4.9829871503587455
+    },
+    {
+      "condition": "DELAY",
+      "metric": "tcp_retransmits",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 0,
+      "sample_stddev": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "condition": "DELAY",
+      "metric": "tcp_duration_seconds",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 6.102613,
+      "sample_stddev": 9.733447487938312e-05,
+      "min": 6.102505,
+      "max": 6.102711
+    },
+    {
+      "condition": "DELAY",
+      "metric": "udp_sender_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 2.0014399245972556,
+      "sample_stddev": 3.333582844697646e-05,
+      "min": 2.001394840954476,
+      "max": 2.0014862099048227
+    },
+    {
+      "condition": "DELAY",
+      "metric": "udp_receiver_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 1.9685307330575603,
+      "sample_stddev": 5.0430570232888235e-05,
+      "min": 1.9684613137126412,
+      "max": 1.9685968000941314
+    },
+    {
+      "condition": "DELAY",
+      "metric": "udp_jitter_ms",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 0.06837970278243832,
+      "sample_stddev": 0.009415907657452247,
+      "min": 0.059299825653168665,
+      "max": 0.0831532013405972
+    },
+    {
+      "condition": "DELAY",
+      "metric": "udp_loss_pct",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 0,
+      "sample_stddev": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "condition": "DELAY",
+      "metric": "udp_lost_packets",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 0,
+      "sample_stddev": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "condition": "DELAY",
+      "metric": "udp_total_packets",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 1037,
+      "sample_stddev": 0.0,
+      "min": 1037,
+      "max": 1037
+    },
+    {
+      "condition": "DELAY",
+      "metric": "udp_receiver_packets",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 1037,
+      "sample_stddev": 0.0,
+      "min": 1037,
+      "max": 1037
+    },
+    {
+      "condition": "DELAY",
+      "metric": "udp_duration_seconds",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 6.1023217999999995,
+      "sample_stddev": 0.0001563320184735064,
+      "min": 6.102117,
+      "max": 6.102537
+    },
+    {
+      "condition": "JITTER",
+      "metric": "tcp_sender_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 0.9434258918416768,
+      "sample_stddev": 0.23440212003178051,
+      "min": 0.6988077145179192,
+      "max": 1.222901071899772
+    },
+    {
+      "condition": "JITTER",
+      "metric": "tcp_receiver_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 0.8304352207318312,
+      "sample_stddev": 0.1436648626693352,
+      "min": 0.6922535444889206,
+      "max": 1.0365557539585124
+    },
+    {
+      "condition": "JITTER",
+      "metric": "tcp_retransmits",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 1,
+      "sample_stddev": 0.7071067811865476,
+      "min": 0,
+      "max": 2
+    },
+    {
+      "condition": "JITTER",
+      "metric": "tcp_duration_seconds",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 6.0597904,
+      "sample_stddev": 0.009771624752312101,
+      "min": 6.044118,
+      "max": 6.069578
+    },
+    {
+      "condition": "JITTER",
+      "metric": "udp_sender_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 4,
+      "missing_n": 1,
+      "mean": 2.001521981573582,
+      "sample_stddev": 0.00012066253146067956,
+      "min": 2.001404177544822,
+      "max": 2.0016639697559415
+    },
+    {
+      "condition": "JITTER",
+      "metric": "udp_receiver_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 4,
+      "missing_n": 1,
+      "mean": 1.9829873625863539,
+      "sample_stddev": 0.002352718325380482,
+      "min": 1.98060395014255,
+      "max": 1.9861300512907418
+    },
+    {
+      "condition": "JITTER",
+      "metric": "udp_jitter_ms",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 4,
+      "missing_n": 1,
+      "mean": 14.483666143339164,
+      "sample_stddev": 1.732548991071083,
+      "min": 13.33428573916607,
+      "max": 17.025369371499593
+    },
+    {
+      "condition": "JITTER",
+      "metric": "udp_loss_pct",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 4,
+      "missing_n": 1,
+      "mean": 0.12054001928640308,
+      "sample_stddev": 0.12134095845822483,
+      "min": 0,
+      "max": 0.2892960462873674
+    },
+    {
+      "condition": "JITTER",
+      "metric": "udp_lost_packets",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 4,
+      "missing_n": 1,
+      "mean": 1.25,
+      "sample_stddev": 1.2583057392117916,
+      "min": 0,
+      "max": 3
+    },
+    {
+      "condition": "JITTER",
+      "metric": "udp_total_packets",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 4,
+      "missing_n": 1,
+      "mean": 1037,
+      "sample_stddev": 0.0,
+      "min": 1037,
+      "max": 1037
+    },
+    {
+      "condition": "JITTER",
+      "metric": "udp_receiver_packets",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 4,
+      "missing_n": 1,
+      "mean": 1036.25,
+      "sample_stddev": 0.9574271077563381,
+      "min": 1035,
+      "max": 1037
+    },
+    {
+      "condition": "JITTER",
+      "metric": "udp_duration_seconds",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 4,
+      "missing_n": 1,
+      "mean": 6.0461557500000005,
+      "sample_stddev": 0.008890992497091391,
+      "min": 6.039587,
+      "max": 6.059275
+    },
+    {
+      "condition": "LOSS",
+      "metric": "tcp_sender_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 5.066255653743718,
+      "sample_stddev": 5.557816800597602e-05,
+      "min": 5.066190492216127,
+      "max": 5.066302752564123
+    },
+    {
+      "condition": "LOSS",
+      "metric": "tcp_receiver_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 5.066049372577529,
+      "sample_stddev": 6.152935298276534e-05,
+      "min": 5.06599130564873,
+      "max": 5.06613985007852
+    },
+    {
+      "condition": "LOSS",
+      "metric": "tcp_retransmits",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 129,
+      "sample_stddev": 49.553001927229396,
+      "min": 63,
+      "max": 184
+    },
+    {
+      "condition": "LOSS",
+      "metric": "tcp_duration_seconds",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 6.0024492,
+      "sample_stddev": 7.290198899913947e-05,
+      "min": 6.002342,
+      "max": 6.002518
+    },
+    {
+      "condition": "LOSS",
+      "metric": "udp_sender_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 2.0014540646173464,
+      "sample_stddev": 6.18301285962057e-05,
+      "min": 2.0014161818604097,
+      "max": 2.0015629129097605
+    },
+    {
+      "condition": "LOSS",
+      "metric": "udp_receiver_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 1.8929163132925735,
+      "sample_stddev": 0.010898543699881679,
+      "min": 1.8797741302008473,
+      "max": 1.9049958662415056
+    },
+    {
+      "condition": "LOSS",
+      "metric": "udp_jitter_ms",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 0.011713339681907721,
+      "sample_stddev": 0.0015069944841045954,
+      "min": 0.010455676934234812,
+      "max": 0.013440076112225505
+    },
+    {
+      "condition": "LOSS",
+      "metric": "udp_loss_pct",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 5.4194792671166825,
+      "sample_stddev": 0.542938794995535,
+      "min": 4.821600771456123,
+      "max": 6.075216972034715
+    },
+    {
+      "condition": "LOSS",
+      "metric": "udp_lost_packets",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 56.2,
+      "sample_stddev": 5.630275304103699,
+      "min": 50,
+      "max": 63
+    },
+    {
+      "condition": "LOSS",
+      "metric": "udp_total_packets",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 1037,
+      "sample_stddev": 0.0,
+      "min": 1037,
+      "max": 1037
+    },
+    {
+      "condition": "LOSS",
+      "metric": "udp_receiver_packets",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 1037,
+      "sample_stddev": 0.0,
+      "min": 1037,
+      "max": 1037
+    },
+    {
+      "condition": "LOSS",
+      "metric": "udp_duration_seconds",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 6.0021608,
+      "sample_stddev": 0.00020327493696986997,
+      "min": 6.001802,
+      "max": 6.002284
+    },
+    {
+      "condition": "BANDWIDTH",
+      "metric": "tcp_sender_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 4.088067378454501,
+      "sample_stddev": 0.23442829996576914,
+      "min": 3.6687093280276675,
+      "max": 4.1930782234660064
+    },
+    {
+      "condition": "BANDWIDTH",
+      "metric": "tcp_receiver_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 2.761506212850758,
+      "sample_stddev": 0.11377365786331112,
+      "min": 2.557982424669605,
+      "max": 2.8128521037305365
+    },
+    {
+      "condition": "BANDWIDTH",
+      "metric": "tcp_retransmits",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 0,
+      "sample_stddev": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "condition": "BANDWIDTH",
+      "metric": "tcp_duration_seconds",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 6.3004202,
+      "sample_stddev": 0.08473529166291936,
+      "min": 6.148846,
+      "max": 6.33899
+    },
+    {
+      "condition": "BANDWIDTH",
+      "metric": "udp_sender_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 2.00112161921628,
+      "sample_stddev": 0.0006877924222749363,
+      "min": 1.9998920150459036,
+      "max": 2.001462533208151
+    },
+    {
+      "condition": "BANDWIDTH",
+      "metric": "udp_receiver_mbps",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 2.001057805631548,
+      "sample_stddev": 0.0006934503462516173,
+      "min": 1.9998183653313073,
+      "max": 2.001412513859813
+    },
+    {
+      "condition": "BANDWIDTH",
+      "metric": "udp_jitter_ms",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 0.012348362066510256,
+      "sample_stddev": 0.003172416823569825,
+      "min": 0.00910274867837644,
+      "max": 0.016723125582264756
+    },
+    {
+      "condition": "BANDWIDTH",
+      "metric": "udp_loss_pct",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 0,
+      "sample_stddev": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "condition": "BANDWIDTH",
+      "metric": "udp_lost_packets",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 0,
+      "sample_stddev": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "condition": "BANDWIDTH",
+      "metric": "udp_total_packets",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 1036.8,
+      "sample_stddev": 0.4472135954999579,
+      "min": 1036,
+      "max": 1037
+    },
+    {
+      "condition": "BANDWIDTH",
+      "metric": "udp_receiver_packets",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 1036.8,
+      "sample_stddev": 0.4472135954999579,
+      "min": 1036,
+      "max": 1037
+    },
+    {
+      "condition": "BANDWIDTH",
+      "metric": "udp_duration_seconds",
+      "planned_n": 5,
+      "attempted_n": 5,
+      "valid_n": 5,
+      "missing_n": 0,
+      "mean": 6.001971,
+      "sample_stddev": 0.0005179961389815775,
+      "min": 6.001057,
+      "max": 6.002301
+    },
+    {
+      "condition": "JITTER_HIGH",
+      "metric": "tcp_sender_mbps",
+      "planned_n": 3,
+      "attempted_n": 3,
+      "valid_n": 3,
+      "missing_n": 0,
+      "mean": 0.46586940352331224,
+      "sample_stddev": 0.20172757080476417,
+      "min": 0.3494018197900376,
+      "max": 0.6988043381374732
+    },
+    {
+      "condition": "JITTER_HIGH",
+      "metric": "tcp_receiver_mbps",
+      "planned_n": 3,
+      "attempted_n": 3,
+      "valid_n": 3,
+      "missing_n": 0,
+      "mean": 0.34449089377093006,
+      "sample_stddev": 0.0016554394135608042,
+      "min": 0.3434127579482337,
+      "max": 0.34639696461308517
+    },
+    {
+      "condition": "JITTER_HIGH",
+      "metric": "tcp_retransmits",
+      "planned_n": 3,
+      "attempted_n": 3,
+      "valid_n": 3,
+      "missing_n": 0,
+      "mean": 0,
+      "sample_stddev": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "condition": "JITTER_HIGH",
+      "metric": "tcp_duration_seconds",
+      "planned_n": 3,
+      "attempted_n": 3,
+      "valid_n": 3,
+      "missing_n": 0,
+      "mean": 6.0877783333333335,
+      "sample_stddev": 0.0291757602357392,
+      "min": 6.054187,
+      "max": 6.106797
+    },
+    {
+      "condition": "JITTER_HIGH",
+      "metric": "udp_sender_mbps",
+      "planned_n": 3,
+      "attempted_n": 3,
+      "valid_n": 3,
+      "missing_n": 0,
+      "mean": 2.0014168487894244,
+      "sample_stddev": 7.426397922171791e-06,
+      "min": 2.0014088458726618,
+      "max": 2.0014235179019373
+    },
+    {
+      "condition": "JITTER_HIGH",
+      "metric": "udp_receiver_mbps",
+      "planned_n": 3,
+      "attempted_n": 3,
+      "valid_n": 3,
+      "missing_n": 0,
+      "mean": 1.9670922732907126,
+      "sample_stddev": 0.0030933720519944973,
+      "min": 1.9637168530096005,
+      "max": 1.9697918401881536
+    },
+    {
+      "condition": "JITTER_HIGH",
+      "metric": "udp_jitter_ms",
+      "planned_n": 3,
+      "attempted_n": 3,
+      "valid_n": 3,
+      "missing_n": 0,
+      "mean": 31.636503153020588,
+      "sample_stddev": 3.56069039218531,
+      "min": 28.804832738516748,
+      "max": 35.633955695726875
+    },
+    {
+      "condition": "JITTER_HIGH",
+      "metric": "udp_loss_pct",
+      "planned_n": 3,
+      "attempted_n": 3,
+      "valid_n": 3,
+      "missing_n": 0,
+      "mean": 0.3214400514304082,
+      "sample_stddev": 0.111350100133004,
+      "min": 0.19286403085824494,
+      "max": 0.3857280617164899
+    },
+    {
+      "condition": "JITTER_HIGH",
+      "metric": "udp_lost_packets",
+      "planned_n": 3,
+      "attempted_n": 3,
+      "valid_n": 3,
+      "missing_n": 0,
+      "mean": 3.3333333333333335,
+      "sample_stddev": 1.1547005383792515,
+      "min": 2,
+      "max": 4
+    },
+    {
+      "condition": "JITTER_HIGH",
+      "metric": "udp_total_packets",
+      "planned_n": 3,
+      "attempted_n": 3,
+      "valid_n": 3,
+      "missing_n": 0,
+      "mean": 1037,
+      "sample_stddev": 0.0,
+      "min": 1037,
+      "max": 1037
+    },
+    {
+      "condition": "JITTER_HIGH",
+      "metric": "udp_receiver_packets",
+      "planned_n": 3,
+      "attempted_n": 3,
+      "valid_n": 3,
+      "missing_n": 0,
+      "mean": 1035.6666666666667,
+      "sample_stddev": 1.1547005383792515,
+      "min": 1035,
+      "max": 1037
+    },
+    {
+      "condition": "JITTER_HIGH",
+      "metric": "udp_duration_seconds",
+      "planned_n": 3,
+      "attempted_n": 3,
+      "valid_n": 3,
+      "missing_n": 0,
+      "mean": 6.07931,
+      "sample_stddev": 0.01505780425560119,
+      "min": 6.06313,
+      "max": 6.092913
+    }
+  ]
+}

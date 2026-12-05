@@ -1,0 +1,43 @@
+{
+  "protocol": "tcp",
+  "command": [
+    "iperf3",
+    "-4",
+    "-c",
+    "198.18.0.2",
+    "-p",
+    "5201",
+    "-P",
+    "1",
+    "-J",
+    "--connect-timeout",
+    "2000",
+    "-t",
+    "6",
+    "-b",
+    "5M"
+  ],
+  "started_at": "2026-11-29T13:09:38.501059+00:00",
+  "finished_at": "2026-11-29T13:09:44.903060+00:00",
+  "elapsed_seconds": 6.401995076972526,
+  "exit_code": 0,
+  "requested_duration_seconds": 6,
+  "target_mbps": 5,
+  "scope": "isolated_veth",
+  "json_error": null,
+  "status": "ok",
+  "error_code": "",
+  "message": "",
+  "details": {
+    "target_mbps": 5.0,
+    "requested_duration_s": 6,
+    "streams": 1,
+    "datagram_bytes": 131072,
+    "iperf_version": "iperf 3.20",
+    "receiver_mbps": 0.6922535444889206,
+    "sender_mbps": 0.698814816666042,
+    "retransmissions": 0,
+    "sender_duration_s": 6.002025,
+    "receiver_duration_s": 6.058913
+  }
+}

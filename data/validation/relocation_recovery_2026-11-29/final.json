@@ -1,0 +1,43 @@
+{
+  "recorded_at": "2026-11-29T11:40:46.080830+00:00",
+  "measurement_id": 45,
+  "before_count": 35,
+  "after_count": 36,
+  "old_measurements_unchanged": true,
+  "diagnoses_43_44_unchanged": true,
+  "pending": 0,
+  "post_attempts": 1,
+  "history_contains_new": true,
+  "time": "Reference ID    : A29FC801 (time.cloudflare.com)\nStratum         : 4\nRef time (UTC)  : Sun Nov 29 11:23:30 2026\nSystem time     : 0.000474946 seconds fast of NTP time\nLast offset     : +0.000055855 seconds\nRMS offset      : 0.000178817 seconds\nFrequency       : 18.367 ppm slow\nResidual freq   : +0.000 ppm\nSkew            : 0.012 ppm\nRoot delay      : 0.137811884 seconds\nRoot dispersion : 0.002293853 seconds\nUpdate interval : 1026.5 seconds\nLeap status     : Normal\n",
+  "qdisc": [
+    {
+      "kind": "pfifo_fast",
+      "handle": "0:",
+      "root": true,
+      "refcnt": 2,
+      "options": {
+        "bands": 3,
+        "priomap": [
+          1,
+          2,
+          2,
+          2,
+          1,
+          2,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "multiqueue": false
+      }
+    }
+  ],
+  "timer": "ActiveState=inactive\nUnitFileState=disabled\n"
+}

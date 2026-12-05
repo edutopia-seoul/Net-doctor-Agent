@@ -1,0 +1,110 @@
+[
+  {
+    "scope": "isolated_veth",
+    "condition": "BANDWIDTH",
+    "sets": 5,
+    "attempted": 2,
+    "not_executed": 3,
+    "success": 2,
+    "tcp_eligible": 2,
+    "udp_eligible": 2,
+    "candidates": {
+      "candidate_tcp_below_target": 2,
+      "candidate_udp_below_target": 0,
+      "candidate_udp_loss_high": 0,
+      "candidate_udp_jitter_high": 0
+    },
+    "measurement_ids": []
+  },
+  {
+    "scope": "isolated_veth",
+    "condition": "DELAY",
+    "sets": 5,
+    "attempted": 3,
+    "not_executed": 2,
+    "success": 3,
+    "tcp_eligible": 3,
+    "udp_eligible": 3,
+    "candidates": {
+      "candidate_tcp_below_target": 0,
+      "candidate_udp_below_target": 0,
+      "candidate_udp_loss_high": 0,
+      "candidate_udp_jitter_high": 0
+    },
+    "measurement_ids": []
+  },
+  {
+    "scope": "isolated_veth",
+    "condition": "JITTER",
+    "sets": 5,
+    "attempted": 3,
+    "not_executed": 2,
+    "success": 2,
+    "tcp_eligible": 3,
+    "udp_eligible": 2,
+    "candidates": {
+      "candidate_tcp_below_target": 3,
+      "candidate_udp_below_target": 0,
+      "candidate_udp_loss_high": 0,
+      "candidate_udp_jitter_high": 0
+    },
+    "measurement_ids": []
+  },
+  {
+    "scope": "isolated_veth",
+    "condition": "LOSS",
+    "sets": 5,
+    "attempted": 2,
+    "not_executed": 3,
+    "success": 2,
+    "tcp_eligible": 2,
+    "udp_eligible": 2,
+    "candidates": {
+      "candidate_tcp_below_target": 0,
+      "candidate_udp_below_target": 0,
+      "candidate_udp_loss_high": 2,
+      "candidate_udp_jitter_high": 0
+    },
+    "measurement_ids": []
+  },
+  {
+    "scope": "isolated_veth",
+    "condition": "NORMAL",
+    "sets": 5,
+    "attempted": 3,
+    "not_executed": 2,
+    "success": 3,
+    "tcp_eligible": 3,
+    "udp_eligible": 3,
+    "candidates": {
+      "candidate_tcp_below_target": 0,
+      "candidate_udp_below_target": 0,
+      "candidate_udp_loss_high": 0,
+      "candidate_udp_jitter_high": 0
+    },
+    "measurement_ids": []
+  },
+  {
+    "scope": "physical_ethernet",
+    "condition": "NORMAL",
+    "sets": 5,
+    "attempted": 5,
+    "not_executed": 0,
+    "success": 5,
+    "tcp_eligible": 5,
+    "udp_eligible": 5,
+    "candidates": {
+      "candidate_tcp_below_target": 0,
+      "candidate_udp_below_target": 0,
+      "candidate_udp_loss_high": 0,
+      "candidate_udp_jitter_high": 0
+    },
+    "measurement_ids": [
+      46,
+      47,
+      48,
+      49,
+      50
+    ]
+  }
+]

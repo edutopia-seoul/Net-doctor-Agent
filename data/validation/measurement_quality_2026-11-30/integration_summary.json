@@ -1,0 +1,64 @@
+{
+  "measurement_id": 51,
+  "post_http_status": 200,
+  "post_attempts": 1,
+  "post_get_fields_match": {
+    "dns_query_success": true,
+    "dns_resolver_results": true,
+    "tcp_controlled_probe": true,
+    "legacy_tcp": true
+  },
+  "old_measurements_21_to_50_hashes_unchanged": true,
+  "old_measurement_count": 30,
+  "pending_count": 0,
+  "legacy_tcp": {
+    "captured_packets": 30,
+    "retransmissions": 0,
+    "retransmission_pct": 0.0,
+    "duplicate_ack": 0,
+    "rst": 0,
+    "zero_window": 0
+  },
+  "controlled_probe": {
+    "status": "ok",
+    "target": "http://192.168.0.3:8000/health",
+    "duration_seconds": 16.077734905993566,
+    "requested_connections": 20,
+    "successful_connections": 20,
+    "captured_packets": 236,
+    "retransmissions": 0,
+    "retransmission_pct": 0.0,
+    "duplicate_ack": 0,
+    "rst": 0,
+    "zero_window": 0
+  },
+  "dns": {
+    "system_ms": 62,
+    "cloudflare_ms": null,
+    "google_ms": 63,
+    "resolved_ip": "172.66.147.243",
+    "query_success": {
+      "system": true,
+      "cloudflare": false,
+      "google": true
+    },
+    "resolver_results": {
+      "system": {
+        "status": "ok",
+        "rcode": "NOERROR",
+        "transport": "udp"
+      },
+      "cloudflare": {
+        "status": "connection_refused",
+        "rcode": null,
+        "transport": "udp"
+      },
+      "google": {
+        "status": "ok",
+        "rcode": "NOERROR",
+        "transport": "udp"
+      }
+    }
+  },
+  "history_contains_new_id": true
+}

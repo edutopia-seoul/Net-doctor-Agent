@@ -1,0 +1,5652 @@
+{
+  "dataset_version": "netdoctor-release-presentation-v1",
+  "contract": "iperf-summary-v1",
+  "not_for_production_upload": true,
+  "physical_ethernet_measurement": false,
+  "source_sessions": [
+    "2026-11-29-original",
+    "2026-11-30-supplement"
+  ],
+  "notes": [
+    "Stored results only; no new measurements or Rule evaluations.",
+    "Earlier not-executed rows remain in the original session CSV; follow-up records supplement them.",
+    "27 full successes and 1 partial failure. JITTER_HIGH is separate from JITTER.",
+    "Local candidate comparisons are not actual SERVER-B diagnosis-engine outputs."
+  ],
+  "isolated_lab": [
+    {
+      "record_id": "BANDWIDTH-01",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 2.8128521037305365,
+        "tcp_receiver_mbps": 2.8128521037305365,
+        "tcp_sender_mbps": 4.192869339874206,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.337266,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 2.0013598295164976,
+        "udp_receiver_mbps": 2.0013598295164976,
+        "udp_sender_mbps": 2.001431854378044,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.002223,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.010171012035912577,
+        "udp_loss_pct": 0,
+        "udp_lost_packets": 0,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "scope": "isolated_veth",
+        "condition": "BANDWIDTH",
+        "repeat": 1,
+        "timestamp": "2026-11-29T13:08:59.106562+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/BANDWIDTH-01",
+        "duration_seconds_requested": 6,
+        "shaper_mbps": 3,
+        "source_session": "2026-11-29-original",
+        "source_directory": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/BANDWIDTH-01",
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "1:",
+            "tbf",
+            "rate",
+            "3mbit",
+            "burst",
+            "16kb",
+            "latency",
+            "100ms"
+          ],
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "parent",
+            "1:1",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "100",
+            "delay",
+            "0ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "tbf",
+              "handle": "1:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "rate": 375000,
+                "burst": "16Kb/1",
+                "mpu": 0,
+                "lat": 100000,
+                "linklayer": "ethernet"
+              }
+            },
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "parent": "1:1",
+              "options": {
+                "limit": 100,
+                "seed": 11436618510813494669,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "tbf",
+              "handle": "1:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "rate": 375000,
+                "burst": 16383,
+                "lat": 100000
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            },
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "parent": "1:1",
+              "options": {
+                "limit": 100,
+                "seed": 11436618510813494669,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [
+            {
+              "class": "tbf",
+              "handle": "1:1",
+              "parent": "1:",
+              "leaf": "0x10"
+            }
+          ],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        }
+      },
+      "local_candidate_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "tcp_receiver_target_ratio": 0.5625704207461073,
+        "udp_receiver_target_ratio": 1.0006799147582488,
+        "candidate_tcp_below_target": true,
+        "candidate_udp_below_target": false,
+        "candidate_udp_loss_high": false,
+        "candidate_udp_jitter_high": false
+      },
+      "execution": {
+        "tcp": {
+          "protocol": "tcp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T13:08:59.223329+00:00",
+          "finished_at": "2026-11-29T13:09:05.938344+00:00",
+          "elapsed_seconds": 6.71500482596457,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 5,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 5.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 131072,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 2.8128521037305365,
+            "sender_mbps": 4.192869339874206,
+            "retransmissions": 0,
+            "sender_duration_s": 6.002053,
+            "receiver_duration_s": 6.337266
+          }
+        },
+        "udp": {
+          "protocol": "udp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T13:09:05.940862+00:00",
+          "finished_at": "2026-11-29T13:09:11.952922+00:00",
+          "elapsed_seconds": 6.012065895018168,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 2,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 2.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 1448,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 2.0013598295164976,
+            "sender_mbps": 2.001431854378044,
+            "jitter_ms": 0.010171012035912577,
+            "lost_packets": 0,
+            "receiver_packets": 1037,
+            "sender_packets": 1037,
+            "loss_pct": 0,
+            "sender_duration_s": 6.002007,
+            "receiver_duration_s": 6.002223,
+            "summary_source": "end.sum_received",
+            "total_packets": 1037,
+            "warnings": []
+          }
+        }
+      }
+    },
+    {
+      "record_id": "BANDWIDTH-02",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 2.812455793551408,
+        "tcp_receiver_mbps": 2.812455793551408,
+        "tcp_sender_mbps": 4.192798086687198,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.338159,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 2.001333821812668,
+        "udp_receiver_mbps": 2.001333821812668,
+        "udp_sender_mbps": 2.0013945075064323,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.002301,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.011245480571912,
+        "udp_loss_pct": 0,
+        "udp_lost_packets": 0,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "scope": "isolated_veth",
+        "condition": "BANDWIDTH",
+        "repeat": 2,
+        "timestamp": "2026-11-29T13:10:04.360365+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/BANDWIDTH-02",
+        "duration_seconds_requested": 6,
+        "shaper_mbps": 3,
+        "source_session": "2026-11-29-original",
+        "source_directory": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/BANDWIDTH-02",
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "1:",
+            "tbf",
+            "rate",
+            "3mbit",
+            "burst",
+            "16kb",
+            "latency",
+            "100ms"
+          ],
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "parent",
+            "1:1",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "100",
+            "delay",
+            "0ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "tbf",
+              "handle": "1:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "rate": 375000,
+                "burst": "16Kb/1",
+                "mpu": 0,
+                "lat": 100000,
+                "linklayer": "ethernet"
+              }
+            },
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "parent": "1:1",
+              "options": {
+                "limit": 100,
+                "seed": 10607957764108429362,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "tbf",
+              "handle": "1:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "rate": 375000,
+                "burst": 16383,
+                "lat": 100000
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            },
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "parent": "1:1",
+              "options": {
+                "limit": 100,
+                "seed": 10607957764108429362,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [
+            {
+              "class": "tbf",
+              "handle": "1:1",
+              "parent": "1:",
+              "leaf": "0x10"
+            }
+          ],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        }
+      },
+      "local_candidate_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "tcp_receiver_target_ratio": 0.5624911587102817,
+        "udp_receiver_target_ratio": 1.000666910906334,
+        "candidate_tcp_below_target": true,
+        "candidate_udp_below_target": false,
+        "candidate_udp_loss_high": false,
+        "candidate_udp_jitter_high": false
+      },
+      "execution": {
+        "tcp": {
+          "protocol": "tcp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T13:10:04.470817+00:00",
+          "finished_at": "2026-11-29T13:10:11.181907+00:00",
+          "elapsed_seconds": 6.711115001002327,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 5,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 5.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 131072,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 2.812455793551408,
+            "sender_mbps": 4.192798086687198,
+            "retransmissions": 0,
+            "sender_duration_s": 6.002155,
+            "receiver_duration_s": 6.338159
+          }
+        },
+        "udp": {
+          "protocol": "udp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T13:10:11.184533+00:00",
+          "finished_at": "2026-11-29T13:10:17.196529+00:00",
+          "elapsed_seconds": 6.012001964030787,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 2,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 2.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 1448,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 2.001333821812668,
+            "sender_mbps": 2.0013945075064323,
+            "jitter_ms": 0.011245480571912,
+            "lost_packets": 0,
+            "receiver_packets": 1037,
+            "sender_packets": 1037,
+            "loss_pct": 0,
+            "sender_duration_s": 6.002119,
+            "receiver_duration_s": 6.002301,
+            "summary_source": "end.sum_received",
+            "total_packets": 1037,
+            "warnings": []
+          }
+        }
+      }
+    },
+    {
+      "record_id": "DELAY-01",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 4.98281894718593,
+        "tcp_receiver_mbps": 4.98281894718593,
+        "tcp_sender_mbps": 5.06628840321977,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.102711,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 1.9685968000941314,
+        "udp_receiver_mbps": 1.9685968000941314,
+        "udp_sender_mbps": 2.0014862099048227,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.102117,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.0831532013405972,
+        "udp_loss_pct": 0,
+        "udp_lost_packets": 0,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "scope": "isolated_veth",
+        "condition": "DELAY",
+        "repeat": 1,
+        "timestamp": "2026-11-29T13:08:19.830241+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/DELAY-01",
+        "duration_seconds_requested": 6,
+        "shaper_mbps": null,
+        "source_session": "2026-11-29-original",
+        "source_directory": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/DELAY-01",
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "delay",
+            "100ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.1,
+                  "jitter": 0,
+                  "correlation": 0
+                },
+                "seed": 18341884054268981237,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.1,
+                  "jitter": 0,
+                  "correlation": 0
+                },
+                "seed": 18341884054268981237,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        }
+      },
+      "local_candidate_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "tcp_receiver_target_ratio": 0.9965637894371859,
+        "udp_receiver_target_ratio": 0.9842984000470657,
+        "candidate_tcp_below_target": false,
+        "candidate_udp_below_target": false,
+        "candidate_udp_loss_high": false,
+        "candidate_udp_jitter_high": false
+      },
+      "execution": {
+        "tcp": {
+          "protocol": "tcp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T13:08:20.141181+00:00",
+          "finished_at": "2026-11-29T13:08:26.856054+00:00",
+          "elapsed_seconds": 6.714878384023905,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 5,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 5.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 131072,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 4.98281894718593,
+            "sender_mbps": 5.06628840321977,
+            "retransmissions": 0,
+            "sender_duration_s": 6.002166,
+            "receiver_duration_s": 6.102711
+          }
+        },
+        "udp": {
+          "protocol": "udp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T13:08:26.858625+00:00",
+          "finished_at": "2026-11-29T13:08:33.472230+00:00",
+          "elapsed_seconds": 6.613610476022586,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 2,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 2.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 1448,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 1.9685968000941314,
+            "sender_mbps": 2.0014862099048227,
+            "jitter_ms": 0.0831532013405972,
+            "lost_packets": 0,
+            "receiver_packets": 1037,
+            "sender_packets": 1037,
+            "loss_pct": 0,
+            "sender_duration_s": 6.001844,
+            "receiver_duration_s": 6.102117,
+            "summary_source": "end.sum_received",
+            "total_packets": 1037,
+            "warnings": []
+          }
+        }
+      }
+    },
+    {
+      "record_id": "DELAY-02",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 4.982823846146913,
+        "tcp_receiver_mbps": 4.982823846146913,
+        "tcp_sender_mbps": 5.066264769182735,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.102705,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 1.9684613137126412,
+        "udp_receiver_mbps": 1.9684613137126412,
+        "udp_sender_mbps": 2.001394840954476,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.102537,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.0628191010589322,
+        "udp_loss_pct": 0,
+        "udp_lost_packets": 0,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "scope": "isolated_veth",
+        "condition": "DELAY",
+        "repeat": 2,
+        "timestamp": "2026-11-29T13:09:24.501308+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/DELAY-02",
+        "duration_seconds_requested": 6,
+        "shaper_mbps": null,
+        "source_session": "2026-11-29-original",
+        "source_directory": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/DELAY-02",
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "delay",
+            "100ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.1,
+                  "jitter": 0,
+                  "correlation": 0
+                },
+                "seed": 1971885079977012335,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.1,
+                  "jitter": 0,
+                  "correlation": 0
+                },
+                "seed": 1971885079977012335,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        }
+      },
+      "local_candidate_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "tcp_receiver_target_ratio": 0.9965647692293826,
+        "udp_receiver_target_ratio": 0.9842306568563206,
+        "candidate_tcp_below_target": false,
+        "candidate_udp_below_target": false,
+        "candidate_udp_loss_high": false,
+        "candidate_udp_jitter_high": false
+      },
+      "execution": {
+        "tcp": {
+          "protocol": "tcp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T13:09:24.809218+00:00",
+          "finished_at": "2026-11-29T13:09:31.526330+00:00",
+          "elapsed_seconds": 6.717114055005368,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 5,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 5.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 131072,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 4.982823846146913,
+            "sender_mbps": 5.066264769182735,
+            "retransmissions": 0,
+            "sender_duration_s": 6.002194,
+            "receiver_duration_s": 6.102705
+          }
+        },
+        "udp": {
+          "protocol": "udp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T13:09:31.530149+00:00",
+          "finished_at": "2026-11-29T13:09:38.144152+00:00",
+          "elapsed_seconds": 6.614000018977094,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 2,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 2.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 1448,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 1.9684613137126412,
+            "sender_mbps": 2.001394840954476,
+            "jitter_ms": 0.0628191010589322,
+            "lost_packets": 0,
+            "receiver_packets": 1037,
+            "sender_packets": 1037,
+            "loss_pct": 0,
+            "sender_duration_s": 6.002118,
+            "receiver_duration_s": 6.102537,
+            "summary_source": "end.sum_received",
+            "total_packets": 1037,
+            "warnings": []
+          }
+        }
+      }
+    },
+    {
+      "record_id": "DELAY-03",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 4.98297245254135,
+        "tcp_receiver_mbps": 4.98297245254135,
+        "tcp_sender_mbps": 5.066312881562017,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.102523,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 1.9685490551459173,
+        "udp_receiver_mbps": 1.9685490551459173,
+        "udp_sender_mbps": 2.001443192096999,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.102265,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.07170492560462295,
+        "udp_loss_pct": 0,
+        "udp_lost_packets": 0,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "scope": "isolated_veth",
+        "condition": "DELAY",
+        "repeat": 3,
+        "timestamp": "2026-11-29T13:10:29.775441+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/DELAY-03",
+        "duration_seconds_requested": 6,
+        "shaper_mbps": null,
+        "source_session": "2026-11-29-original",
+        "source_directory": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/DELAY-03",
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "delay",
+            "100ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.1,
+                  "jitter": 0,
+                  "correlation": 0
+                },
+                "seed": 5034858966741485004,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.1,
+                  "jitter": 0,
+                  "correlation": 0
+                },
+                "seed": 5034858966741485004,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        }
+      },
+      "local_candidate_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "tcp_receiver_target_ratio": 0.9965944905082701,
+        "udp_receiver_target_ratio": 0.9842745275729586,
+        "candidate_tcp_below_target": false,
+        "candidate_udp_below_target": false,
+        "candidate_udp_loss_high": false,
+        "candidate_udp_jitter_high": false
+      },
+      "execution": {
+        "tcp": {
+          "protocol": "tcp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T13:10:30.083576+00:00",
+          "finished_at": "2026-11-29T13:10:36.800492+00:00",
+          "elapsed_seconds": 6.716909598035272,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 5,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 5.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 131072,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 4.98297245254135,
+            "sender_mbps": 5.066312881562017,
+            "retransmissions": 0,
+            "sender_duration_s": 6.002137,
+            "receiver_duration_s": 6.102523
+          }
+        },
+        "udp": {
+          "protocol": "udp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T13:10:36.802997+00:00",
+          "finished_at": "2026-11-29T13:10:43.416690+00:00",
+          "elapsed_seconds": 6.613698752014898,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 2,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 2.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 1448,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 1.9685490551459173,
+            "sender_mbps": 2.001443192096999,
+            "jitter_ms": 0.07170492560462295,
+            "lost_packets": 0,
+            "receiver_packets": 1037,
+            "sender_packets": 1037,
+            "loss_pct": 0,
+            "sender_duration_s": 6.001973,
+            "receiver_duration_s": 6.102265,
+            "summary_source": "end.sum_received",
+            "total_packets": 1037,
+            "warnings": []
+          }
+        }
+      }
+    },
+    {
+      "record_id": "JITTER-01",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 0.8651237420931688,
+        "tcp_receiver_mbps": 0.8651237420931688,
+        "tcp_sender_mbps": 1.0481956796675607,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.060266,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 1,
+        "udp_mbps": 1.98060395014255,
+        "udp_receiver_mbps": 1.98060395014255,
+        "udp_sender_mbps": 2.0016639697559415,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.059275,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 17.025369371499593,
+        "udp_loss_pct": 0,
+        "udp_lost_packets": 0,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1036,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "scope": "isolated_veth",
+        "condition": "JITTER",
+        "repeat": 1,
+        "timestamp": "2026-11-29T13:08:33.679505+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/JITTER-01",
+        "duration_seconds_requested": 6,
+        "shaper_mbps": null,
+        "source_session": "2026-11-29-original",
+        "source_directory": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/JITTER-01",
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "delay",
+            "50ms",
+            "20ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.05,
+                  "jitter": 0.02,
+                  "correlation": 0
+                },
+                "seed": 10454358850983684528,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.05,
+                  "jitter": 0.02,
+                  "correlation": 0
+                },
+                "seed": 10454358850983684528,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        }
+      },
+      "local_candidate_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "tcp_receiver_target_ratio": 0.17302474841863374,
+        "udp_receiver_target_ratio": 0.990301975071275,
+        "candidate_tcp_below_target": true,
+        "candidate_udp_below_target": false,
+        "candidate_udp_loss_high": false,
+        "candidate_udp_jitter_high": false
+      },
+      "execution": {
+        "tcp": {
+          "protocol": "tcp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T13:08:33.810791+00:00",
+          "finished_at": "2026-11-29T13:08:40.180636+00:00",
+          "elapsed_seconds": 6.3698390779900365,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 5,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 5.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 131072,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 0.8651237420931688,
+            "sender_mbps": 1.0481956796675607,
+            "retransmissions": 1,
+            "sender_duration_s": 6.002177,
+            "receiver_duration_s": 6.060266
+          }
+        },
+        "udp": {
+          "protocol": "udp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T13:08:40.183128+00:00",
+          "finished_at": "2026-11-29T13:08:46.515800+00:00",
+          "elapsed_seconds": 6.332678405975457,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 2,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 2.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 1448,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 1.98060395014255,
+            "sender_mbps": 2.0016639697559415,
+            "jitter_ms": 17.025369371499593,
+            "lost_packets": 0,
+            "receiver_packets": 1036,
+            "sender_packets": 1037,
+            "loss_pct": 0,
+            "sender_duration_s": 6.001311,
+            "receiver_duration_s": 6.059275,
+            "summary_source": "end.sum_received",
+            "total_packets": 1037,
+            "warnings": []
+          }
+        }
+      }
+    },
+    {
+      "record_id": "JITTER-02",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 0.6922535444889206,
+        "tcp_receiver_mbps": 0.6922535444889206,
+        "tcp_sender_mbps": 0.698814816666042,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.058913,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 1.983224349611985,
+        "udp_receiver_mbps": 1.983224349611985,
+        "udp_sender_mbps": 2.0014415247773316,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.039587,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 13.430737312185622,
+        "udp_loss_pct": 0.2892960462873674,
+        "udp_lost_packets": 3,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "scope": "isolated_veth",
+        "condition": "JITTER",
+        "repeat": 2,
+        "timestamp": "2026-11-29T13:09:38.350806+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/JITTER-02",
+        "duration_seconds_requested": 6,
+        "shaper_mbps": null,
+        "source_session": "2026-11-29-original",
+        "source_directory": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/JITTER-02",
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "delay",
+            "50ms",
+            "20ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.05,
+                  "jitter": 0.02,
+                  "correlation": 0
+                },
+                "seed": 12817276314400322167,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.05,
+                  "jitter": 0.02,
+                  "correlation": 0
+                },
+                "seed": 12817276314400322167,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        }
+      },
+      "local_candidate_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "tcp_receiver_target_ratio": 0.13845070889778413,
+        "udp_receiver_target_ratio": 0.9916121748059925,
+        "candidate_tcp_below_target": true,
+        "candidate_udp_below_target": false,
+        "candidate_udp_loss_high": false,
+        "candidate_udp_jitter_high": false
+      },
+      "execution": {
+        "tcp": {
+          "protocol": "tcp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T13:09:38.501059+00:00",
+          "finished_at": "2026-11-29T13:09:44.903060+00:00",
+          "elapsed_seconds": 6.401995076972526,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 5,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 5.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 131072,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 0.6922535444889206,
+            "sender_mbps": 0.698814816666042,
+            "retransmissions": 0,
+            "sender_duration_s": 6.002025,
+            "receiver_duration_s": 6.058913
+          }
+        },
+        "udp": {
+          "protocol": "udp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T13:09:44.905629+00:00",
+          "finished_at": "2026-11-29T13:09:51.180522+00:00",
+          "elapsed_seconds": 6.274896820017602,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 2,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 2.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 1448,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 1.983224349611985,
+            "sender_mbps": 2.0014415247773316,
+            "jitter_ms": 13.430737312185622,
+            "lost_packets": 3,
+            "receiver_packets": 1037,
+            "sender_packets": 1037,
+            "loss_pct": 0.2892960462873674,
+            "sender_duration_s": 6.001978,
+            "receiver_duration_s": 6.039587,
+            "summary_source": "end.sum_received",
+            "total_packets": 1037,
+            "warnings": []
+          }
+        }
+      }
+    },
+    {
+      "record_id": "JITTER-03",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "partial",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 0.8642949965851077,
+        "tcp_receiver_mbps": 0.8642949965851077,
+        "tcp_sender_mbps": 1.0484101764570903,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.066077,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 1,
+        "udp_mbps": null,
+        "udp_receiver_mbps": null,
+        "udp_sender_mbps": null,
+        "udp_target_mbps": 2,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": null,
+        "udp_streams": 1,
+        "udp_test_status": "error",
+        "udp_jitter_ms": null,
+        "udp_loss_pct": null,
+        "udp_lost_packets": null,
+        "udp_total_packets": null,
+        "udp_receiver_packets": null,
+        "udp_datagram_bytes": null
+      },
+      "metadata": {
+        "scope": "isolated_veth",
+        "condition": "JITTER",
+        "repeat": 3,
+        "timestamp": "2026-11-29T13:10:43.635778+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/JITTER-03",
+        "duration_seconds_requested": 6,
+        "shaper_mbps": null,
+        "source_session": "2026-11-29-original",
+        "source_directory": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/JITTER-03",
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "delay",
+            "50ms",
+            "20ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.05,
+                  "jitter": 0.02,
+                  "correlation": 0
+                },
+                "seed": 13443591845994911692,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.05,
+                  "jitter": 0.02,
+                  "correlation": 0
+                },
+                "seed": 13443591845994911692,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        }
+      },
+      "local_candidate_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": false,
+        "tcp_receiver_target_ratio": 0.17285899931702153,
+        "udp_receiver_target_ratio": null,
+        "candidate_tcp_below_target": true,
+        "candidate_udp_below_target": null,
+        "candidate_udp_loss_high": null,
+        "candidate_udp_jitter_high": null
+      },
+      "execution": {
+        "tcp": {
+          "protocol": "tcp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T13:10:43.890053+00:00",
+          "finished_at": "2026-11-29T13:10:50.249587+00:00",
+          "elapsed_seconds": 6.359525257023051,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 5,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 5.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 131072,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 0.8642949965851077,
+            "sender_mbps": 1.0484101764570903,
+            "retransmissions": 1,
+            "sender_duration_s": 6.000949,
+            "receiver_duration_s": 6.066077
+          }
+        },
+        "udp": {
+          "protocol": "udp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T13:10:50.252157+00:00",
+          "finished_at": "2026-11-29T13:10:50.342686+00:00",
+          "elapsed_seconds": 0.09053556999424472,
+          "exit_code": 1,
+          "requested_duration_seconds": 6,
+          "target_mbps": 2,
+          "scope": "isolated_veth",
+          "json_error": "unable to receive control message - port may not be available, the other side may have stopped running, etc.: Connection reset by peer",
+          "status": "error",
+          "error_code": "connection_failed",
+          "message": "iperf3 udp connection_failed (exit 1)",
+          "details": {}
+        }
+      }
+    },
+    {
+      "record_id": "LOSS-01",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 5.06606304476868,
+        "tcp_receiver_mbps": 5.06606304476868,
+        "tcp_sender_mbps": 5.06628840321977,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.002433,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 169,
+        "udp_mbps": 1.8797741302008473,
+        "udp_receiver_mbps": 1.8797741302008473,
+        "udp_sender_mbps": 2.0014298536174446,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.002219,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.010455676934234812,
+        "udp_loss_pct": 6.075216972034715,
+        "udp_lost_packets": 63,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "scope": "isolated_veth",
+        "condition": "LOSS",
+        "repeat": 1,
+        "timestamp": "2026-11-29T13:08:46.750790+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/LOSS-01",
+        "duration_seconds_requested": 6,
+        "shaper_mbps": null,
+        "source_session": "2026-11-29-original",
+        "source_directory": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/LOSS-01",
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "loss",
+            "5%"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "loss-random": {
+                  "loss": 0.05,
+                  "correlation": 0
+                },
+                "seed": 4574699277755323289,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "loss-random": {
+                  "loss": 0.05,
+                  "correlation": 0
+                },
+                "seed": 4574699277755323289,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        }
+      },
+      "local_candidate_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "tcp_receiver_target_ratio": 1.013212608953736,
+        "udp_receiver_target_ratio": 0.9398870651004236,
+        "candidate_tcp_below_target": false,
+        "candidate_udp_below_target": false,
+        "candidate_udp_loss_high": true,
+        "candidate_udp_jitter_high": false
+      },
+      "execution": {
+        "tcp": {
+          "protocol": "tcp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T13:08:46.861022+00:00",
+          "finished_at": "2026-11-29T13:08:52.876596+00:00",
+          "elapsed_seconds": 6.015566720045172,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 5,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 5.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 131072,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 5.06606304476868,
+            "sender_mbps": 5.06628840321977,
+            "retransmissions": 169,
+            "sender_duration_s": 6.002166,
+            "receiver_duration_s": 6.002433
+          }
+        },
+        "udp": {
+          "protocol": "udp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T13:08:52.878892+00:00",
+          "finished_at": "2026-11-29T13:08:58.886679+00:00",
+          "elapsed_seconds": 6.007813419972081,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 2,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 2.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 1448,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 1.8797741302008473,
+            "sender_mbps": 2.0014298536174446,
+            "jitter_ms": 0.010455676934234812,
+            "lost_packets": 63,
+            "receiver_packets": 1037,
+            "sender_packets": 1037,
+            "loss_pct": 6.075216972034715,
+            "sender_duration_s": 6.002013,
+            "receiver_duration_s": 6.002219,
+            "summary_source": "end.sum_received",
+            "total_packets": 1037,
+            "warnings": []
+          }
+        }
+      }
+    },
+    {
+      "record_id": "LOSS-02",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 5.06606051276515,
+        "tcp_receiver_mbps": 5.06606051276515,
+        "tcp_sender_mbps": 5.066296844000722,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.002436,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 184,
+        "udp_mbps": 1.8855649313520206,
+        "udp_receiver_mbps": 1.8855649313520206,
+        "udp_sender_mbps": 2.0014435255612653,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.002216,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.013440076112225505,
+        "udp_loss_pct": 5.785920925747348,
+        "udp_lost_packets": 60,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "scope": "isolated_veth",
+        "condition": "LOSS",
+        "repeat": 2,
+        "timestamp": "2026-11-29T13:09:51.395316+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/LOSS-02",
+        "duration_seconds_requested": 6,
+        "shaper_mbps": null,
+        "source_session": "2026-11-29-original",
+        "source_directory": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/LOSS-02",
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "loss",
+            "5%"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "loss-random": {
+                  "loss": 0.05,
+                  "correlation": 0
+                },
+                "seed": 5163586686497634036,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "loss-random": {
+                  "loss": 0.05,
+                  "correlation": 0
+                },
+                "seed": 5163586686497634036,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        }
+      },
+      "local_candidate_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "tcp_receiver_target_ratio": 1.0132121025530298,
+        "udp_receiver_target_ratio": 0.9427824656760103,
+        "candidate_tcp_below_target": false,
+        "candidate_udp_below_target": false,
+        "candidate_udp_loss_high": true,
+        "candidate_udp_jitter_high": false
+      },
+      "execution": {
+        "tcp": {
+          "protocol": "tcp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T13:09:51.503764+00:00",
+          "finished_at": "2026-11-29T13:09:57.717032+00:00",
+          "elapsed_seconds": 6.213284196972381,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 5,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 5.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 131072,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 5.06606051276515,
+            "sender_mbps": 5.066296844000722,
+            "retransmissions": 184,
+            "sender_duration_s": 6.002156,
+            "receiver_duration_s": 6.002436
+          }
+        },
+        "udp": {
+          "protocol": "udp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T13:09:57.719570+00:00",
+          "finished_at": "2026-11-29T13:10:04.147571+00:00",
+          "elapsed_seconds": 6.42800683301175,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 2,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 2.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 1448,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 1.8855649313520206,
+            "sender_mbps": 2.0014435255612653,
+            "jitter_ms": 0.013440076112225505,
+            "lost_packets": 60,
+            "receiver_packets": 1037,
+            "sender_packets": 1037,
+            "loss_pct": 5.785920925747348,
+            "sender_duration_s": 6.001972,
+            "receiver_duration_s": 6.002216,
+            "summary_source": "end.sum_received",
+            "total_packets": 1037,
+            "warnings": []
+          }
+        }
+      }
+    },
+    {
+      "record_id": "NORMAL-01",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 5.06612043752754,
+        "tcp_receiver_mbps": 5.06612043752754,
+        "tcp_sender_mbps": 5.066299376240493,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.002365,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 2.001384837561486,
+        "udp_receiver_mbps": 2.001384837561486,
+        "udp_sender_mbps": 2.001436189373065,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.002148,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.012102324833144615,
+        "udp_loss_pct": 0,
+        "udp_lost_packets": 0,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "scope": "isolated_veth",
+        "condition": "NORMAL",
+        "repeat": 1,
+        "timestamp": "2026-11-29T13:08:07.481741+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/NORMAL-01",
+        "duration_seconds_requested": 6,
+        "shaper_mbps": null,
+        "source_session": "2026-11-29-original",
+        "source_directory": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/NORMAL-01",
+        "actual_shaping_commands": [],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "noqueue",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {}
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "noqueue",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {},
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        }
+      },
+      "local_candidate_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "tcp_receiver_target_ratio": 1.013224087505508,
+        "udp_receiver_target_ratio": 1.000692418780743,
+        "candidate_tcp_below_target": false,
+        "candidate_udp_below_target": false,
+        "candidate_udp_loss_high": false,
+        "candidate_udp_jitter_high": false
+      },
+      "execution": {
+        "tcp": {
+          "protocol": "tcp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T13:08:07.588555+00:00",
+          "finished_at": "2026-11-29T13:08:13.600945+00:00",
+          "elapsed_seconds": 6.0123974359594285,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 5,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 5.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 131072,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 5.06612043752754,
+            "sender_mbps": 5.066299376240493,
+            "retransmissions": 0,
+            "sender_duration_s": 6.002153,
+            "receiver_duration_s": 6.002365
+          }
+        },
+        "udp": {
+          "protocol": "udp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T13:08:13.603459+00:00",
+          "finished_at": "2026-11-29T13:08:19.616021+00:00",
+          "elapsed_seconds": 6.012544440978672,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 2,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 2.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 1448,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 2.001384837561486,
+            "sender_mbps": 2.001436189373065,
+            "jitter_ms": 0.012102324833144615,
+            "lost_packets": 0,
+            "receiver_packets": 1037,
+            "sender_packets": 1037,
+            "loss_pct": 0,
+            "sender_duration_s": 6.001994,
+            "receiver_duration_s": 6.002148,
+            "summary_source": "end.sum_received",
+            "total_packets": 1037,
+            "warnings": []
+          }
+        }
+      }
+    },
+    {
+      "record_id": "NORMAL-02",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 5.0661246576346635,
+        "tcp_receiver_mbps": 5.0661246576346635,
+        "tcp_sender_mbps": 5.066323854688773,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.00236,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 2.001388505460638,
+        "udp_receiver_mbps": 2.001388505460638,
+        "udp_sender_mbps": 2.0014481940726676,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.002137,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.007346754069319005,
+        "udp_loss_pct": 0,
+        "udp_lost_packets": 0,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "scope": "isolated_veth",
+        "condition": "NORMAL",
+        "repeat": 2,
+        "timestamp": "2026-11-29T13:09:12.174590+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/NORMAL-02",
+        "duration_seconds_requested": 6,
+        "shaper_mbps": null,
+        "source_session": "2026-11-29-original",
+        "source_directory": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/NORMAL-02",
+        "actual_shaping_commands": [],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "noqueue",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {}
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "noqueue",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {},
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        }
+      },
+      "local_candidate_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "tcp_receiver_target_ratio": 1.0132249315269326,
+        "udp_receiver_target_ratio": 1.000694252730319,
+        "candidate_tcp_below_target": false,
+        "candidate_udp_below_target": false,
+        "candidate_udp_loss_high": false,
+        "candidate_udp_jitter_high": false
+      },
+      "execution": {
+        "tcp": {
+          "protocol": "tcp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T13:09:12.284950+00:00",
+          "finished_at": "2026-11-29T13:09:18.300180+00:00",
+          "elapsed_seconds": 6.0152209990192205,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 5,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 5.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 131072,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 5.0661246576346635,
+            "sender_mbps": 5.066323854688773,
+            "retransmissions": 0,
+            "sender_duration_s": 6.002124,
+            "receiver_duration_s": 6.00236
+          }
+        },
+        "udp": {
+          "protocol": "udp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T13:09:18.302741+00:00",
+          "finished_at": "2026-11-29T13:09:24.314915+00:00",
+          "elapsed_seconds": 6.012177513970528,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 2,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 2.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 1448,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 2.001388505460638,
+            "sender_mbps": 2.0014481940726676,
+            "jitter_ms": 0.007346754069319005,
+            "lost_packets": 0,
+            "receiver_packets": 1037,
+            "sender_packets": 1037,
+            "loss_pct": 0,
+            "sender_duration_s": 6.001958,
+            "receiver_duration_s": 6.002137,
+            "summary_source": "end.sum_received",
+            "total_packets": 1037,
+            "warnings": []
+          }
+        }
+      }
+    },
+    {
+      "record_id": "NORMAL-03",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 5.066061356766046,
+        "tcp_receiver_mbps": 5.066061356766046,
+        "tcp_sender_mbps": 5.066259704774915,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.002435,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 2.001396174747764,
+        "udp_receiver_mbps": 2.001396174747764,
+        "udp_sender_mbps": 2.0014581980990105,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.002114,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.016967446212669574,
+        "udp_loss_pct": 0,
+        "udp_lost_packets": 0,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "scope": "isolated_veth",
+        "condition": "NORMAL",
+        "repeat": 3,
+        "timestamp": "2026-11-29T13:10:17.426342+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/NORMAL-03",
+        "duration_seconds_requested": 6,
+        "shaper_mbps": null,
+        "source_session": "2026-11-29-original",
+        "source_directory": "data/experiments/final_tcp_udp_validation_2026-11-29/isolated/NORMAL-03",
+        "actual_shaping_commands": [],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "noqueue",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {}
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "noqueue",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {},
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        }
+      },
+      "local_candidate_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "tcp_receiver_target_ratio": 1.0132122713532092,
+        "udp_receiver_target_ratio": 1.000698087373882,
+        "candidate_tcp_below_target": false,
+        "candidate_udp_below_target": false,
+        "candidate_udp_loss_high": false,
+        "candidate_udp_jitter_high": false
+      },
+      "execution": {
+        "tcp": {
+          "protocol": "tcp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T13:10:17.531972+00:00",
+          "finished_at": "2026-11-29T13:10:23.544068+00:00",
+          "elapsed_seconds": 6.012113966047764,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 5,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 5.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 131072,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 5.066061356766046,
+            "sender_mbps": 5.066259704774915,
+            "retransmissions": 0,
+            "sender_duration_s": 6.0022,
+            "receiver_duration_s": 6.002435
+          }
+        },
+        "udp": {
+          "protocol": "udp",
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T13:10:23.547905+00:00",
+          "finished_at": "2026-11-29T13:10:29.560278+00:00",
+          "elapsed_seconds": 6.012370213982649,
+          "exit_code": 0,
+          "requested_duration_seconds": 6,
+          "target_mbps": 2,
+          "scope": "isolated_veth",
+          "json_error": null,
+          "status": "ok",
+          "error_code": "",
+          "message": "",
+          "details": {
+            "target_mbps": 2.0,
+            "requested_duration_s": 6,
+            "streams": 1,
+            "datagram_bytes": 1448,
+            "iperf_version": "iperf 3.20",
+            "receiver_mbps": 2.001396174747764,
+            "sender_mbps": 2.0014581980990105,
+            "jitter_ms": 0.016967446212669574,
+            "lost_packets": 0,
+            "receiver_packets": 1037,
+            "sender_packets": 1037,
+            "loss_pct": 0,
+            "sender_duration_s": 6.001928,
+            "receiver_duration_s": 6.002114,
+            "summary_source": "end.sum_received",
+            "total_packets": 1037,
+            "warnings": []
+          }
+        }
+      }
+    },
+    {
+      "record_id": "NORMAL-04",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 5.066254640377221,
+        "tcp_receiver_mbps": 5.066254640377221,
+        "tcp_sender_mbps": 5.06641839436509,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.002206,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 2.0016209443067,
+        "udp_receiver_mbps": 2.0016209443067,
+        "udp_sender_mbps": 2.0016639697559415,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.00144,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.012259605162846283,
+        "udp_loss_pct": 0,
+        "udp_lost_packets": 0,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "session": "2026-11-30-supplement",
+        "scope": "isolated_veth",
+        "condition": "NORMAL",
+        "timestamp": "2026-11-29T15:42:36.915731+00:00",
+        "finished_at": "2026-11-29T15:42:49.289907+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/NORMAL-04",
+        "requested_impairment": null,
+        "actual_shaping_commands": [],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "noqueue",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {}
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "noqueue",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {},
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        },
+        "duration_seconds_requested": 6,
+        "listener_mode": "one-off per protocol; exit checked before next session",
+        "server_rule_evaluation_performed": false,
+        "source_session": "2026-11-30-supplement",
+        "source_directory": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/NORMAL-04"
+      },
+      "local_reference_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "udp_jitter_over_20ms": false,
+        "tcp_receiver_target_ratio": 1.0132509280754443,
+        "udp_receiver_target_ratio": 1.00081047215335
+      },
+      "execution": {
+        "tcp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T15:42:37.102677+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:42:43.110571+00:00",
+          "elapsed_seconds": 6.007922764052637,
+          "json_error": null
+        },
+        "udp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T15:42:43.140229+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:42:49.145015+00:00",
+          "elapsed_seconds": 6.004796938039362,
+          "json_error": null
+        }
+      }
+    },
+    {
+      "record_id": "NORMAL-05",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 5.065938135611997,
+        "tcp_receiver_mbps": 5.065938135611997,
+        "tcp_sender_mbps": 5.066091740985563,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.002581,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 2.001374834268494,
+        "udp_receiver_mbps": 2.001374834268494,
+        "udp_sender_mbps": 2.001435188987932,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.002178,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.009861952998390296,
+        "udp_loss_pct": 0,
+        "udp_lost_packets": 0,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "session": "2026-11-30-supplement",
+        "scope": "isolated_veth",
+        "condition": "NORMAL",
+        "timestamp": "2026-11-29T15:42:49.332262+00:00",
+        "finished_at": "2026-11-29T15:43:01.653068+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/NORMAL-05",
+        "requested_impairment": null,
+        "actual_shaping_commands": [],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "noqueue",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {}
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "noqueue",
+              "handle": "0:",
+              "root": true,
+              "refcnt": 2,
+              "options": {},
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        },
+        "duration_seconds_requested": 6,
+        "listener_mode": "one-off per protocol; exit checked before next session",
+        "server_rule_evaluation_performed": false,
+        "source_session": "2026-11-30-supplement",
+        "source_directory": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/NORMAL-05"
+      },
+      "local_reference_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "udp_jitter_over_20ms": false,
+        "tcp_receiver_target_ratio": 1.0131876271223994,
+        "udp_receiver_target_ratio": 1.000687417134247
+      },
+      "execution": {
+        "tcp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T15:42:49.529286+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:42:55.537097+00:00",
+          "elapsed_seconds": 6.007840676989872,
+          "json_error": null
+        },
+        "udp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T15:42:55.568193+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:43:01.575348+00:00",
+          "elapsed_seconds": 6.007184510992374,
+          "json_error": null
+        }
+      }
+    },
+    {
+      "record_id": "DELAY-04",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 4.9829871503587455,
+        "tcp_receiver_mbps": 4.9829871503587455,
+        "tcp_sender_mbps": 5.066423459090178,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.102505,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 1.9685067963468776,
+        "udp_receiver_mbps": 1.9685067963468776,
+        "udp_sender_mbps": 2.001448861004646,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.102396,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.059299825653168665,
+        "udp_loss_pct": 0,
+        "udp_lost_packets": 0,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "session": "2026-11-30-supplement",
+        "scope": "isolated_veth",
+        "condition": "DELAY",
+        "timestamp": "2026-11-29T15:43:01.694188+00:00",
+        "finished_at": "2026-11-29T15:43:15.682241+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/DELAY-04",
+        "requested_impairment": {
+          "delay_ms": 100
+        },
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "delay",
+            "100ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.1,
+                  "jitter": 0,
+                  "correlation": 0
+                },
+                "seed": 16022845124159755759,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.1,
+                  "jitter": 0,
+                  "correlation": 0
+                },
+                "seed": 16022845124159755759,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        },
+        "duration_seconds_requested": 6,
+        "listener_mode": "one-off per protocol; exit checked before next session",
+        "server_rule_evaluation_performed": false,
+        "source_session": "2026-11-30-supplement",
+        "source_directory": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/DELAY-04"
+      },
+      "local_reference_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "udp_jitter_over_20ms": false,
+        "tcp_receiver_target_ratio": 0.9965974300717491,
+        "udp_receiver_target_ratio": 0.9842533981734388
+      },
+      "execution": {
+        "tcp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T15:43:01.880406+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:43:08.692024+00:00",
+          "elapsed_seconds": 6.811649315000977,
+          "json_error": null
+        },
+        "udp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T15:43:08.842135+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:43:15.450972+00:00",
+          "elapsed_seconds": 6.608867050032131,
+          "json_error": null
+        }
+      }
+    },
+    {
+      "record_id": "DELAY-05",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 4.98289243261215,
+        "tcp_receiver_mbps": 4.98289243261215,
+        "tcp_sender_mbps": 5.066339892421075,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.102621,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 1.968539699988234,
+        "udp_receiver_mbps": 1.968539699988234,
+        "udp_sender_mbps": 2.001426519025335,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.102294,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.0649214602548706,
+        "udp_loss_pct": 0,
+        "udp_lost_packets": 0,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "session": "2026-11-30-supplement",
+        "scope": "isolated_veth",
+        "condition": "DELAY",
+        "timestamp": "2026-11-29T15:43:15.713785+00:00",
+        "finished_at": "2026-11-29T15:43:29.686802+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/DELAY-05",
+        "requested_impairment": {
+          "delay_ms": 100
+        },
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "delay",
+            "100ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.1,
+                  "jitter": 0,
+                  "correlation": 0
+                },
+                "seed": 10108309904015187295,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.1,
+                  "jitter": 0,
+                  "correlation": 0
+                },
+                "seed": 10108309904015187295,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        },
+        "duration_seconds_requested": 6,
+        "listener_mode": "one-off per protocol; exit checked before next session",
+        "server_rule_evaluation_performed": false,
+        "source_session": "2026-11-30-supplement",
+        "source_directory": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/DELAY-05"
+      },
+      "local_reference_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "udp_jitter_over_20ms": false,
+        "tcp_receiver_target_ratio": 0.9965784865224301,
+        "udp_receiver_target_ratio": 0.984269849994117
+      },
+      "execution": {
+        "tcp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T15:43:15.911818+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:43:22.723378+00:00",
+          "elapsed_seconds": 6.811590520956088,
+          "json_error": null
+        },
+        "udp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T15:43:22.872450+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:43:29.481287+00:00",
+          "elapsed_seconds": 6.608866755035706,
+          "json_error": null
+        }
+      }
+    },
+    {
+      "record_id": "JITTER-04",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 0.6939480665334462,
+        "tcp_receiver_mbps": 0.6939480665334462,
+        "tcp_sender_mbps": 0.6988077145179192,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.044118,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 2,
+        "udp_mbps": 1.9861300512907418,
+        "udp_receiver_mbps": 1.9861300512907418,
+        "udp_sender_mbps": 2.0015782542162315,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.042416,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 13.33428573916607,
+        "udp_loss_pct": 0.09643201542912247,
+        "udp_lost_packets": 1,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "session": "2026-11-30-supplement",
+        "scope": "isolated_veth",
+        "condition": "JITTER",
+        "timestamp": "2026-11-29T15:43:29.709217+00:00",
+        "finished_at": "2026-11-29T15:43:42.858307+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/JITTER-04",
+        "requested_impairment": {
+          "delay_ms": 50,
+          "jitter_ms": 20
+        },
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "delay",
+            "50ms",
+            "20ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.05,
+                  "jitter": 0.02,
+                  "correlation": 0
+                },
+                "seed": 10701682454210517378,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.05,
+                  "jitter": 0.02,
+                  "correlation": 0
+                },
+                "seed": 10701682454210517378,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        },
+        "duration_seconds_requested": 6,
+        "listener_mode": "one-off per protocol; exit checked before next session",
+        "server_rule_evaluation_performed": false,
+        "source_session": "2026-11-30-supplement",
+        "source_directory": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/JITTER-04"
+      },
+      "local_reference_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "udp_jitter_over_20ms": false,
+        "tcp_receiver_target_ratio": 0.13878961330668924,
+        "udp_receiver_target_ratio": 0.9930650256453709
+      },
+      "execution": {
+        "tcp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T15:43:29.899500+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:43:36.255185+00:00",
+          "elapsed_seconds": 6.355702152999584,
+          "json_error": null
+        },
+        "udp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T15:43:36.352969+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:43:42.678268+00:00",
+          "elapsed_seconds": 6.325328771024942,
+          "json_error": null
+        }
+      }
+    },
+    {
+      "record_id": "JITTER-05",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 1.0365557539585124,
+        "tcp_receiver_mbps": 1.0365557539585124,
+        "tcp_sender_mbps": 1.222901071899772,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.069578,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 1,
+        "udp_mbps": 1.981991099300139,
+        "udp_receiver_mbps": 1.981991099300139,
+        "udp_sender_mbps": 2.001404177544822,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.043345,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 14.144272150505369,
+        "udp_loss_pct": 0.09643201542912247,
+        "udp_lost_packets": 1,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1035,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "session": "2026-11-30-supplement",
+        "scope": "isolated_veth",
+        "condition": "JITTER",
+        "timestamp": "2026-11-29T15:43:42.884798+00:00",
+        "finished_at": "2026-11-29T15:43:56.104516+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/JITTER-05",
+        "requested_impairment": {
+          "delay_ms": 50,
+          "jitter_ms": 20
+        },
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "delay",
+            "50ms",
+            "20ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.05,
+                  "jitter": 0.02,
+                  "correlation": 0
+                },
+                "seed": 17173706676033370826,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.05,
+                  "jitter": 0.02,
+                  "correlation": 0
+                },
+                "seed": 17173706676033370826,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        },
+        "duration_seconds_requested": 6,
+        "listener_mode": "one-off per protocol; exit checked before next session",
+        "server_rule_evaluation_performed": false,
+        "source_session": "2026-11-30-supplement",
+        "source_directory": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/JITTER-05"
+      },
+      "local_reference_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "udp_jitter_over_20ms": false,
+        "tcp_receiver_target_ratio": 0.20731115079170248,
+        "udp_receiver_target_ratio": 0.9909955496500695
+      },
+      "execution": {
+        "tcp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T15:43:43.077298+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:43:49.581952+00:00",
+          "elapsed_seconds": 6.504692964022979,
+          "json_error": null
+        },
+        "udp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T15:43:49.657949+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:43:55.954605+00:00",
+          "elapsed_seconds": 6.296682284970302,
+          "json_error": null
+        }
+      }
+    },
+    {
+      "record_id": "LOSS-03",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 5.06599130564873,
+        "tcp_receiver_mbps": 5.06599130564873,
+        "tcp_sender_mbps": 5.066199776717846,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.002518,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 63,
+        "udp_mbps": 1.891333680867763,
+        "udp_receiver_mbps": 1.891333680867763,
+        "udp_sender_mbps": 2.0014178491378525,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.002283,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.013272040477543996,
+        "udp_loss_pct": 5.49662487945998,
+        "udp_lost_packets": 57,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "session": "2026-11-30-supplement",
+        "scope": "isolated_veth",
+        "condition": "LOSS",
+        "timestamp": "2026-11-29T15:43:56.132346+00:00",
+        "finished_at": "2026-11-29T15:44:08.445903+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/LOSS-03",
+        "requested_impairment": {
+          "loss_pct": 5
+        },
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "loss",
+            "5%"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "loss-random": {
+                  "loss": 0.05,
+                  "correlation": 0
+                },
+                "seed": 788899051042636292,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "loss-random": {
+                  "loss": 0.05,
+                  "correlation": 0
+                },
+                "seed": 788899051042636292,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        },
+        "duration_seconds_requested": 6,
+        "listener_mode": "one-off per protocol; exit checked before next session",
+        "server_rule_evaluation_performed": false,
+        "source_session": "2026-11-30-supplement",
+        "source_directory": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/LOSS-03"
+      },
+      "local_reference_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "udp_jitter_over_20ms": false,
+        "tcp_receiver_target_ratio": 1.0131982611297459,
+        "udp_receiver_target_ratio": 0.9456668404338815
+      },
+      "execution": {
+        "tcp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T15:43:56.320703+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:44:02.328205+00:00",
+          "elapsed_seconds": 6.007532826042734,
+          "json_error": null
+        },
+        "udp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T15:44:02.357449+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:44:08.364400+00:00",
+          "elapsed_seconds": 6.006982667022385,
+          "json_error": null
+        }
+      }
+    },
+    {
+      "record_id": "LOSS-04",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 5.065992149626565,
+        "tcp_receiver_mbps": 5.065992149626565,
+        "tcp_sender_mbps": 5.066190492216127,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.002517,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 100,
+        "udp_mbps": 1.9029129578007304,
+        "udp_receiver_mbps": 1.9029129578007304,
+        "udp_sender_mbps": 2.0014161818604097,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.002284,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.010566575853191368,
+        "udp_loss_pct": 4.918032786885246,
+        "udp_lost_packets": 51,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "session": "2026-11-30-supplement",
+        "scope": "isolated_veth",
+        "condition": "LOSS",
+        "timestamp": "2026-11-29T15:44:08.483202+00:00",
+        "finished_at": "2026-11-29T15:44:20.804448+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/LOSS-04",
+        "requested_impairment": {
+          "loss_pct": 5
+        },
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "loss",
+            "5%"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "loss-random": {
+                  "loss": 0.05,
+                  "correlation": 0
+                },
+                "seed": 9268242831366293443,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "loss-random": {
+                  "loss": 0.05,
+                  "correlation": 0
+                },
+                "seed": 9268242831366293443,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        },
+        "duration_seconds_requested": 6,
+        "listener_mode": "one-off per protocol; exit checked before next session",
+        "server_rule_evaluation_performed": false,
+        "source_session": "2026-11-30-supplement",
+        "source_directory": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/LOSS-04"
+      },
+      "local_reference_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "udp_jitter_over_20ms": false,
+        "tcp_receiver_target_ratio": 1.013198429925313,
+        "udp_receiver_target_ratio": 0.9514564789003652
+      },
+      "execution": {
+        "tcp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T15:44:08.684950+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:44:14.693703+00:00",
+          "elapsed_seconds": 6.008779736992437,
+          "json_error": null
+        },
+        "udp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T15:44:14.721489+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:44:20.728676+00:00",
+          "elapsed_seconds": 6.007217184989713,
+          "json_error": null
+        }
+      }
+    },
+    {
+      "record_id": "LOSS-05",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 5.06613985007852,
+        "tcp_receiver_mbps": 5.06613985007852,
+        "tcp_sender_mbps": 5.066302752564123,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.002342,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 129,
+        "udp_mbps": 1.9049958662415056,
+        "udp_receiver_mbps": 1.9049958662415056,
+        "udp_sender_mbps": 2.0015629129097605,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.001802,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.010832329032342927,
+        "udp_loss_pct": 4.821600771456123,
+        "udp_lost_packets": 50,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "session": "2026-11-30-supplement",
+        "scope": "isolated_veth",
+        "condition": "LOSS",
+        "timestamp": "2026-11-29T15:44:20.839408+00:00",
+        "finished_at": "2026-11-29T15:44:33.165775+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/LOSS-05",
+        "requested_impairment": {
+          "loss_pct": 5
+        },
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "loss",
+            "5%"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "loss-random": {
+                  "loss": 0.05,
+                  "correlation": 0
+                },
+                "seed": 7343953717704828281,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "loss-random": {
+                  "loss": 0.05,
+                  "correlation": 0
+                },
+                "seed": 7343953717704828281,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        },
+        "duration_seconds_requested": 6,
+        "listener_mode": "one-off per protocol; exit checked before next session",
+        "server_rule_evaluation_performed": false,
+        "source_session": "2026-11-30-supplement",
+        "source_directory": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/LOSS-05"
+      },
+      "local_reference_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "udp_jitter_over_20ms": false,
+        "tcp_receiver_target_ratio": 1.013227970015704,
+        "udp_receiver_target_ratio": 0.9524979331207528
+      },
+      "execution": {
+        "tcp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T15:44:21.043007+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:44:27.050524+00:00",
+          "elapsed_seconds": 6.00754733197391,
+          "json_error": null
+        },
+        "udp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T15:44:27.084059+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:44:33.090769+00:00",
+          "elapsed_seconds": 6.006739575997926,
+          "json_error": null
+        }
+      }
+    },
+    {
+      "record_id": "BANDWIDTH-03",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 2.81215364325334,
+        "tcp_receiver_mbps": 2.81215364325334,
+        "tcp_sender_mbps": 4.192881914217428,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.33884,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 2.001412513859813,
+        "udp_receiver_mbps": 2.001412513859813,
+        "udp_sender_mbps": 2.001462533208151,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.002065,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.016723125582264756,
+        "udp_loss_pct": 0,
+        "udp_lost_packets": 0,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "session": "2026-11-30-supplement",
+        "scope": "isolated_veth",
+        "condition": "BANDWIDTH",
+        "timestamp": "2026-11-29T15:44:33.196734+00:00",
+        "finished_at": "2026-11-29T15:44:46.208796+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/BANDWIDTH-03",
+        "requested_impairment": {
+          "tbf_rate_mbps": 3,
+          "tbf_burst": "16kb",
+          "tbf_latency_ms": 100,
+          "netem_child_limit_packets": 100,
+          "netem_child_delay_ms": 0
+        },
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "1:",
+            "tbf",
+            "rate",
+            "3mbit",
+            "burst",
+            "16kb",
+            "latency",
+            "100ms"
+          ],
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "parent",
+            "1:1",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "100",
+            "delay",
+            "0ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "tbf",
+              "handle": "1:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "rate": 375000,
+                "burst": "16Kb/1",
+                "mpu": 0,
+                "lat": 100000,
+                "linklayer": "ethernet"
+              }
+            },
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "parent": "1:1",
+              "options": {
+                "limit": 100,
+                "seed": 12692145100905521514,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "tbf",
+              "handle": "1:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "rate": 375000,
+                "burst": 16383,
+                "lat": 100000
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            },
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "parent": "1:1",
+              "options": {
+                "limit": 100,
+                "seed": 12692145100905521514,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [
+            {
+              "class": "tbf",
+              "handle": "1:1",
+              "parent": "1:",
+              "leaf": "0x10"
+            }
+          ],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        },
+        "duration_seconds_requested": 6,
+        "listener_mode": "one-off per protocol; exit checked before next session",
+        "server_rule_evaluation_performed": false,
+        "source_session": "2026-11-30-supplement",
+        "source_directory": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/BANDWIDTH-03"
+      },
+      "local_reference_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "udp_jitter_over_20ms": false,
+        "tcp_receiver_target_ratio": 0.562430728650668,
+        "udp_receiver_target_ratio": 1.0007062569299066
+      },
+      "execution": {
+        "tcp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T15:44:33.388376+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:44:40.098186+00:00",
+          "elapsed_seconds": 6.7098418190144,
+          "json_error": null
+        },
+        "udp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T15:44:40.123491+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:44:46.130810+00:00",
+          "elapsed_seconds": 6.007348045997787,
+          "json_error": null
+        }
+      }
+    },
+    {
+      "record_id": "BANDWIDTH-04",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 2.557982424669605,
+        "tcp_receiver_mbps": 2.557982424669605,
+        "tcp_sender_mbps": 3.6687093280276675,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.148846,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 2.001364497637453,
+        "udp_receiver_mbps": 2.001364497637453,
+        "udp_sender_mbps": 2.0014271859428683,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.002209,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.014499443464085507,
+        "udp_loss_pct": 0,
+        "udp_lost_packets": 0,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "session": "2026-11-30-supplement",
+        "scope": "isolated_veth",
+        "condition": "BANDWIDTH",
+        "timestamp": "2026-11-29T15:44:46.243212+00:00",
+        "finished_at": "2026-11-29T15:44:58.996755+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/BANDWIDTH-04",
+        "requested_impairment": {
+          "tbf_rate_mbps": 3,
+          "tbf_burst": "16kb",
+          "tbf_latency_ms": 100,
+          "netem_child_limit_packets": 100,
+          "netem_child_delay_ms": 0
+        },
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "1:",
+            "tbf",
+            "rate",
+            "3mbit",
+            "burst",
+            "16kb",
+            "latency",
+            "100ms"
+          ],
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "parent",
+            "1:1",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "100",
+            "delay",
+            "0ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "tbf",
+              "handle": "1:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "rate": 375000,
+                "burst": "16Kb/1",
+                "mpu": 0,
+                "lat": 100000,
+                "linklayer": "ethernet"
+              }
+            },
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "parent": "1:1",
+              "options": {
+                "limit": 100,
+                "seed": 14859997133329362321,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "tbf",
+              "handle": "1:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "rate": 375000,
+                "burst": 16383,
+                "lat": 100000
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            },
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "parent": "1:1",
+              "options": {
+                "limit": 100,
+                "seed": 14859997133329362321,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [
+            {
+              "class": "tbf",
+              "handle": "1:1",
+              "parent": "1:",
+              "leaf": "0x10"
+            }
+          ],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        },
+        "duration_seconds_requested": 6,
+        "listener_mode": "one-off per protocol; exit checked before next session",
+        "server_rule_evaluation_performed": false,
+        "source_session": "2026-11-30-supplement",
+        "source_directory": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/BANDWIDTH-04"
+      },
+      "local_reference_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "udp_jitter_over_20ms": false,
+        "tcp_receiver_target_ratio": 0.511596484933921,
+        "udp_receiver_target_ratio": 1.0006822488187266
+      },
+      "execution": {
+        "tcp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T15:44:46.468164+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:44:52.743035+00:00",
+          "elapsed_seconds": 6.274899886047933,
+          "json_error": null
+        },
+        "udp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T15:44:52.892952+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:44:58.899870+00:00",
+          "elapsed_seconds": 6.006947280955501,
+          "json_error": null
+        }
+      }
+    },
+    {
+      "record_id": "BANDWIDTH-05",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 2.8120870990489024,
+        "tcp_receiver_mbps": 2.8120870990489024,
+        "tcp_sender_mbps": 4.1930782234660064,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.33899,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 1.9998183653313073,
+        "udp_receiver_mbps": 1.9998183653313073,
+        "udp_sender_mbps": 1.9998920150459036,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.001057,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 0.00910274867837644,
+        "udp_loss_pct": 0,
+        "udp_lost_packets": 0,
+        "udp_total_packets": 1036,
+        "udp_receiver_packets": 1036,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "session": "2026-11-30-supplement",
+        "scope": "isolated_veth",
+        "condition": "BANDWIDTH",
+        "timestamp": "2026-11-29T15:44:59.027115+00:00",
+        "finished_at": "2026-11-29T15:45:12.038926+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/BANDWIDTH-05",
+        "requested_impairment": {
+          "tbf_rate_mbps": 3,
+          "tbf_burst": "16kb",
+          "tbf_latency_ms": 100,
+          "netem_child_limit_packets": 100,
+          "netem_child_delay_ms": 0
+        },
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "1:",
+            "tbf",
+            "rate",
+            "3mbit",
+            "burst",
+            "16kb",
+            "latency",
+            "100ms"
+          ],
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "parent",
+            "1:1",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "100",
+            "delay",
+            "0ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "tbf",
+              "handle": "1:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "rate": 375000,
+                "burst": "16Kb/1",
+                "mpu": 0,
+                "lat": 100000,
+                "linklayer": "ethernet"
+              }
+            },
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "parent": "1:1",
+              "options": {
+                "limit": 100,
+                "seed": 684462155769119931,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "tbf",
+              "handle": "1:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "rate": 375000,
+                "burst": 16383,
+                "lat": 100000
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            },
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "parent": "1:1",
+              "options": {
+                "limit": 100,
+                "seed": 684462155769119931,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [
+            {
+              "class": "tbf",
+              "handle": "1:1",
+              "parent": "1:",
+              "leaf": "0x10"
+            }
+          ],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        },
+        "duration_seconds_requested": 6,
+        "listener_mode": "one-off per protocol; exit checked before next session",
+        "server_rule_evaluation_performed": false,
+        "source_session": "2026-11-30-supplement",
+        "source_directory": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/BANDWIDTH-05"
+      },
+      "local_reference_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "udp_jitter_over_20ms": false,
+        "tcp_receiver_target_ratio": 0.5624174198097804,
+        "udp_receiver_target_ratio": 0.9999091826656537
+      },
+      "execution": {
+        "tcp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T15:44:59.221514+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:45:05.926568+00:00",
+          "elapsed_seconds": 6.705085613008123,
+          "json_error": null
+        },
+        "udp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T15:45:05.955549+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:45:11.961318+00:00",
+          "elapsed_seconds": 6.005799454986118,
+          "json_error": null
+        }
+      }
+    },
+    {
+      "record_id": "JITTER_HIGH-01",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 0.34639696461308517,
+        "tcp_receiver_mbps": 0.34639696461308517,
+        "tcp_sender_mbps": 0.34940205264242596,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.054187,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 1.9697918401881536,
+        "udp_receiver_mbps": 1.9697918401881536,
+        "udp_sender_mbps": 2.0014181825936745,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.06313,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 28.804832738516748,
+        "udp_loss_pct": 0.3857280617164899,
+        "udp_lost_packets": 4,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1035,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "session": "2026-11-30-supplement",
+        "scope": "isolated_veth",
+        "condition": "JITTER_HIGH",
+        "timestamp": "2026-11-29T15:45:12.073558+00:00",
+        "finished_at": "2026-11-29T15:45:25.979560+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/JITTER_HIGH-01",
+        "requested_impairment": {
+          "delay_ms": 100,
+          "jitter_ms": 50
+        },
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "delay",
+            "100ms",
+            "50ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.1,
+                  "jitter": 0.05,
+                  "correlation": 0
+                },
+                "seed": 4929065129056768702,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.1,
+                  "jitter": 0.05,
+                  "correlation": 0
+                },
+                "seed": 4929065129056768702,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        },
+        "duration_seconds_requested": 6,
+        "listener_mode": "one-off per protocol; exit checked before next session",
+        "server_rule_evaluation_performed": false,
+        "source_session": "2026-11-30-supplement",
+        "source_directory": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/JITTER_HIGH-01"
+      },
+      "local_reference_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "udp_jitter_over_20ms": true,
+        "tcp_receiver_target_ratio": 0.06927939292261703,
+        "udp_receiver_target_ratio": 0.9848959200940768
+      },
+      "execution": {
+        "tcp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T15:45:12.266327+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:45:19.072354+00:00",
+          "elapsed_seconds": 6.806056954024825,
+          "json_error": null
+        },
+        "udp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T15:45:19.226476+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:45:25.825700+00:00",
+          "elapsed_seconds": 6.599252982006874,
+          "json_error": null
+        }
+      }
+    },
+    {
+      "record_id": "JITTER_HIGH-02",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 0.3434127579482337,
+        "tcp_receiver_mbps": 0.3434127579482337,
+        "tcp_sender_mbps": 0.6988043381374732,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.106797,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 1.9637168530096005,
+        "udp_receiver_mbps": 1.9637168530096005,
+        "udp_sender_mbps": 2.0014235179019373,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.081887,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 35.633955695726875,
+        "udp_loss_pct": 0.3857280617164899,
+        "udp_lost_packets": 4,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1035,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "session": "2026-11-30-supplement",
+        "scope": "isolated_veth",
+        "condition": "JITTER_HIGH",
+        "timestamp": "2026-11-29T15:45:26.027158+00:00",
+        "finished_at": "2026-11-29T15:45:40.069680+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/JITTER_HIGH-02",
+        "requested_impairment": {
+          "delay_ms": 100,
+          "jitter_ms": 50
+        },
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "delay",
+            "100ms",
+            "50ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.1,
+                  "jitter": 0.05,
+                  "correlation": 0
+                },
+                "seed": 16242924265204718582,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.1,
+                  "jitter": 0.05,
+                  "correlation": 0
+                },
+                "seed": 16242924265204718582,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        },
+        "duration_seconds_requested": 6,
+        "listener_mode": "one-off per protocol; exit checked before next session",
+        "server_rule_evaluation_performed": false,
+        "source_session": "2026-11-30-supplement",
+        "source_directory": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/JITTER_HIGH-02"
+      },
+      "local_reference_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "udp_jitter_over_20ms": true,
+        "tcp_receiver_target_ratio": 0.06868255158964674,
+        "udp_receiver_target_ratio": 0.9818584265048003
+      },
+      "execution": {
+        "tcp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T15:45:26.216056+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:45:33.062217+00:00",
+          "elapsed_seconds": 6.846191646007355,
+          "json_error": null
+        },
+        "udp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T15:45:33.161385+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:45:39.904676+00:00",
+          "elapsed_seconds": 6.743328173994087,
+          "json_error": null
+        }
+      }
+    },
+    {
+      "record_id": "JITTER_HIGH-03",
+      "target_profile": {
+        "iperf_host": "198.18.0.2",
+        "iperf_port": 5201
+      },
+      "throughput": {
+        "iperf_contract_version": "iperf-summary-v1",
+        "test_direction": "agent_to_target",
+        "test_status": "ok",
+        "iperf_version": "iperf 3.20",
+        "tcp_mbps": 0.34366295875147135,
+        "tcp_receiver_mbps": 0.34366295875147135,
+        "tcp_sender_mbps": 0.3494018197900376,
+        "tcp_target_mbps": 5.0,
+        "tcp_requested_duration_seconds": 6,
+        "tcp_duration_seconds": 6.102351,
+        "tcp_streams": 1,
+        "tcp_test_status": "ok",
+        "tcp_retransmits": 0,
+        "udp_mbps": 1.9677681266743836,
+        "udp_receiver_mbps": 1.9677681266743836,
+        "udp_sender_mbps": 2.0014088458726618,
+        "udp_target_mbps": 2.0,
+        "udp_requested_duration_seconds": 6,
+        "udp_duration_seconds": 6.092913,
+        "udp_streams": 1,
+        "udp_test_status": "ok",
+        "udp_jitter_ms": 30.470721024818136,
+        "udp_loss_pct": 0.19286403085824494,
+        "udp_lost_packets": 2,
+        "udp_total_packets": 1037,
+        "udp_receiver_packets": 1037,
+        "udp_datagram_bytes": 1448
+      },
+      "metadata": {
+        "session": "2026-11-30-supplement",
+        "scope": "isolated_veth",
+        "condition": "JITTER_HIGH",
+        "timestamp": "2026-11-29T15:45:40.119417+00:00",
+        "finished_at": "2026-11-29T15:45:54.275286+00:00",
+        "physical_ethernet_measurement": false,
+        "raw_directory": "isolated/JITTER_HIGH-03",
+        "requested_impairment": {
+          "delay_ms": 100,
+          "jitter_ms": 50
+        },
+        "actual_shaping_commands": [
+          [
+            "tc",
+            "qdisc",
+            "add",
+            "dev",
+            "nd-client",
+            "root",
+            "handle",
+            "10:",
+            "netem",
+            "limit",
+            "1000",
+            "delay",
+            "100ms",
+            "50ms"
+          ]
+        ],
+        "actual_qdisc_applied": {
+          "qdiscs": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.1,
+                  "jitter": 0.05,
+                  "correlation": 0
+                },
+                "seed": 1195147313631796392,
+                "ecn": false,
+                "gap": 0
+              }
+            }
+          ],
+          "statistics": [
+            {
+              "kind": "netem",
+              "handle": "10:",
+              "root": true,
+              "refcnt": 9,
+              "options": {
+                "limit": 1000,
+                "delay": {
+                  "delay": 0.1,
+                  "jitter": 0.05,
+                  "correlation": 0
+                },
+                "seed": 1195147313631796392,
+                "ecn": false,
+                "gap": 0
+              },
+              "bytes": 0,
+              "packets": 0,
+              "drops": 0,
+              "overlimits": 0,
+              "requeues": 0,
+              "backlog": 0,
+              "qlen": 0
+            }
+          ],
+          "classes": [],
+          "filters": [],
+          "ingress_filters": [],
+          "egress_filters": []
+        },
+        "duration_seconds_requested": 6,
+        "listener_mode": "one-off per protocol; exit checked before next session",
+        "server_rule_evaluation_performed": false,
+        "source_session": "2026-11-30-supplement",
+        "source_directory": "data/experiments/final_tcp_udp_supplement_2026-11-30/isolated/JITTER_HIGH-03"
+      },
+      "local_reference_comparisons": {
+        "tcp_duration_eligible": true,
+        "udp_duration_and_packets_eligible": true,
+        "udp_jitter_over_20ms": true,
+        "tcp_receiver_target_ratio": 0.06873259175029427,
+        "udp_receiver_target_ratio": 0.9838840633371918
+      },
+      "execution": {
+        "tcp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "5M"
+          ],
+          "started_at": "2026-11-29T15:45:40.312118+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:45:47.118387+00:00",
+          "elapsed_seconds": 6.806274977978319,
+          "json_error": null
+        },
+        "udp": {
+          "command": [
+            "iperf3",
+            "-4",
+            "-c",
+            "198.18.0.2",
+            "-p",
+            "5201",
+            "-P",
+            "1",
+            "-J",
+            "--connect-timeout",
+            "2000",
+            "-t",
+            "6",
+            "-b",
+            "2M",
+            "-u"
+          ],
+          "started_at": "2026-11-29T15:45:47.340177+00:00",
+          "timeout_seconds": 18,
+          "exit_code": 0,
+          "finished_at": "2026-11-29T15:45:54.068144+00:00",
+          "elapsed_seconds": 6.727994281041902,
+          "json_error": null
+        }
+      }
+    }
+  ]
+}

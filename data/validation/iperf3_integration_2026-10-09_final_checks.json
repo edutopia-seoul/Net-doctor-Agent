@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-10-08T16:15:02.727752+00:00",
+  "file_integrity": {
+    "/etc/chrony/chrony.conf": true,
+    "/etc/chrony/conf.d/ubuntu-nts.conf": true,
+    "/etc/chrony/sources.d/ubuntu-ntp-pools.sources": true,
+    "data/experiments/final_four_conditions_2026-09-28.json": true,
+    "data/validation/health_score_v11_2026-10-08_result.json": true
+  },
+  "old_ids_21_to_41_unchanged": true,
+  "timer_enabled": "disabled",
+  "timer_active": "inactive",
+  "qdisc": "qdisc noqueue 0: root refcnt 2",
+  "ntp_synchronized_after_restore": "no",
+  "chrony_tracking_after_restore": "Reference ID    : 00000000 ()\nStratum         : 0\nRef time (UTC)  : Thu Jan 01 00:00:00 1970\nSystem time     : 0.000000000 seconds slow of NTP time\nLast offset     : +0.000000000 seconds\nRMS offset      : 0.000000000 seconds\nFrequency       : 18.661 ppm slow\nResidual freq   : +0.000 ppm\nSkew            : 0.000 ppm\nRoot delay      : 1.000000000 seconds\nRoot dispersion : 1.000000000 seconds\nUpdate interval : 0.0 seconds\nLeap status     : Not synchronised\n",
+  "temporary_source_removed": true,
+  "iperf3_processes": "",
+  "pending_count": 0,
+  "production_host": null,
+  "production_enabled": false,
+  "unexpected_private_fields": [],
+  "api_key_exposed_in_changed_files": false,
+  "credential_file_mode_preserved": "0600",
+  "existing_test_count": 13,
+  "new_test_count": 37,
+  "total_test_count": 50
+}

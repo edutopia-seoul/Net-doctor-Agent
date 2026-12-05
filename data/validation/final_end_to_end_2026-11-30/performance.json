@@ -1,0 +1,193 @@
+{
+  "measurement_id": 53,
+  "policy_version": "iperf-lab-v1",
+  "policy_hash": "6226a99a068e35162bfbb94e5c52764083f02771d226a14ccac4fa389a03cd1f",
+  "policy_snapshot": {
+    "policy_version": "iperf-lab-v1",
+    "mode": "LAB",
+    "min_duration_seconds": 5.0,
+    "min_udp_packets": 500,
+    "min_udp_lost_packets": 3,
+    "supported_streams": 1,
+    "direction": "agent_to_target",
+    "receiver_target_min_ratio": 0.9,
+    "udp_loss_warning_pct": 3.0,
+    "udp_jitter_warning_ms": 20.0,
+    "tcp_retransmits_warning_count": null
+  },
+  "mode": "LAB",
+  "computed_on_read": true,
+  "status": "NO_VIOLATION",
+  "quality": "complete",
+  "tcp": {
+    "execution_status": "ok",
+    "quality": "complete",
+    "observed": {
+      "sender_mbps": 5.066503651920197,
+      "receiver_mbps": 5.065981177936637,
+      "retransmits": 0,
+      "duration_seconds": 6.00253
+    },
+    "configured": {
+      "target_mbps": 5.0,
+      "requested_duration_seconds": 6.0,
+      "streams": 1,
+      "target": "192.168.0.3",
+      "port": 5201,
+      "direction": "agent_to_target",
+      "iperf_version": "iperf 3.20"
+    },
+    "derived": {
+      "receiver_target_ratio": 1.0131962355873274
+    },
+    "rules": [
+      {
+        "code": "IPERF_TCP_THROUGHPUT_BELOW_TARGET",
+        "state": "NO_VIOLATION",
+        "unit": "ratio",
+        "value": 1.0131962355873274,
+        "threshold": {
+          "operator": "<",
+          "value": 0.9
+        },
+        "evidence": {
+          "sender_mbps": 5.066503651920197,
+          "receiver_mbps": 5.065981177936637,
+          "retransmits": 0,
+          "duration_seconds": 6.00253
+        },
+        "missing_fields": [],
+        "reason": "이 시험에서 LAB 기준 위반은 관측되지 않았습니다.",
+        "recommendation": "같은 목표 전송률·방향·시간·stream 조건으로 반복 측정하세요.",
+        "cause_group": "TCP_DELIVERY"
+      },
+      {
+        "code": "IPERF_TCP_RETRANSMITS_ELEVATED",
+        "state": "POLICY_DISABLED",
+        "unit": "count",
+        "value": 0.0,
+        "threshold": {
+          "operator": "disabled",
+          "value": null
+        },
+        "evidence": {
+          "sender_mbps": 5.066503651920197,
+          "receiver_mbps": 5.065981177936637,
+          "retransmits": 0,
+          "duration_seconds": 6.00253
+        },
+        "missing_fields": [],
+        "reason": "재전송 횟수는 표시하되 정상 baseline 부족으로 높음 판정은 비활성입니다.",
+        "recommendation": "재전송 횟수와 TShark 재전송률을 구분하고 동일 조건의 반복 baseline을 확보하세요.",
+        "cause_group": "TCP_RELIABILITY"
+      }
+    ]
+  },
+  "udp": {
+    "execution_status": "ok",
+    "quality": "complete",
+    "observed": {
+      "sender_mbps": 2.0014085124199505,
+      "receiver_mbps": 2.001272139576835,
+      "jitter_ms": 0.056575318537256065,
+      "loss_pct": 0.0,
+      "lost_packets": 0,
+      "total_packets": 1037,
+      "receiver_packets": 1037,
+      "duration_seconds": 6.002486
+    },
+    "configured": {
+      "target_mbps": 2.0,
+      "requested_duration_seconds": 6.0,
+      "streams": 1,
+      "target": "192.168.0.3",
+      "port": 5201,
+      "direction": "agent_to_target",
+      "iperf_version": "iperf 3.20",
+      "datagram_bytes": 1448
+    },
+    "derived": {
+      "receiver_target_ratio": 1.0006360697884176
+    },
+    "rules": [
+      {
+        "code": "IPERF_UDP_THROUGHPUT_BELOW_TARGET",
+        "state": "NO_VIOLATION",
+        "unit": "ratio",
+        "value": 1.0006360697884176,
+        "threshold": {
+          "operator": "<",
+          "value": 0.9
+        },
+        "evidence": {
+          "sender_mbps": 2.0014085124199505,
+          "receiver_mbps": 2.001272139576835,
+          "jitter_ms": 0.056575318537256065,
+          "loss_pct": 0.0,
+          "lost_packets": 0,
+          "total_packets": 1037,
+          "receiver_packets": 1037,
+          "duration_seconds": 6.002486
+        },
+        "missing_fields": [],
+        "reason": "이 시험에서 LAB 기준 위반은 관측되지 않았습니다.",
+        "recommendation": "같은 목표 전송률·방향·시간·stream 조건으로 반복 측정하세요.",
+        "cause_group": "UDP_DELIVERY"
+      },
+      {
+        "code": "IPERF_UDP_PACKET_LOSS_HIGH",
+        "state": "NO_VIOLATION",
+        "unit": "%",
+        "value": 0.0,
+        "threshold": {
+          "operator": ">",
+          "value": 3.0
+        },
+        "evidence": {
+          "sender_mbps": 2.0014085124199505,
+          "receiver_mbps": 2.001272139576835,
+          "jitter_ms": 0.056575318537256065,
+          "loss_pct": 0.0,
+          "lost_packets": 0,
+          "total_packets": 1037,
+          "receiver_packets": 1037,
+          "duration_seconds": 6.002486
+        },
+        "missing_fields": [],
+        "reason": "이 시험에서 LAB 기준 위반은 관측되지 않았습니다.",
+        "recommendation": "송수신 호스트와 경로 상태를 함께 점검하고 충분한 시간으로 반복하세요.",
+        "cause_group": "UDP_DELIVERY"
+      },
+      {
+        "code": "IPERF_UDP_JITTER_HIGH",
+        "state": "NO_VIOLATION",
+        "unit": "ms",
+        "value": 0.056575318537256065,
+        "threshold": {
+          "operator": ">",
+          "value": 20.0
+        },
+        "evidence": {
+          "sender_mbps": 2.0014085124199505,
+          "receiver_mbps": 2.001272139576835,
+          "jitter_ms": 0.056575318537256065,
+          "loss_pct": 0.0,
+          "lost_packets": 0,
+          "total_packets": 1037,
+          "receiver_packets": 1037,
+          "duration_seconds": 6.002486
+        },
+        "missing_fields": [],
+        "reason": "이 시험에서 LAB 기준 위반은 관측되지 않았습니다.",
+        "recommendation": "같은 datagram 크기와 목표 전송률로 지연 변동을 재측정하세요.",
+        "cause_group": "UDP_DELAY_VARIATION"
+      }
+    ]
+  },
+  "findings": [],
+  "limitations": [
+    "LAB/Preview 기준이며 운영 장애 경보나 Health Score에 반영하지 않습니다.",
+    "제한된 송신 목표의 끝단 간 시험으로 최대 링크 대역폭이나 장애 장비를 확정하지 않습니다.",
+    "기존 측정은 현재 정책으로 읽기 전용 평가하며 당시 저장 진단이 아닙니다."
+  ]
+}

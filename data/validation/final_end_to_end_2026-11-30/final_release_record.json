@@ -1,0 +1,72 @@
+{
+  "branch": "feature/tcp-udp-detail-contract",
+  "final_head": "931efa0a3d7779ee39e775cacbd9a04e87a7f100",
+  "runtime_head": "5a01e001e9c6a374f97f700b6d22a8eb96f4cff5",
+  "final_head_tests_passed": 193,
+  "final_head_reproduction": "head_final_reproduction.json",
+  "working_tree_changes_preserved": [
+    "M REPORT_AGENT.md",
+    "?? AGENT_RELOCATION_RECOVERY.md",
+    "?? FINAL_TCP_UDP_SUPPLEMENT_AGENT.md",
+    "?? FINAL_TCP_UDP_VALIDATION_AGENT.md",
+    "?? LINK_LAYER_MEASUREMENT_AGENT.md",
+    "?? NETWORK_LAYER_METRIC_INVENTORY.md",
+    "?? PROJECT_RELOCATION_AUDIT_AGENT.md",
+    "?? TCP_UDP_FAULT_EXPERIMENT.md",
+    "?? TIME_SYNC_RECOVERY_C.md",
+    "?? data/experiments/final_tcp_udp_supplement_2026-11-30/",
+    "?? data/experiments/final_tcp_udp_validation_2026-11-29/",
+    "?? data/experiments/tcp_udp_fault_comparison_2026-10-13/",
+    "?? data/validation/final_end_to_end_2026-11-30/",
+    "?? data/validation/link_layer_2026-11-30/",
+    "?? data/validation/link_layer_integration_2026-11-30/",
+    "?? data/validation/measurement_quality_2026-11-30/",
+    "?? data/validation/relocation_recovery_2026-11-29/",
+    "?? data/validation/safe_network_2026-11-29/",
+    "?? data/validation/tcp_udp_schema_2026-10-14_baseline.json",
+    "?? data/validation/tcp_udp_schema_2026-10-14_final_checks.json",
+    "?? data/validation/tcp_udp_schema_2026-10-14_measurement.json",
+    "?? data/validation/tcp_udp_schema_2026-10-14_server_checks.json",
+    "?? netdoctor-migration-20261126/"
+  ],
+  "report_updated_without_bulk_committing_prior_history": true,
+  "report_current_sha256": "de29dda45f947d9704eb570ed9b9ccc938e7e2e7603ebb13e2f78fde5afe4ba1",
+  "previous_manifests": [
+    {
+      "path": "data/experiments/final_tcp_udp_validation_2026-11-29/SHA256SUMS",
+      "sha256": "d30f8508f4e8c1d63345baf3e2d6bbf510b7525ba06466214b549a251bfcdd88",
+      "entries": 254,
+      "verified": true
+    },
+    {
+      "path": "data/experiments/final_tcp_udp_supplement_2026-11-30/SHA256SUMS",
+      "sha256": "2f31c8f38c8eaa7e3839dd5851a6d3d75d903270c51fca0c0be51f92623e5c4a",
+      "entries": 526,
+      "verified": true
+    },
+    {
+      "path": "data/validation/measurement_quality_2026-11-30/SHA256SUMS",
+      "sha256": "e7feef5f4a554dc4512561f78a37df3e4cf23f3e2fbf56ab313ebd1da9f0968d",
+      "entries": 42,
+      "verified": true
+    },
+    {
+      "path": "data/validation/link_layer_2026-11-30/SHA256SUMS",
+      "sha256": "69247f5a8ff0f9213a9e7739d86b73ec43876d687989fd7e483701e720bd6d9d",
+      "entries": 21,
+      "verified": true
+    },
+    {
+      "path": "data/validation/link_layer_integration_2026-11-30/SHA256SUMS",
+      "sha256": "d7644c696000d21a6c2ddde0b48ce3fa71765f6de06fd13610353605d7005ea3",
+      "entries": 40,
+      "verified": true
+    }
+  ],
+  "new_measurement_ids": [
+    53
+  ],
+  "new_measurement_count": 1,
+  "remote_push_performed": false,
+  "release_tag_created": false
+}

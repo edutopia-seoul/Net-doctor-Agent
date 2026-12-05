@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-10-13T11:57:10.553815+00:00",
+  "main_set_count": 12,
+  "recovery_set_count": 1,
+  "raw_file_count": 26,
+  "raw_fields_and_csv_equal": true,
+  "statistics_recomputed_from_raw_matching": true,
+  "all_protocols_sequential_nonoverlapping": true,
+  "all_requested_rate_duration_stream_direction_verified": true,
+  "valid_samples_per_condition_per_metric": 3,
+  "sample_sd_ddof": 1,
+  "numeric_null_metrics": [],
+  "protocol_failures": 0,
+  "retries": 0,
+  "measurement_uploads": 0,
+  "local_existing_files_unchanged": true,
+  "server_rows_21_to_42_unchanged": true,
+  "data_files_private": true,
+  "actual_api_key_exposed_in_dataset_or_report": false,
+  "api_environment_file_mode_preserved": "0600",
+  "existing_agent_unit_tests_passed": 50,
+  "final_explicit_safe_reset": "No netem root qdisc to remove; qdisc remains noqueue"
+}

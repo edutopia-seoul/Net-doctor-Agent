@@ -1,0 +1,17 @@
+-----------------------------------------------------------
+Server listening on 5201 (test #1)
+-----------------------------------------------------------
+Accepted connection from 198.18.0.1, port 57682
+[  5] local 198.18.0.2 port 5201 connected to 198.18.0.1 port 44606
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-1.00   sec   219 KBytes  1.79 Mbits/sec  45.309 ms  3/158 (1.9%)  
+[  5]   1.00-2.00   sec   245 KBytes  2.00 Mbits/sec  34.969 ms  6/179 (3.4%)  
+[  5]   2.00-3.00   sec   245 KBytes  2.00 Mbits/sec  44.739 ms  -3/170 (-1.8%)  
+[  5]   3.00-4.00   sec   243 KBytes  1.99 Mbits/sec  35.369 ms  -4/168 (-2.4%)  
+[  5]   4.00-5.00   sec   246 KBytes  2.02 Mbits/sec  27.411 ms  2/176 (1.1%)  
+[  5]   5.00-6.00   sec   245 KBytes  2.00 Mbits/sec  29.505 ms  -3/170 (-1.8%)  
+[  5]   6.00-6.06   sec  15.6 KBytes  2.05 Mbits/sec  28.805 ms  3/14 (21%)  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[SUM]  0.0- 6.1 sec  728 datagrams received out-of-order
+[  5]   0.00-6.06   sec  1.42 MBytes  1.97 Mbits/sec  28.805 ms  4/1035 (0.39%)  receiver

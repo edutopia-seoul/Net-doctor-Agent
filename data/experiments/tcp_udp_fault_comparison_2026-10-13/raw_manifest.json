@@ -1,0 +1,136 @@
+{
+  "created_at": "2026-10-13T11:57:10.549506+00:00",
+  "raw_file_count": 26,
+  "files": [
+    {
+      "path": "raw/NORMAL-01_tcp.json",
+      "bytes": 4091,
+      "sha256": "70ffcc2212dfe8f3fa821a38dbf2a62f44cc2f80932593d616c51b2d3f1426a1"
+    },
+    {
+      "path": "raw/NORMAL-01_udp.json",
+      "bytes": 3786,
+      "sha256": "166253893e228df0fb17149607afa05fbe2aa843e3c837161e2100a4934afb96"
+    },
+    {
+      "path": "raw/NORMAL-02_tcp.json",
+      "bytes": 4087,
+      "sha256": "706120b1cccdbf5e5c204e6e8ef5bda88a6a3044c862854b3b8a304c67753f61"
+    },
+    {
+      "path": "raw/NORMAL-02_udp.json",
+      "bytes": 3790,
+      "sha256": "810bde681818580eff5e4a3f274e1a8f4d8da345b51cd421d983e3f5db3a734b"
+    },
+    {
+      "path": "raw/NORMAL-03_tcp.json",
+      "bytes": 4017,
+      "sha256": "a254d1495a10939afff3054a077923513ef92b1d30d17e1710cc623c28225fd1"
+    },
+    {
+      "path": "raw/NORMAL-03_udp.json",
+      "bytes": 3742,
+      "sha256": "1dcbd3f398f18fb83b5e5a56f9efd4171a5e473f109160c46db49f14c42ed04b"
+    },
+    {
+      "path": "raw/DELAY-01_tcp.json",
+      "bytes": 4112,
+      "sha256": "0a66bc54413cd5ceb2c1b03379b5114fb0a1056dd2769cfd6d11405f9f54a8c6"
+    },
+    {
+      "path": "raw/DELAY-01_udp.json",
+      "bytes": 3786,
+      "sha256": "f2501be2ea082b1114b3fe006d9781defdfdbe836d546e0ec6a4db8b295e2130"
+    },
+    {
+      "path": "raw/DELAY-02_tcp.json",
+      "bytes": 4086,
+      "sha256": "78f8743820bf4104d315a0e1386033cd98ffb146f705dc608f4d78632abb2e79"
+    },
+    {
+      "path": "raw/DELAY-02_udp.json",
+      "bytes": 3784,
+      "sha256": "024b1a03627cfae9a2e4070bac7ed7fe1b6a33512eb57e9507c504c5ae89d007"
+    },
+    {
+      "path": "raw/DELAY-03_tcp.json",
+      "bytes": 4112,
+      "sha256": "39b6f4b4333276fcc713ee7fccaa72b74209e3c26d87b76d9d7e7c5c57967b2c"
+    },
+    {
+      "path": "raw/DELAY-03_udp.json",
+      "bytes": 3790,
+      "sha256": "a70b142d433176cdd40209f85c53404804d5eb1978388ad2365e300d7bbedfac"
+    },
+    {
+      "path": "raw/JITTER-01_tcp.json",
+      "bytes": 4109,
+      "sha256": "0b5ca5dc7f9de69ecdbff0423d65e83d310dbbc78b3c417eb84c89af69a22809"
+    },
+    {
+      "path": "raw/JITTER-01_udp.json",
+      "bytes": 3798,
+      "sha256": "7fcc8b70353ff4aee951183e25c1bd4049cf129b02fc9a60a29cc3ff96d9e20a"
+    },
+    {
+      "path": "raw/JITTER-02_tcp.json",
+      "bytes": 4120,
+      "sha256": "706e3d7e5014cd738d0e2de76dd1889eebcc7be972e86ddcccdbece72b8ee54f"
+    },
+    {
+      "path": "raw/JITTER-02_udp.json",
+      "bytes": 3845,
+      "sha256": "e8831f6819097e2ab7167ee192325de956ce104f32a73a1407a431a32b50d86b"
+    },
+    {
+      "path": "raw/JITTER-03_tcp.json",
+      "bytes": 4103,
+      "sha256": "96d48d047703f3acc36f13b7f8c88ec6166c4f13f331cd565031159f3f8a66c5"
+    },
+    {
+      "path": "raw/JITTER-03_udp.json",
+      "bytes": 3795,
+      "sha256": "19e9d26fb5345b2084001ab47bf53e2d94d48c518e1fab0ae91faa74d6d2b84d"
+    },
+    {
+      "path": "raw/LOSS-01_tcp.json",
+      "bytes": 4107,
+      "sha256": "c7deb4824a48704bfcea5053b74aac5db3e5ad5f973eb2bc1f1b04b8e98b358a"
+    },
+    {
+      "path": "raw/LOSS-01_udp.json",
+      "bytes": 3849,
+      "sha256": "ab2ecd18603be8438ae117fe936c12018eb1f9d51ea03509f3a18602fed4c599"
+    },
+    {
+      "path": "raw/LOSS-02_tcp.json",
+      "bytes": 4096,
+      "sha256": "909e2521888859575ec5ee4d7042f469d94ad7fe1d7beda1bf2729e557661bb5"
+    },
+    {
+      "path": "raw/LOSS-02_udp.json",
+      "bytes": 3842,
+      "sha256": "a5a69d53526eb73cf74a4a5d79a9356dc90914d7ce0ad4c18cbcf0601df83df9"
+    },
+    {
+      "path": "raw/LOSS-03_tcp.json",
+      "bytes": 4102,
+      "sha256": "e94e481511dbaaa84bd71768a1dd7fde2ea6e31371a432a941e98a03e3de6b51"
+    },
+    {
+      "path": "raw/LOSS-03_udp.json",
+      "bytes": 3825,
+      "sha256": "ce362f1e19d608210d109ece4e4768fddf0a6327db0dc72961f068913f23e582"
+    },
+    {
+      "path": "raw/RECOVERY-01_tcp.json",
+      "bytes": 4104,
+      "sha256": "967fa938b272b9ad903a91f06e39d33ec330c66c252ba7574cb8311165a1b991"
+    },
+    {
+      "path": "raw/RECOVERY-01_udp.json",
+      "bytes": 3789,
+      "sha256": "7693b27e31eea94888e47631a67a81bfbc3a350f6ec0a5d9d92fbc528d092cc2"
+    }
+  ]
+}

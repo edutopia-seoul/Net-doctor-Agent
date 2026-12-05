@@ -1,0 +1,19 @@
+{
+  "protocol_error_count": 0,
+  "retry_count": 0,
+  "measurement_upload_count": 0,
+  "management_access": {
+    "method": "SSH BatchMode with StrictHostKeyChecking=yes",
+    "result": "Host key verification failed: no known ED25519 host key",
+    "trust_or_server_settings_modified": false,
+    "service_limits_source": "user-provided: aggregate 10 Mbps / 1 second, duration maximum 10 seconds",
+    "independent_admin_verification": false,
+    "operational_evidence": "TCP 5201 connected and all 26 bounded client tests succeeded"
+  },
+  "directory_creation": {
+    "first_attempt": "permission denied because existing data/experiments parent is root-owned",
+    "resolution": "created only the requested dated child directory with install -d, owner ikeawolf, mode 0700",
+    "existing_parent_ownership_modified": false
+  },
+  "empty_errors_and_events_file": "No protocol errors or retries occurred; empty list explicitly retained after successful execution."
+}
