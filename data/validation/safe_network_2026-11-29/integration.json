@@ -1,0 +1,116 @@
+{
+  "finished_at": "2026-11-29T12:28:04.419772+00:00",
+  "runs": [
+    {
+      "label": "verify-normal",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ikeawolf/NetDoctor-Agent/scripts/network_lab.py",
+        "NORMAL",
+        "--output",
+        "/home/ikeawolf/NetDoctor-Agent/data/validation/safe_network_2026-11-29/verify-normal",
+        "--verify-only"
+      ],
+      "exit": 0,
+      "stdout": "{\"condition\": \"NORMAL\", \"started_at\": \"2026-11-29T12:27:36.414118+00:00\", \"scope\": \"isolated_veth\", \"physical_ethernet_measurement\": false, \"success\": true, \"cleanup_verified\": true, \"finished_at\": \"2026-11-29T12:27:38.585304+00:00\"}\n",
+      "stderr": ""
+    },
+    {
+      "label": "verify-delay",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ikeawolf/NetDoctor-Agent/scripts/network_lab.py",
+        "DELAY",
+        "--output",
+        "/home/ikeawolf/NetDoctor-Agent/data/validation/safe_network_2026-11-29/verify-delay",
+        "--verify-only"
+      ],
+      "exit": 0,
+      "stdout": "{\"condition\": \"DELAY\", \"started_at\": \"2026-11-29T12:27:38.717737+00:00\", \"scope\": \"isolated_veth\", \"physical_ethernet_measurement\": false, \"success\": true, \"cleanup_verified\": true, \"finished_at\": \"2026-11-29T12:27:40.923593+00:00\"}\n",
+      "stderr": ""
+    },
+    {
+      "label": "verify-jitter",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ikeawolf/NetDoctor-Agent/scripts/network_lab.py",
+        "JITTER",
+        "--output",
+        "/home/ikeawolf/NetDoctor-Agent/data/validation/safe_network_2026-11-29/verify-jitter",
+        "--verify-only"
+      ],
+      "exit": 0,
+      "stdout": "{\"condition\": \"JITTER\", \"started_at\": \"2026-11-29T12:27:41.055286+00:00\", \"scope\": \"isolated_veth\", \"physical_ethernet_measurement\": false, \"success\": true, \"cleanup_verified\": true, \"finished_at\": \"2026-11-29T12:27:43.232460+00:00\"}\n",
+      "stderr": ""
+    },
+    {
+      "label": "verify-loss",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ikeawolf/NetDoctor-Agent/scripts/network_lab.py",
+        "LOSS",
+        "--output",
+        "/home/ikeawolf/NetDoctor-Agent/data/validation/safe_network_2026-11-29/verify-loss",
+        "--verify-only"
+      ],
+      "exit": 0,
+      "stdout": "{\"condition\": \"LOSS\", \"started_at\": \"2026-11-29T12:27:43.364517+00:00\", \"scope\": \"isolated_veth\", \"physical_ethernet_measurement\": false, \"success\": true, \"cleanup_verified\": true, \"finished_at\": \"2026-11-29T12:27:46.498595+00:00\"}\n",
+      "stderr": ""
+    },
+    {
+      "label": "verify-bandwidth_limit",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ikeawolf/NetDoctor-Agent/scripts/network_lab.py",
+        "BANDWIDTH_LIMIT",
+        "--output",
+        "/home/ikeawolf/NetDoctor-Agent/data/validation/safe_network_2026-11-29/verify-bandwidth_limit",
+        "--verify-only"
+      ],
+      "exit": 0,
+      "stdout": "{\"condition\": \"BANDWIDTH_LIMIT\", \"started_at\": \"2026-11-29T12:27:46.629212+00:00\", \"scope\": \"isolated_veth\", \"physical_ethernet_measurement\": false, \"success\": true, \"cleanup_verified\": true, \"finished_at\": \"2026-11-29T12:27:48.766110+00:00\"}\n",
+      "stderr": ""
+    },
+    {
+      "label": "collector-normal",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ikeawolf/NetDoctor-Agent/scripts/network_lab.py",
+        "NORMAL",
+        "--output",
+        "/home/ikeawolf/NetDoctor-Agent/data/validation/safe_network_2026-11-29/collector-normal"
+      ],
+      "exit": 0,
+      "stdout": "{\"condition\": \"NORMAL\", \"started_at\": \"2026-11-29T12:27:48.897319+00:00\", \"scope\": \"isolated_veth\", \"physical_ethernet_measurement\": false, \"success\": true, \"cleanup_verified\": true, \"finished_at\": \"2026-11-29T12:27:55.073792+00:00\"}\n",
+      "stderr": ""
+    },
+    {
+      "label": "collector-bandwidth-delay",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/ikeawolf/NetDoctor-Agent/scripts/network_lab.py",
+        "BANDWIDTH_LIMIT",
+        "--output",
+        "/home/ikeawolf/NetDoctor-Agent/data/validation/safe_network_2026-11-29/collector-bandwidth-delay",
+        "--bandwidth-delay-ms",
+        "20"
+      ],
+      "exit": 0,
+      "stdout": "{\"condition\": \"BANDWIDTH_LIMIT\", \"started_at\": \"2026-11-29T12:27:55.224958+00:00\", \"scope\": \"isolated_veth\", \"physical_ethernet_measurement\": false, \"success\": true, \"cleanup_verified\": true, \"finished_at\": \"2026-11-29T12:28:04.398658+00:00\"}\n",
+      "stderr": ""
+    }
+  ],
+  "host_unchanged": {
+    "links": true,
+    "routes": true,
+    "qdisc": true,
+    "namespaces": true
+  }
+}

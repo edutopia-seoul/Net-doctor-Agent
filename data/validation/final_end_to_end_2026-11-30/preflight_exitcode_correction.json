@@ -1,0 +1,7 @@
+{
+  "recorded_at": "2026-11-30T00:28:16.390109+00:00",
+  "reason": "systemctl is-enabled returns1 for the expected disabled state; inspect stdout instead",
+  "collectors_executed_before_correction": 0,
+  "measurement_posts_before_correction": 0,
+  "run_claim_existed": false
+}

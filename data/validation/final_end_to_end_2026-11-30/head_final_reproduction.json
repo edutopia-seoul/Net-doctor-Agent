@@ -1,0 +1,17 @@
+{
+  "final_head": "931efa0a3d7779ee39e775cacbd9a04e87a7f100",
+  "runtime_head": "5a01e001e9c6a374f97f700b6d22a8eb96f4cff5",
+  "documentation_only_difference": [
+    "AGENT_RELEASE_READINESS.md",
+    "FINAL_END_TO_END_AGENT.md",
+    "README.md"
+  ],
+  "editable_install": true,
+  "operating_environment_reinstalled": false,
+  "external_package_downloads": false,
+  "build_backend_shared_only_for_build": true,
+  "runtime_pythonpath_removed": true,
+  "tests_passed": 193,
+  "test_return_code": 0,
+  "clean_worktree_status": ""
+}

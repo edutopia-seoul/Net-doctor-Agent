@@ -1,0 +1,64 @@
+{
+  "command": [
+    "iperf3",
+    "-4",
+    "-c",
+    "192.168.0.3",
+    "-p",
+    "5201",
+    "-P",
+    "1",
+    "-J",
+    "--connect-timeout",
+    "2000",
+    "-t",
+    "3",
+    "-b",
+    "5M"
+  ],
+  "started_at": "2026-11-29T11:40:02.904195+00:00",
+  "finished_at": "2026-11-29T11:40:05.914935+00:00",
+  "elapsed_seconds": 3.010750338959042,
+  "exit_code": 0,
+  "stderr": "",
+  "stdout_summary": {
+    "start": {
+      "version": "iperf 3.20",
+      "test_start": {
+        "protocol": "TCP",
+        "num_streams": 1,
+        "blksize": 131072,
+        "omit": 0,
+        "duration": 3,
+        "bytes": 0,
+        "blocks": 0,
+        "reverse": 0,
+        "tos": 0,
+        "target_bitrate": 5000000,
+        "bidir": 0,
+        "fqrate": 0,
+        "interval": 1
+      }
+    },
+    "end": {
+      "sum_sent": {
+        "start": 0,
+        "end": 3.001992,
+        "seconds": 3.001992,
+        "bytes": 1966080,
+        "bits_per_second": 5239401.03771096,
+        "retransmits": 0,
+        "sender": true
+      },
+      "sum_received": {
+        "start": 0,
+        "end": 3.002363,
+        "seconds": 3.002363,
+        "bytes": 1966080,
+        "bits_per_second": 5238753.608407778,
+        "sender": true
+      }
+    },
+    "error": null
+  }
+}

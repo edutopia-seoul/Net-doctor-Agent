@@ -1,0 +1,35 @@
+[
+  [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "nd-client",
+    "root",
+    "handle",
+    "1:",
+    "tbf",
+    "rate",
+    "3mbit",
+    "burst",
+    "16kb",
+    "latency",
+    "100ms"
+  ],
+  [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "nd-client",
+    "parent",
+    "1:1",
+    "handle",
+    "10:",
+    "netem",
+    "limit",
+    "100",
+    "delay",
+    "0ms"
+  ]
+]

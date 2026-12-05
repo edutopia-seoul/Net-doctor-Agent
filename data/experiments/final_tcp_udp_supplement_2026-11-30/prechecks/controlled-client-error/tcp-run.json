@@ -1,0 +1,25 @@
+{
+  "command": [
+    "iperf3",
+    "-4",
+    "-c",
+    "198.18.0.2",
+    "-p",
+    "5201",
+    "-P",
+    "1",
+    "-J",
+    "--connect-timeout",
+    "2000",
+    "-t",
+    "1",
+    "-b",
+    "5M"
+  ],
+  "started_at": "2026-11-29T15:42:04.263128+00:00",
+  "timeout_seconds": 13,
+  "exit_code": 1,
+  "finished_at": "2026-11-29T15:42:04.263178+00:00",
+  "elapsed_seconds": 4.971097223460674e-05,
+  "json_error": "controlled precheck client failure; not a historical error"
+}

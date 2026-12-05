@@ -1,0 +1,24 @@
+{
+  "finished_at": "2026-11-29T12:32:54.979294+00:00",
+  "old_data_files": 123,
+  "old_data_unchanged": true,
+  "agent_id_preserved": true,
+  "original_report_preserved": true,
+  "host_links_routes_qdisc_unchanged": true,
+  "pending": 0,
+  "tests": {
+    "existing": 82,
+    "new": 15,
+    "passed": 97,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "existing_files_changed": [
+    "README.md",
+    "REPORT_AGENT.md",
+    "scripts/fault_test.sh"
+  ],
+  "production_netem_injections": 0,
+  "measurement_uploads": 0
+}

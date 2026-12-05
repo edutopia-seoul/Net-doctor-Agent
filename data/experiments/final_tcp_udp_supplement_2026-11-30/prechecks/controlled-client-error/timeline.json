@@ -1,0 +1,20 @@
+[
+  {
+    "event": "listener_ready",
+    "protocol": "tcp",
+    "at": "2026-11-29T15:42:04.263108+00:00",
+    "sockets": "LISTEN 0      4096   198.18.0.2:5201 0.0.0.0:*\n"
+  },
+  {
+    "event": "client_finished",
+    "protocol": "tcp",
+    "started_at": "2026-11-29T15:42:04.263128+00:00",
+    "at": "2026-11-29T15:42:04.263178+00:00"
+  },
+  {
+    "event": "listener_finished",
+    "protocol": "tcp",
+    "at": "2026-11-29T15:42:04.274412+00:00",
+    "exit_code": 0
+  }
+]

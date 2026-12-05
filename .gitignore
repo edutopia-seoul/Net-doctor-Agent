@@ -11,3 +11,6 @@ data/pending/*
 data/upload_state/
 .local-tools/
 *.egg-info/
+
+# Local migration archive and old virtual environment; preserve outside Git.
+/netdoctor-migration-20261126/

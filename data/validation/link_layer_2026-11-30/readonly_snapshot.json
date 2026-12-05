@@ -1,0 +1,27 @@
+{
+  "identity": {
+    "name": "enp1s0",
+    "ifindex": 2,
+    "device_path": "/sys/devices/pci0000:00/0000:00:1c.0/0000:01:00.0/net/enp1s0",
+    "inode": 42144,
+    "boot_id": "8f5f63fc-ab07-42c7-bc72-552527b60de8"
+  },
+  "stable": true,
+  "sampled_at": "2026-11-29T17:05:39.973349+00:00",
+  "monotonic_seconds": 2010.917362753,
+  "kind": "ethernet",
+  "carrier": true,
+  "operstate": "up",
+  "speed_mbps": 100,
+  "duplex": "full",
+  "counters": {
+    "rx_packets": 33144,
+    "tx_packets": 37177,
+    "rx_errors": 0,
+    "tx_errors": 0,
+    "rx_dropped": 0,
+    "tx_dropped": 0
+  },
+  "carrier_changes": 1,
+  "unavailable": []
+}

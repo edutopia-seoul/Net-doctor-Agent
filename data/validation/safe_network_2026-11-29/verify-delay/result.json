@@ -1,0 +1,9 @@
+{
+  "condition": "DELAY",
+  "started_at": "2026-11-29T12:27:38.717737+00:00",
+  "scope": "isolated_veth",
+  "physical_ethernet_measurement": false,
+  "success": true,
+  "cleanup_verified": true,
+  "finished_at": "2026-11-29T12:27:40.923593+00:00"
+}

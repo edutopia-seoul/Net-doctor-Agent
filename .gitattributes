@@ -1,2 +1,6 @@
 # Empty trailing TSV fields are part of the TShark parser fixture.
 fixtures/tshark.tsv whitespace=-blank-at-eol
+
+# Preserve original experiment bytes and SHA-256 manifests across checkouts.
+/data/experiments/** -text
+/data/validation/** -text

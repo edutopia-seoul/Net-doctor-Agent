@@ -1,0 +1,13 @@
+# Explicit final validation profile; load and opt in deliberately.
+iperf_host: 192.168.0.3
+iperf_port: 5201
+iperf_allowed_hosts: "192.168.0.3"
+iperf_enabled: false
+iperf_tcp_duration: 6
+iperf_tcp_bitrate_mbps: 5
+iperf_udp_duration: 6
+iperf_udp_bitrate_mbps: 2
+tcp_probe_enabled: false
+http_connect_timeout_seconds: 5
+http_read_timeout_seconds: 180
+http_deadline_seconds: 210

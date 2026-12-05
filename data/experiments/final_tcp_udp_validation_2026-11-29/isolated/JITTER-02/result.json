@@ -1,0 +1,9 @@
+{
+  "condition": "JITTER",
+  "started_at": "2026-11-29T13:09:38.350806+00:00",
+  "scope": "isolated_veth",
+  "physical_ethernet_measurement": false,
+  "success": true,
+  "cleanup_verified": true,
+  "finished_at": "2026-11-29T13:09:51.234581+00:00"
+}

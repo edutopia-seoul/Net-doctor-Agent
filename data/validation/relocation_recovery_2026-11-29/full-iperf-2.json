@@ -1,0 +1,72 @@
+{
+  "command": [
+    "iperf3",
+    "-4",
+    "-c",
+    "192.168.0.3",
+    "-p",
+    "5201",
+    "-P",
+    "1",
+    "-J",
+    "--connect-timeout",
+    "2000",
+    "-u",
+    "-t",
+    "3",
+    "-b",
+    "2M"
+  ],
+  "started_at": "2026-11-29T11:40:05.916130+00:00",
+  "finished_at": "2026-11-29T11:40:08.929050+00:00",
+  "elapsed_seconds": 3.0129282219568267,
+  "exit_code": 0,
+  "stderr": "",
+  "stdout_summary": {
+    "start": {
+      "version": "iperf 3.20",
+      "test_start": {
+        "protocol": "UDP",
+        "num_streams": 1,
+        "blksize": 1448,
+        "omit": 0,
+        "duration": 3,
+        "bytes": 0,
+        "blocks": 0,
+        "reverse": 0,
+        "tos": 0,
+        "target_bitrate": 2000000,
+        "bidir": 0,
+        "fqrate": 0,
+        "interval": 1
+      }
+    },
+    "end": {
+      "sum_sent": {
+        "start": 0,
+        "end": 3.001544,
+        "seconds": 3.001544,
+        "bytes": 751512,
+        "bits_per_second": 2003001.1220891648,
+        "jitter_ms": 0,
+        "lost_packets": 0,
+        "packets": 519,
+        "lost_percent": 0,
+        "sender": true
+      },
+      "sum_received": {
+        "start": 0,
+        "end": 3.001965,
+        "seconds": 3.001965,
+        "bytes": 751512,
+        "bits_per_second": 2002720.2182570414,
+        "jitter_ms": 0.021665299997132167,
+        "lost_packets": 0,
+        "packets": 519,
+        "lost_percent": 0,
+        "sender": false
+      }
+    },
+    "error": null
+  }
+}

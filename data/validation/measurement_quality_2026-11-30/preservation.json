@@ -1,0 +1,15 @@
+{
+  "checked_original_data_files": 963,
+  "changed": [],
+  "missing": [],
+  "checks": {
+    "links": true,
+    "routes": true,
+    "qdisc": true,
+    "namespaces": true,
+    "timer": true,
+    "time_synchronized": true,
+    "capture_processes_absent": true
+  },
+  "agent_id_unchanged": true
+}

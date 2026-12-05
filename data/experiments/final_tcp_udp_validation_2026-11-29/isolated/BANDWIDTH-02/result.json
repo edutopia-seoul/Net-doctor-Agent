@@ -1,0 +1,9 @@
+{
+  "condition": "BANDWIDTH_LIMIT",
+  "started_at": "2026-11-29T13:10:04.360365+00:00",
+  "scope": "isolated_veth",
+  "physical_ethernet_measurement": false,
+  "success": true,
+  "cleanup_verified": true,
+  "finished_at": "2026-11-29T13:10:17.253950+00:00"
+}

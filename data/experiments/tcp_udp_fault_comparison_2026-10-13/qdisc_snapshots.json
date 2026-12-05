@@ -1,0 +1,1158 @@
+[
+  {
+    "timestamp": "2026-10-13T11:44:31.250297+00:00",
+    "label": "initial",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:44:31.272077+00:00",
+    "label": "NORMAL:after_previous_reset",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:44:31.276214+00:00",
+    "label": "NORMAL:applied",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:44:31.355272+00:00",
+    "label": "NORMAL-01:before",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:44:39.594273+00:00",
+    "label": "NORMAL-01:after",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:44:39.635979+00:00",
+    "label": "NORMAL-02:before",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:44:47.972961+00:00",
+    "label": "NORMAL-02:after",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:44:48.015425+00:00",
+    "label": "NORMAL-03:before",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:44:56.218354+00:00",
+    "label": "NORMAL-03:after",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:44:56.223100+00:00",
+    "label": "NORMAL:before_reset",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:44:56.231096+00:00",
+    "label": "NORMAL:after_reset",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:44:56.239273+00:00",
+    "label": "DELAY:after_previous_reset",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:44:56.288020+00:00",
+    "label": "DELAY:applied",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 delay 100ms seed 14200147219348775601\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "delay": {
+            "delay": 0.1,
+            "jitter": 0,
+            "correlation": 0
+          },
+          "seed": 14200147219348775601,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:44:56.373382+00:00",
+    "label": "DELAY-01:before",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 delay 100ms seed 14200147219348775601\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 718b 5p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "delay": {
+            "delay": 0.1,
+            "jitter": 0,
+            "correlation": 0
+          },
+          "seed": 14200147219348775601,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 718,
+        "qlen": 5
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:05.933024+00:00",
+    "label": "DELAY-01:after",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 delay 100ms seed 14200147219348775601\n Sent 2985489 bytes 3094 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 632b 4p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "delay": {
+            "delay": 0.1,
+            "jitter": 0,
+            "correlation": 0
+          },
+          "seed": 14200147219348775601,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 2985489,
+        "packets": 3094,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 632,
+        "qlen": 4
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:05.977099+00:00",
+    "label": "DELAY-02:before",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 delay 100ms seed 14200147219348775601\n Sent 2985655 bytes 3095 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 782b 5p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "delay": {
+            "delay": 0.1,
+            "jitter": 0,
+            "correlation": 0
+          },
+          "seed": 14200147219348775601,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 2985655,
+        "packets": 3095,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 782,
+        "qlen": 5
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:15.636911+00:00",
+    "label": "DELAY-02:after",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 delay 100ms seed 14200147219348775601\n Sent 5957907 bytes 6030 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 616b 4p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "delay": {
+            "delay": 0.1,
+            "jitter": 0,
+            "correlation": 0
+          },
+          "seed": 14200147219348775601,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 5957907,
+        "packets": 6030,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 616,
+        "qlen": 4
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:15.680975+00:00",
+    "label": "DELAY-03:before",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 delay 100ms seed 14200147219348775601\n Sent 5958223 bytes 6032 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 616b 4p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "delay": {
+            "delay": 0.1,
+            "jitter": 0,
+            "correlation": 0
+          },
+          "seed": 14200147219348775601,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 5958223,
+        "packets": 6032,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 616,
+        "qlen": 4
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:25.228283+00:00",
+    "label": "DELAY-03:after",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 delay 100ms seed 14200147219348775601\n Sent 8933042 bytes 8904 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 616b 4p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "delay": {
+            "delay": 0.1,
+            "jitter": 0,
+            "correlation": 0
+          },
+          "seed": 14200147219348775601,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 8933042,
+        "packets": 8904,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 616,
+        "qlen": 4
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:25.232731+00:00",
+    "label": "DELAY:before_reset",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 delay 100ms seed 14200147219348775601\n Sent 8933042 bytes 8904 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 616b 4p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "delay": {
+            "delay": 0.1,
+            "jitter": 0,
+            "correlation": 0
+          },
+          "seed": 14200147219348775601,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 8933042,
+        "packets": 8904,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 616,
+        "qlen": 4
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:25.276744+00:00",
+    "label": "DELAY:after_reset",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:25.284912+00:00",
+    "label": "JITTER:after_previous_reset",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:25.326104+00:00",
+    "label": "JITTER:applied",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 delay 50ms  20ms seed 11990577162204154554\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "delay": {
+            "delay": 0.05,
+            "jitter": 0.02,
+            "correlation": 0
+          },
+          "seed": 11990577162204154554,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 150,
+        "qlen": 1
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:25.409595+00:00",
+    "label": "JITTER-01:before",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 delay 50ms  20ms seed 11990577162204154554\n Sent 150 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 568b 4p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "delay": {
+            "delay": 0.05,
+            "jitter": 0.02,
+            "correlation": 0
+          },
+          "seed": 11990577162204154554,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 150,
+        "packets": 1,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 568,
+        "qlen": 4
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:34.323226+00:00",
+    "label": "JITTER-01:after",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 delay 50ms  20ms seed 11990577162204154554\n Sent 3007126 bytes 2951 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 150b 1p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "delay": {
+            "delay": 0.05,
+            "jitter": 0.02,
+            "correlation": 0
+          },
+          "seed": 11990577162204154554,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 3007126,
+        "packets": 2951,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 150,
+        "qlen": 1
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:34.367176+00:00",
+    "label": "JITTER-02:before",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 delay 50ms  20ms seed 11990577162204154554\n Sent 3007276 bytes 2952 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 252b 2p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "delay": {
+            "delay": 0.05,
+            "jitter": 0.02,
+            "correlation": 0
+          },
+          "seed": 11990577162204154554,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 3007276,
+        "packets": 2952,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 252,
+        "qlen": 2
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:43.264366+00:00",
+    "label": "JITTER-02:after",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 delay 50ms  20ms seed 11990577162204154554\n Sent 5063593 bytes 5174 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 150b 1p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "delay": {
+            "delay": 0.05,
+            "jitter": 0.02,
+            "correlation": 0
+          },
+          "seed": 11990577162204154554,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 5063593,
+        "packets": 5174,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 150,
+        "qlen": 1
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:43.308685+00:00",
+    "label": "JITTER-03:before",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 delay 50ms  20ms seed 11990577162204154554\n Sent 5063743 bytes 5175 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 316b 2p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "delay": {
+            "delay": 0.05,
+            "jitter": 0.02,
+            "correlation": 0
+          },
+          "seed": 11990577162204154554,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 5063743,
+        "packets": 5175,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 316,
+        "qlen": 2
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:52.285007+00:00",
+    "label": "JITTER-03:after",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 delay 50ms  20ms seed 11990577162204154554\n Sent 8052555 bytes 7899 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 466b 3p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "delay": {
+            "delay": 0.05,
+            "jitter": 0.02,
+            "correlation": 0
+          },
+          "seed": 11990577162204154554,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 8052555,
+        "packets": 7899,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 466,
+        "qlen": 3
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:52.289605+00:00",
+    "label": "JITTER:before_reset",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 delay 50ms  20ms seed 11990577162204154554\n Sent 8052555 bytes 7899 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 466b 3p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "delay": {
+            "delay": 0.05,
+            "jitter": 0.02,
+            "correlation": 0
+          },
+          "seed": 11990577162204154554,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 8052705,
+        "packets": 7900,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 316,
+        "qlen": 2
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:52.332984+00:00",
+    "label": "JITTER:after_reset",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:52.341232+00:00",
+    "label": "LOSS:after_previous_reset",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:52.385519+00:00",
+    "label": "LOSS:applied",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 loss 5% seed 11642845009913280753\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "loss-random": {
+            "loss": 0.05,
+            "correlation": 0
+          },
+          "seed": 11642845009913280753,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:45:52.474059+00:00",
+    "label": "LOSS-01:before",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 loss 5% seed 11642845009913280753\n Sent 418 bytes 3 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "loss-random": {
+            "loss": 0.05,
+            "correlation": 0
+          },
+          "seed": 11642845009913280753,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 418,
+        "packets": 3,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:46:00.714435+00:00",
+    "label": "LOSS-01:after",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 loss 5% seed 11642845009913280753\n Sent 2836668 bytes 2217 pkt (dropped 61, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "loss-random": {
+            "loss": 0.05,
+            "correlation": 0
+          },
+          "seed": 11642845009913280753,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 2836668,
+        "packets": 2217,
+        "drops": 61,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:46:00.769893+00:00",
+    "label": "LOSS-02:before",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 loss 5% seed 11642845009913280753\n Sent 2837170 bytes 2220 pkt (dropped 61, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "loss-random": {
+            "loss": 0.05,
+            "correlation": 0
+          },
+          "seed": 11642845009913280753,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 2837170,
+        "packets": 2220,
+        "drops": 61,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:46:09.040944+00:00",
+    "label": "LOSS-02:after",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 loss 5% seed 11642845009913280753\n Sent 5741837 bytes 4907 pkt (dropped 136, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "loss-random": {
+            "loss": 0.05,
+            "correlation": 0
+          },
+          "seed": 11642845009913280753,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 5741987,
+        "packets": 4908,
+        "drops": 136,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:46:09.086684+00:00",
+    "label": "LOSS-03:before",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 loss 5% seed 11642845009913280753\n Sent 5742339 bytes 4910 pkt (dropped 136, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "loss-random": {
+            "loss": 0.05,
+            "correlation": 0
+          },
+          "seed": 11642845009913280753,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 5742339,
+        "packets": 4910,
+        "drops": 136,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:46:17.527651+00:00",
+    "label": "LOSS-03:after",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 loss 5% seed 11642845009913280753\n Sent 8642364 bytes 7546 pkt (dropped 230, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "loss-random": {
+            "loss": 0.05,
+            "correlation": 0
+          },
+          "seed": 11642845009913280753,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 8642364,
+        "packets": 7546,
+        "drops": 230,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:46:17.532927+00:00",
+    "label": "LOSS:before_reset",
+    "text": "qdisc netem 7d13: root refcnt 2 limit 1000 loss 5% seed 11642845009913280753\n Sent 8642364 bytes 7546 pkt (dropped 230, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "netem",
+        "handle": "7d13:",
+        "root": true,
+        "refcnt": 2,
+        "options": {
+          "limit": 1000,
+          "loss-random": {
+            "loss": 0.05,
+            "correlation": 0
+          },
+          "seed": 11642845009913280753,
+          "ecn": false,
+          "gap": 0
+        },
+        "bytes": 8642364,
+        "packets": 7546,
+        "drops": 230,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:46:17.576657+00:00",
+    "label": "LOSS:after_reset",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:46:17.585119+00:00",
+    "label": "final_reset",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:46:17.637215+00:00",
+    "label": "RECOVERY-01:before",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-13T11:46:25.877759+00:00",
+    "label": "RECOVERY-01:after",
+    "text": "qdisc noqueue 0: root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+    "json": [
+      {
+        "kind": "noqueue",
+        "handle": "0:",
+        "root": true,
+        "refcnt": 2,
+        "options": {},
+        "bytes": 0,
+        "packets": 0,
+        "drops": 0,
+        "overlimits": 0,
+        "requeues": 0,
+        "backlog": 0,
+        "qlen": 0
+      }
+    ]
+  }
+]

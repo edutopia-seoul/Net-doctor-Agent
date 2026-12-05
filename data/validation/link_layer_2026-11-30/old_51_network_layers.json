@@ -1,0 +1,841 @@
+{
+  "measurement_id": 51,
+  "policy_version": "network-layer-v1",
+  "computed_on_read": true,
+  "rule_source": "stored",
+  "quality_policy": {
+    "source": "health-score-v1.1",
+    "tcp_min_packets": 50,
+    "http_error_status_min": 400.0
+  },
+  "layers": [
+    {
+      "layer_number": 1,
+      "layer_name": "물리 / Physical",
+      "tcp_ip_layer": "Network Access",
+      "assessment_status": "INSUFFICIENT_DATA",
+      "data_quality": "unavailable",
+      "assessment_basis": [],
+      "observed_evidence": [
+        {
+          "path": "network.default_interface",
+          "value": "enp1s0",
+          "unit": "",
+          "scope": "context_only"
+        }
+      ],
+      "related_rule_codes": [],
+      "limitations": [
+        "Interface 이름은 물리 링크 상태가 아닙니다. Measurement에 Carrier/상태/속도/Duplex가 없습니다.",
+        "Agent 등록의 link_speed_mbps는 등록 시점 정보이므로 과거 Measurement의 링크 상태로 사용하지 않습니다."
+      ],
+      "recommended_checks": [
+        "동일 측정 시점의 Carrier, operstate, Link Speed, Duplex를 수집하세요."
+      ]
+    },
+    {
+      "layer_number": 2,
+      "layer_name": "데이터 링크 / Data Link",
+      "tcp_ip_layer": "Network Access",
+      "assessment_status": "INSUFFICIENT_DATA",
+      "data_quality": "unavailable",
+      "assessment_basis": [],
+      "observed_evidence": [],
+      "related_rule_codes": [],
+      "limitations": [
+        "동일 측정 구간의 Interface error/drop 카운터 및 증가량이 없습니다."
+      ],
+      "recommended_checks": [
+        "rx/tx errors와 dropped의 전후 카운터·시간 구간·Interface를 함께 확인하세요."
+      ]
+    },
+    {
+      "layer_number": 3,
+      "layer_name": "네트워크 / Network",
+      "tcp_ip_layer": "Internet",
+      "assessment_status": "NO_VIOLATION",
+      "data_quality": "partial",
+      "assessment_basis": [
+        "평가된 지표 범위에서 기존 기준 위반이 관측되지 않았습니다. 계층 전체의 정상 확증이 아닙니다."
+      ],
+      "observed_evidence": [
+        {
+          "path": "collector_status.gateway_ping",
+          "value": "ok",
+          "unit": "",
+          "scope": "collection"
+        },
+        {
+          "path": "collector_status.internet_ping",
+          "value": "ok",
+          "unit": "",
+          "scope": "collection"
+        },
+        {
+          "path": "collector_status.traceroute",
+          "value": "ok",
+          "unit": "",
+          "scope": "collection"
+        },
+        {
+          "path": "metrics.gateway_ping.avg_rtt_ms",
+          "value": 0.417,
+          "unit": "ms",
+          "scope": "icmp_path"
+        },
+        {
+          "path": "metrics.gateway_ping.jitter_ms",
+          "value": 0.059,
+          "unit": "ms",
+          "scope": "icmp_path"
+        },
+        {
+          "path": "metrics.gateway_ping.max_rtt_ms",
+          "value": 0.536,
+          "unit": "ms",
+          "scope": "icmp_path"
+        },
+        {
+          "path": "metrics.gateway_ping.min_rtt_ms",
+          "value": 0.325,
+          "unit": "ms",
+          "scope": "icmp_path"
+        },
+        {
+          "path": "metrics.gateway_ping.packet_loss_pct",
+          "value": 0.0,
+          "unit": "%",
+          "scope": "icmp_path"
+        },
+        {
+          "path": "metrics.internet_ping.avg_rtt_ms",
+          "value": 0.879,
+          "unit": "ms",
+          "scope": "icmp_path"
+        },
+        {
+          "path": "metrics.internet_ping.jitter_ms",
+          "value": 0.214,
+          "unit": "ms",
+          "scope": "icmp_path"
+        },
+        {
+          "path": "metrics.internet_ping.max_rtt_ms",
+          "value": 2.37,
+          "unit": "ms",
+          "scope": "icmp_path"
+        },
+        {
+          "path": "metrics.internet_ping.min_rtt_ms",
+          "value": 0.68,
+          "unit": "ms",
+          "scope": "icmp_path"
+        },
+        {
+          "path": "metrics.internet_ping.packet_loss_pct",
+          "value": 0.0,
+          "unit": "%",
+          "scope": "icmp_path"
+        },
+        {
+          "path": "metrics.traceroute.hop_count",
+          "value": 12,
+          "unit": "",
+          "scope": "icmp_path"
+        },
+        {
+          "path": "metrics.traceroute.hops",
+          "value": [
+            {
+              "hop": 1,
+              "address": "192.168.0.1",
+              "timeout": false,
+              "avg_rtt_ms": 0.296
+            },
+            {
+              "hop": 2,
+              "address": null,
+              "timeout": true,
+              "avg_rtt_ms": null
+            },
+            {
+              "hop": 3,
+              "address": null,
+              "timeout": true,
+              "avg_rtt_ms": null
+            },
+            {
+              "hop": 4,
+              "address": null,
+              "timeout": true,
+              "avg_rtt_ms": null
+            },
+            {
+              "hop": 5,
+              "address": null,
+              "timeout": true,
+              "avg_rtt_ms": null
+            },
+            {
+              "hop": 6,
+              "address": null,
+              "timeout": true,
+              "avg_rtt_ms": null
+            },
+            {
+              "hop": 7,
+              "address": null,
+              "timeout": true,
+              "avg_rtt_ms": null
+            },
+            {
+              "hop": 8,
+              "address": null,
+              "timeout": true,
+              "avg_rtt_ms": null
+            },
+            {
+              "hop": 9,
+              "address": null,
+              "timeout": true,
+              "avg_rtt_ms": null
+            },
+            {
+              "hop": 10,
+              "address": null,
+              "timeout": true,
+              "avg_rtt_ms": null
+            },
+            {
+              "hop": 11,
+              "address": null,
+              "timeout": true,
+              "avg_rtt_ms": null
+            },
+            {
+              "hop": 12,
+              "address": null,
+              "timeout": true,
+              "avg_rtt_ms": null
+            }
+          ],
+          "unit": "",
+          "scope": "icmp_path"
+        },
+        {
+          "path": "network.default_interface",
+          "value": "enp1s0",
+          "unit": "",
+          "scope": "network_context"
+        },
+        {
+          "path": "network.dns_servers",
+          "value": [
+            "1.0.0.1",
+            "8.8.4.4"
+          ],
+          "unit": "",
+          "scope": "network_context"
+        },
+        {
+          "path": "network.gateway",
+          "value": "192.168.0.1",
+          "unit": "",
+          "scope": "network_context"
+        },
+        {
+          "path": "network.local_ip",
+          "value": "192.168.0.4",
+          "unit": "",
+          "scope": "network_context"
+        }
+      ],
+      "related_rule_codes": [],
+      "limitations": [
+        "Traceroute timeout은 중간 장비의 ICMP 응답 제한일 수 있으며 장애 또는 실제 Hop 수를 확정하지 않습니다.",
+        "ICMP 관측은 대상·경로·시점에 한정됩니다. Routing Table 전체는 수집되지 않았습니다."
+      ],
+      "recommended_checks": [
+        "같은 시간대의 Gateway/Internet Ping 및 실제 경로를 비교하고 Agent의 netem/Interface 설정을 확인하세요."
+      ]
+    },
+    {
+      "layer_number": 4,
+      "layer_name": "전송 / Transport",
+      "tcp_ip_layer": "Transport",
+      "assessment_status": "NO_VIOLATION",
+      "data_quality": "low_sample",
+      "assessment_basis": [
+        "평가된 지표 범위에서 기존 기준 위반이 관측되지 않았습니다. 계층 전체의 정상 확증이 아닙니다.",
+        "운영 계층 상태는 기존 TShark TCP Rule의 평가 범위입니다. LAB 시험의 성공/실패/미평가와는 별도입니다.",
+        "통제 Probe 상태 ok: 성공 20 / 요청 20. 기존 표본 및 iperf3와 독립 관측입니다."
+      ],
+      "observed_evidence": [
+        {
+          "path": "collector_status.iperf3",
+          "value": "skipped",
+          "unit": "",
+          "scope": "collection"
+        },
+        {
+          "path": "collector_status.tcp_controlled_probe",
+          "value": "ok",
+          "unit": "",
+          "scope": "collection"
+        },
+        {
+          "path": "collector_status.tshark",
+          "value": "ok",
+          "unit": "",
+          "scope": "collection"
+        },
+        {
+          "path": "lab_evaluation.tcp.configured.direction",
+          "value": "agent_to_target",
+          "unit": "",
+          "scope": "test_configuration"
+        },
+        {
+          "path": "lab_evaluation.tcp.configured.port",
+          "value": 5201,
+          "unit": "",
+          "scope": "test_configuration"
+        },
+        {
+          "path": "lab_evaluation.tcp.execution_status",
+          "value": "skipped",
+          "unit": "",
+          "scope": "collection"
+        },
+        {
+          "path": "lab_evaluation.udp.configured.direction",
+          "value": "agent_to_target",
+          "unit": "",
+          "scope": "test_configuration"
+        },
+        {
+          "path": "lab_evaluation.udp.configured.port",
+          "value": 5201,
+          "unit": "",
+          "scope": "test_configuration"
+        },
+        {
+          "path": "lab_evaluation.udp.execution_status",
+          "value": "skipped",
+          "unit": "",
+          "scope": "collection"
+        },
+        {
+          "path": "metrics.tcp.captured_packets",
+          "value": 30,
+          "unit": "",
+          "scope": "passive_tcp"
+        },
+        {
+          "path": "metrics.tcp.controlled_probe.captured_packets",
+          "value": 236,
+          "unit": "",
+          "scope": "controlled_probe"
+        },
+        {
+          "path": "metrics.tcp.controlled_probe.duplicate_ack",
+          "value": 0,
+          "unit": "",
+          "scope": "controlled_probe"
+        },
+        {
+          "path": "metrics.tcp.controlled_probe.duration_seconds",
+          "value": 16.077734905993566,
+          "unit": "s",
+          "scope": "controlled_probe"
+        },
+        {
+          "path": "metrics.tcp.controlled_probe.requested_connections",
+          "value": 20,
+          "unit": "",
+          "scope": "controlled_probe"
+        },
+        {
+          "path": "metrics.tcp.controlled_probe.retransmission_pct",
+          "value": 0.0,
+          "unit": "%",
+          "scope": "controlled_probe"
+        },
+        {
+          "path": "metrics.tcp.controlled_probe.retransmissions",
+          "value": 0,
+          "unit": "",
+          "scope": "controlled_probe"
+        },
+        {
+          "path": "metrics.tcp.controlled_probe.rst",
+          "value": 0,
+          "unit": "",
+          "scope": "controlled_probe"
+        },
+        {
+          "path": "metrics.tcp.controlled_probe.status",
+          "value": "ok",
+          "unit": "",
+          "scope": "controlled_probe"
+        },
+        {
+          "path": "metrics.tcp.controlled_probe.successful_connections",
+          "value": 20,
+          "unit": "",
+          "scope": "controlled_probe"
+        },
+        {
+          "path": "metrics.tcp.controlled_probe.target",
+          "value": "http://192.168.0.3:8000/health",
+          "unit": "",
+          "scope": "controlled_probe"
+        },
+        {
+          "path": "metrics.tcp.controlled_probe.zero_window",
+          "value": 0,
+          "unit": "",
+          "scope": "controlled_probe"
+        },
+        {
+          "path": "metrics.tcp.duplicate_ack",
+          "value": 0,
+          "unit": "",
+          "scope": "passive_tcp"
+        },
+        {
+          "path": "metrics.tcp.retransmission_pct",
+          "value": 0.0,
+          "unit": "%",
+          "scope": "passive_tcp"
+        },
+        {
+          "path": "metrics.tcp.retransmissions",
+          "value": 0,
+          "unit": "",
+          "scope": "passive_tcp"
+        },
+        {
+          "path": "metrics.tcp.rst",
+          "value": 0,
+          "unit": "",
+          "scope": "passive_tcp"
+        },
+        {
+          "path": "metrics.tcp.zero_window",
+          "value": 0,
+          "unit": "",
+          "scope": "passive_tcp"
+        }
+      ],
+      "related_rule_codes": [],
+      "limitations": [
+        "iperf3 Collector 상태 skipped: 수집 실패/부분 수집을 성능 장애로 치환하지 않습니다.",
+        "기존 TShark 표본 30개는 기존 기준 50개 미만입니다. Probe 표본으로 대체하지 않습니다.",
+        "통제 Probe의 재전송 수치에는 별도 높음 판정 정책을 만들지 않았습니다. Collector error/partial은 경로 장애 확정이 아닙니다.",
+        "TCP 캡처 재전송률은 네트워크 손실률이 아닙니다. iperf3 재전송 횟수와 합산하지 않습니다.",
+        "LAB 경고·표본 부족·시험 실패는 아래 별도 LAB 결과로 제공하며 운영 계층 상태/Score에 유입하지 않습니다."
+      ],
+      "recommended_checks": [
+        "수동 관측과 통제 Probe의 대상·표본·연결 결과를 분리해 비교하세요. 제한 송신률 시험은 최대 대역폭 시험이 아닙니다."
+      ]
+    },
+    {
+      "layer_number": 5,
+      "layer_name": "세션 / Session",
+      "tcp_ip_layer": "Application",
+      "assessment_status": "NOT_ASSESSED",
+      "data_quality": "not_assessed",
+      "assessment_basis": [],
+      "observed_evidence": [],
+      "related_rule_codes": [],
+      "limitations": [
+        "독립적인 계층 측정 및 평가 정책이 없어 미평가입니다."
+      ],
+      "recommended_checks": []
+    },
+    {
+      "layer_number": 6,
+      "layer_name": "표현 / Presentation",
+      "tcp_ip_layer": "Application",
+      "assessment_status": "NOT_ASSESSED",
+      "data_quality": "not_assessed",
+      "assessment_basis": [],
+      "observed_evidence": [],
+      "related_rule_codes": [],
+      "limitations": [
+        "독립적인 계층 측정 및 평가 정책이 없어 미평가입니다.",
+        "HTTP TLS 시간만으로 전체 표현 계층 또는 암호화의 정상 여부를 판정하지 않습니다."
+      ],
+      "recommended_checks": []
+    },
+    {
+      "layer_number": 7,
+      "layer_name": "응용 / Application",
+      "tcp_ip_layer": "Application",
+      "assessment_status": "WARNING",
+      "data_quality": "partial",
+      "assessment_basis": [
+        "Resolver별 질의 실패 관측: cloudflare. 성공 Resolver: system, google. DNS 전체 장애 또는 실패 위치를 단정하지 않습니다."
+      ],
+      "observed_evidence": [
+        {
+          "path": "collector_status.dns",
+          "value": "partial",
+          "unit": "",
+          "scope": "collection"
+        },
+        {
+          "path": "collector_status.http",
+          "value": "ok",
+          "unit": "",
+          "scope": "collection"
+        },
+        {
+          "path": "metrics.dns.google_ms",
+          "value": 63.0,
+          "unit": "ms",
+          "scope": "dns_resolvers"
+        },
+        {
+          "path": "metrics.dns.query_success",
+          "value": {
+            "google": true,
+            "system": true,
+            "cloudflare": false
+          },
+          "unit": "",
+          "scope": "dns_resolvers"
+        },
+        {
+          "path": "metrics.dns.resolved_ip",
+          "value": "172.66.147.243",
+          "unit": "",
+          "scope": "dns_resolvers"
+        },
+        {
+          "path": "metrics.dns.resolver_results",
+          "value": {
+            "google": {
+              "rcode": "NOERROR",
+              "status": "ok",
+              "transport": "udp"
+            },
+            "system": {
+              "rcode": "NOERROR",
+              "status": "ok",
+              "transport": "udp"
+            },
+            "cloudflare": {
+              "rcode": null,
+              "status": "connection_refused",
+              "transport": "udp"
+            }
+          },
+          "unit": "",
+          "scope": "dns_resolvers"
+        },
+        {
+          "path": "metrics.dns.system_ms",
+          "value": 62.0,
+          "unit": "ms",
+          "scope": "dns_resolvers"
+        },
+        {
+          "path": "metrics.http.connect_ms",
+          "value": 117.227,
+          "unit": "ms",
+          "scope": "http_application"
+        },
+        {
+          "path": "metrics.http.dns_ms",
+          "value": 58.724,
+          "unit": "ms",
+          "scope": "http_application"
+        },
+        {
+          "path": "metrics.http.status_code",
+          "value": 200,
+          "unit": "",
+          "scope": "http_application"
+        },
+        {
+          "path": "metrics.http.tls_ms",
+          "value": 73.755,
+          "unit": "ms",
+          "scope": "http_application"
+        },
+        {
+          "path": "metrics.http.total_ms",
+          "value": 259.403,
+          "unit": "ms",
+          "scope": "http_application"
+        },
+        {
+          "path": "metrics.http.ttfb_ms",
+          "value": 256.952,
+          "unit": "ms",
+          "scope": "http_application"
+        }
+      ],
+      "related_rule_codes": [],
+      "limitations": [
+        "dns Collector 상태 partial: 수집 실패/부분 수집을 성능 장애로 치환하지 않습니다.",
+        "연결 거부는 DNS RCODE REFUSED와 구분합니다. 결측 시간은 0ms가 아닙니다.",
+        "HTTP TTFB는 네트워크와 서버 처리의 영향을 함께 받습니다. L7 관측으로 하위 계층 원인을 배제하지 않습니다."
+      ],
+      "recommended_checks": [
+        "실패 Resolver의 원문/RCODE/전송 방식과 성공 Resolver를 비교하고, HTTP 대상 서버와 하위 경로를 함께 확인하세요."
+      ]
+    }
+  ],
+  "correlations": [
+    {
+      "code": "RESOLVER_ACCESS",
+      "title": "Resolver별 질의 결과 차이",
+      "layers": [
+        3,
+        7
+      ],
+      "evidence_paths": [
+        "metrics.dns.resolver_results.cloudflare"
+      ],
+      "related_rule_codes": [],
+      "interpretation": "Gateway Ping에는 기존 경보가 없습니다. 일부 Resolver의 질의 실패는 Resolver별 대상·경로·정책 문제 가능성을 나타냅니다. DNS 전체 장애나 특정 방화벽/ISP를 단정하지 않습니다.",
+      "scope": "OBSERVATION",
+      "fault_location": "UNDETERMINED"
+    }
+  ],
+  "lab_evaluation": {
+    "measurement_id": 51,
+    "policy_version": "iperf-lab-v1",
+    "policy_hash": "6226a99a068e35162bfbb94e5c52764083f02771d226a14ccac4fa389a03cd1f",
+    "policy_snapshot": {
+      "policy_version": "iperf-lab-v1",
+      "mode": "LAB",
+      "min_duration_seconds": 5.0,
+      "min_udp_packets": 500,
+      "min_udp_lost_packets": 3,
+      "supported_streams": 1,
+      "direction": "agent_to_target",
+      "receiver_target_min_ratio": 0.9,
+      "udp_loss_warning_pct": 3.0,
+      "udp_jitter_warning_ms": 20.0,
+      "tcp_retransmits_warning_count": null
+    },
+    "mode": "LAB",
+    "computed_on_read": true,
+    "status": "SKIPPED",
+    "quality": "partial",
+    "tcp": {
+      "execution_status": "skipped",
+      "quality": "unavailable",
+      "observed": {
+        "sender_mbps": null,
+        "receiver_mbps": null,
+        "retransmits": null,
+        "duration_seconds": null
+      },
+      "configured": {
+        "target_mbps": null,
+        "requested_duration_seconds": null,
+        "streams": null,
+        "target": null,
+        "port": 5201,
+        "direction": "agent_to_target",
+        "iperf_version": null
+      },
+      "derived": {
+        "receiver_target_ratio": null
+      },
+      "rules": [
+        {
+          "code": "IPERF_TCP_THROUGHPUT_BELOW_TARGET",
+          "state": "SKIPPED",
+          "unit": "ratio",
+          "value": null,
+          "threshold": {
+            "operator": "<",
+            "value": 0.9
+          },
+          "evidence": {
+            "sender_mbps": null,
+            "receiver_mbps": null,
+            "retransmits": null,
+            "duration_seconds": null
+          },
+          "missing_fields": [
+            "receiver_mbps",
+            "duration_seconds",
+            "target",
+            "iperf_version",
+            "streams (single-stream profile required)"
+          ],
+          "reason": "시험이 실행되지 않았습니다.",
+          "recommendation": "같은 목표 전송률·방향·시간·stream 조건으로 반복 측정하세요.",
+          "cause_group": "TCP_DELIVERY"
+        },
+        {
+          "code": "IPERF_TCP_RETRANSMITS_ELEVATED",
+          "state": "SKIPPED",
+          "unit": "count",
+          "value": null,
+          "threshold": {
+            "operator": "disabled",
+            "value": null
+          },
+          "evidence": {
+            "sender_mbps": null,
+            "receiver_mbps": null,
+            "retransmits": null,
+            "duration_seconds": null
+          },
+          "missing_fields": [
+            "retransmits",
+            "duration_seconds",
+            "target",
+            "iperf_version",
+            "streams (single-stream profile required)"
+          ],
+          "reason": "시험이 실행되지 않았습니다.",
+          "recommendation": "재전송 횟수와 TShark 재전송률을 구분하고 동일 조건의 반복 baseline을 확보하세요.",
+          "cause_group": "TCP_RELIABILITY"
+        }
+      ]
+    },
+    "udp": {
+      "execution_status": "skipped",
+      "quality": "unavailable",
+      "observed": {
+        "sender_mbps": null,
+        "receiver_mbps": null,
+        "jitter_ms": null,
+        "loss_pct": null,
+        "lost_packets": null,
+        "total_packets": null,
+        "receiver_packets": null,
+        "duration_seconds": null
+      },
+      "configured": {
+        "target_mbps": null,
+        "requested_duration_seconds": null,
+        "streams": null,
+        "target": null,
+        "port": 5201,
+        "direction": "agent_to_target",
+        "iperf_version": null,
+        "datagram_bytes": null
+      },
+      "derived": {
+        "receiver_target_ratio": null
+      },
+      "rules": [
+        {
+          "code": "IPERF_UDP_THROUGHPUT_BELOW_TARGET",
+          "state": "SKIPPED",
+          "unit": "ratio",
+          "value": null,
+          "threshold": {
+            "operator": "<",
+            "value": 0.9
+          },
+          "evidence": {
+            "sender_mbps": null,
+            "receiver_mbps": null,
+            "jitter_ms": null,
+            "loss_pct": null,
+            "lost_packets": null,
+            "total_packets": null,
+            "receiver_packets": null,
+            "duration_seconds": null
+          },
+          "missing_fields": [
+            "receiver_mbps",
+            "duration_seconds",
+            "total_packets",
+            "target",
+            "iperf_version",
+            "streams (single-stream profile required)"
+          ],
+          "reason": "시험이 실행되지 않았습니다.",
+          "recommendation": "같은 목표 전송률·방향·시간·stream 조건으로 반복 측정하세요.",
+          "cause_group": "UDP_DELIVERY"
+        },
+        {
+          "code": "IPERF_UDP_PACKET_LOSS_HIGH",
+          "state": "SKIPPED",
+          "unit": "%",
+          "value": null,
+          "threshold": {
+            "operator": ">",
+            "value": 3.0
+          },
+          "evidence": {
+            "sender_mbps": null,
+            "receiver_mbps": null,
+            "jitter_ms": null,
+            "loss_pct": null,
+            "lost_packets": null,
+            "total_packets": null,
+            "receiver_packets": null,
+            "duration_seconds": null
+          },
+          "missing_fields": [
+            "loss_pct",
+            "duration_seconds",
+            "total_packets",
+            "lost_packets",
+            "target",
+            "iperf_version",
+            "streams (single-stream profile required)"
+          ],
+          "reason": "시험이 실행되지 않았습니다.",
+          "recommendation": "송수신 호스트와 경로 상태를 함께 점검하고 충분한 시간으로 반복하세요.",
+          "cause_group": "UDP_DELIVERY"
+        },
+        {
+          "code": "IPERF_UDP_JITTER_HIGH",
+          "state": "SKIPPED",
+          "unit": "ms",
+          "value": null,
+          "threshold": {
+            "operator": ">",
+            "value": 20.0
+          },
+          "evidence": {
+            "sender_mbps": null,
+            "receiver_mbps": null,
+            "jitter_ms": null,
+            "loss_pct": null,
+            "lost_packets": null,
+            "total_packets": null,
+            "receiver_packets": null,
+            "duration_seconds": null
+          },
+          "missing_fields": [
+            "jitter_ms",
+            "duration_seconds",
+            "total_packets",
+            "target",
+            "iperf_version",
+            "streams (single-stream profile required)"
+          ],
+          "reason": "시험이 실행되지 않았습니다.",
+          "recommendation": "같은 datagram 크기와 목표 전송률로 지연 변동을 재측정하세요.",
+          "cause_group": "UDP_DELAY_VARIATION"
+        }
+      ]
+    },
+    "findings": [],
+    "limitations": [
+      "LAB/Preview 기준이며 운영 장애 경보나 Health Score에 반영하지 않습니다.",
+      "제한된 송신 목표의 끝단 간 시험으로 최대 링크 대역폭이나 장애 장비를 확정하지 않습니다.",
+      "기존 측정은 현재 정책으로 읽기 전용 평가하며 당시 저장 진단이 아닙니다."
+    ]
+  },
+  "limitations": [
+    "계층은 관측 지표의 관련 범위이며 실제 장애 위치가 아닙니다. 모든 관련성의 위치는 미확정입니다.",
+    "저장된 Rule 결과와 현재 LAB 정책을 구분합니다. 과거 Rule 임계값 snapshot이 없어 당시 기준을 소급 복원하지 않습니다.",
+    "Score·Severity Guard·저장 AI를 변경하지 않는 읽기 전용 결정론적 분석입니다."
+  ]
+}

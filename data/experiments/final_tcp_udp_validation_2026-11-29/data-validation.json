@@ -1,0 +1,26 @@
+{
+  "verified_at": "2026-11-29T13:13:31.913143+00:00",
+  "planned_sets": 30,
+  "attempted_sets": 18,
+  "not_run_after_stop": 12,
+  "raw_protocol_runs": 36,
+  "successful_protocol_runs": 35,
+  "failures": [
+    {
+      "scope": "isolated_veth",
+      "record_id": "JITTER-03",
+      "protocol": "udp",
+      "exit_code": 1,
+      "json_error": "unable to receive control message - port may not be available, the other side may have stopped running, etc.: Connection reset by peer"
+    }
+  ],
+  "tcp_successful_duration_min": 6.00236,
+  "tcp_successful_duration_max": 6.338159,
+  "udp_successful_duration_min": 6.001897,
+  "udp_successful_duration_max": 6.102537,
+  "udp_successful_total_packets_min": 1037,
+  "udp_successful_total_packets_max": 1037,
+  "all_successes_meet_duration_and_packet_requirements": true,
+  "all_attempted_lab_qdiscs_restored": true,
+  "raw_values_and_receiver_aliases_equal": true
+}

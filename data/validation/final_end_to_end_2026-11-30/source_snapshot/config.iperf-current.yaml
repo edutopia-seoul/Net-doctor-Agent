@@ -1,0 +1,10 @@
+# Current deployment after replacement: SERVER-C .4 -> SERVER-B .3.
+# iperf3 remains disabled unless diagnose --with-throughput is explicitly used.
+iperf_host: 192.168.0.3
+iperf_port: 5201
+iperf_enabled: false
+iperf_allowed_hosts: "192.168.0.3"
+iperf_tcp_duration: 3
+iperf_tcp_bitrate_mbps: 5
+iperf_udp_duration: 3
+iperf_udp_bitrate_mbps: 2

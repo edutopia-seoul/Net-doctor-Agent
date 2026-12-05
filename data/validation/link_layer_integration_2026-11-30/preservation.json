@@ -1,0 +1,26 @@
+{
+  "checked_original_files": 1568,
+  "allowed_changes": [
+    "LINK_LAYER_MEASUREMENT_AGENT.md",
+    "NETWORK_LAYER_METRIC_INVENTORY.md",
+    "REPORT_AGENT.md",
+    "netdoctor/main.py"
+  ],
+  "unexpected_changes": [],
+  "missing": [],
+  "host_unchanged": {
+    "links": true,
+    "routes": true,
+    "qdisc": true,
+    "timer": true,
+    "time": true
+  },
+  "pending_count": 0,
+  "agent_id_hash_unchanged": true,
+  "sample_identity_matches": true,
+  "monotonic_duration_seconds": 41.13504068800012,
+  "utc_duration_seconds": 41.135036,
+  "clock_difference_seconds": -4.68800011788062e-06,
+  "post_after_counter_end": true,
+  "no_capture_or_iperf_processes_remain": true
+}

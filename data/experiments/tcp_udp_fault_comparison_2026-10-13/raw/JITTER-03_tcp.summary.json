@@ -1,0 +1,38 @@
+{
+  "label": "JITTER-03",
+  "protocol": "tcp",
+  "timestamp": "2026-10-13T11:45:43.349585+00:00",
+  "command": [
+    "/usr/bin/iperf3",
+    "-4",
+    "-c",
+    "192.168.0.201",
+    "-p",
+    "5201",
+    "-P",
+    "1",
+    "-t",
+    "3",
+    "-b",
+    "5M",
+    "-J",
+    "--connect-timeout",
+    "2000"
+  ],
+  "target_bitrate_mbps": 5,
+  "duration_requested_s": 3,
+  "exit_code": 0,
+  "status": "ok",
+  "error": null,
+  "details": {
+    "receiver_mbps": 5.153004726890067,
+    "sender_mbps": 5.239966578582308,
+    "retransmissions": 12,
+    "sender_duration_s": 3.001668,
+    "receiver_duration_s": 3.052324
+  },
+  "raw_json": "raw/JITTER-03_tcp.json",
+  "elapsed_s": 3.44272276799893,
+  "raw_json_valid": true,
+  "iperf_version": "iperf 3.20"
+}

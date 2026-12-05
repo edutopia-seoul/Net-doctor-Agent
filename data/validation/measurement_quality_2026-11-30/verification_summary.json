@@ -1,0 +1,21 @@
+{
+  "verified_at": "2026-11-29T16:30:27.296199+00:00",
+  "measurement_id": 51,
+  "post_http_status": 200,
+  "post_attempts": 1,
+  "all_new_and_legacy_fields_match_independent_get": true,
+  "health_score_version": "health-score-v1.1",
+  "health_score_independent_get_http_status": 200,
+  "health_score_quality": "low_confidence",
+  "rule_severity": "normal",
+  "ai_available": true,
+  "history_confirmed": true,
+  "distinct_captured_probe_flows": 20,
+  "minimum_request_start_interval_seconds": 0.5001647690078244,
+  "pending_count": 0,
+  "iperf3_tests_executed": 0,
+  "listener_commit": "c048b19",
+  "quality_commit": "10137aecc505234f6e0bf23539fe4a1a5ebad75c",
+  "branch": "feature/tcp-udp-detail-contract",
+  "other_prior_uncommitted_changes_preserved": true
+}

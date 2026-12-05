@@ -1,0 +1,313 @@
+# NetDoctor SERVER-C Agent 릴리스 준비
+
+작성 기준은 2026-11-30 KST, `feature/tcp-udp-detail-contract` / `9e7283ac41108477d44c34b064af87cfbd8f8b33`이다. 기능 통합 근거는 Measurement **#52**, 최신 기존 테스트 기록은 **177 passed, failures 0, errors 0, skipped 0**이다. 이번에는 새 진단·업로드·성능/장애 실험·기능 변경·설정 변경·커밋·push를 하지 않았다. 새로 작성한 프로젝트 파일은 이 문서뿐이다.
+
+**현재 작업트리의 기능 통합과 시연 자료는 준비됐지만, 깨끗한 checkout만으로 재현되는 릴리스 패키지는 아직 확정되지 않았다.** 운영 주소 변경·관련 회귀 테스트·현재 시험 프로파일·보고서가 미커밋/미추적 상태이기 때문이다. 이것들을 삭제하거나 일괄 커밋하지 않고 아래에 분류했다. 최종 판정은 **기능 통합 PASS / 릴리스 재현성 및 문서 정리 WARNING**이다.
+
+## 1. 구현과 실제 통합 근거
+
+| 기능 | 구현·통합 상태 | 근거와 기본 실행 범위 |
+|---|---|---|
+| Interface / Network 정보 | 구현·테스트·통합 완료 | 실제 default Interface, IPv4/Gateway/DNS, MAC·속도·Wi-Fi 분류. 등록 metadata와 Measurement의 시점별 관측은 별개다. |
+| Gateway / Internet Ping | 완료 | RTT min/avg/max, loss, 연속 수신 RTT 차이 기반 jitter. #52에도 저장됐다. |
+| DNS | 완료 | System/Google/Cloudflare 시간·query_success·resolver_results(status/rcode/transport). 명시적 UDP 조회이며 실제 성공 0ms와 실패 null을 구분한다. |
+| Traceroute | 완료 | hop/address/RTT/timeout 및 latency jump. timeout을 특정 라우터 장애로 단정하지 않는다. |
+| HTTP | 완료 | 상태, DNS/connect/TLS/TTFB/total. connect와 TTFB는 누적 시간이며 순수 서버 처리시간이 아니다. |
+| 기존 TShark TCP | 완료 | 설정 HTTP 대상에 한정된 짧은 capture의 packets/retransmissions/%/duplicate ACK/RST/zero window. #52의 기존 표본도 별도 저장됐다. |
+| Controlled TCP Probe | 완료·선택 실행 | `--with-tcp-probe`로 활성화. SERVER-B `/health`만 최대20개 독립 연결·2Hz·20초 예산. 정확한 소유 TCP4tuple만 집계하며 #51/#52에서 통합 확인했다. 기본 비활성이다. |
+| iperf3 TCP/UDP | 완료·선택 실행 | 순차 TCP5Mbps/UDP2Mbps·1stream, receiver alias와 상세27필드 `iperf-summary-v1`. 기존 #43~50·격리 실험/테스트 근거를 보존했다. **#52에서는 skipped이며 이를 신규 TCP/UDP 실측 성공으로 표현하지 않는다.** |
+| L1/L2 계측 | 완료 | `metrics.link_layer` / `link-layer-v1`. 실제 Interface의 Carrier/operstate/speed/duplex, 진단 시작·종료 Counters와 Delta, UTC/monotonic 정합성·동일 생명주기 검증. 기본 전체 진단에 포함된다. |
+| Measurement / 오류 처리 | 완료 | schema_version1.0, null/partial/skipped 보존, Collector별 상태 및 기존 값 유지. |
+| Agent 등록 / ID | 완료 | 기존 ID 파일을 재사용한다. IP 변경만으로 ID를 바꾸지 않는다. |
+| 업로드 / Pending Queue | 구현·테스트·실제 통합 완료 | 전송 전 private JSON 저장, 실패 보존, 성공 후 제거. 자동 재전송의 중복 방지 한계는 8절에 별도 기록했다. |
+| Namespace Network Lab | 구현·격리 검증 완료 | veth/netem/TBF·Listener/Client 원문·상태/통계·복구·동시 실행 잠금. 운영 NIC에 대한 shaping/reset은 지원하지 않는다. |
+| Rule / AI / Score / 계층 분석 | 서버 처리 연동 확인 | Agent는 지표를 보내며 Rule/AI/Health Score를 구현하지 않는다. #52의 서버 처리와 읽기 전용 network-layer-v1.1 결과를 확인했다. |
+
+#52는 POST1회·HTTP200이며 독립 GET에서 링크·기존 Collector·collector_status가 일치했다. enp1s0/Carrier true/up/100Mbps/full, 41.135040688초의 유효 구간이다. RX61701→63382(+1681), TX73799→76569(+2770), RX/TX errors/drops는 전부0→0(+0)이다. L1/L2는 NO_VIOLATION/complete, Rule normal·AI available=true·Health Score100/low_confidence이며 History 반영도 기록돼 있다. 값0은 관측 결과이고 전체 링크 무장애의 증거는 아니다.
+
+근거는 `data/validation/link_layer_integration_2026-11-30/`의 measurement/get_measurement/post_get_comparison/integration_summary/network_layers_v1_1/tests/preservation JSON이다. 이번 상태 정리에서는 그 측정을 재실행하지 않았다.
+
+## 2. Git 커밋과 미커밋 자료
+
+| 커밋 | 보존된 내용 |
+|---|---|
+| `9e7283a` | link-layer-v1 adapter, 전체 진단 구간 연결, 계약 fixture·통합 회귀 테스트 |
+| `09acc7e` | 읽기 전용 sysfs 계측 코어·Counter 구간 검증 |
+| `10137ae` | Controlled Probe·DNS 품질 상세·배포 계약 fixture |
+| `c048b19` | 격리 iperf Listener/Client 로그·단일 세션 수명 관리 |
+| `bff0ab6` | Namespace 도구와 운영 Interface shaping/reset 차단 |
+| `9f235a6` / `a913303` | iperf-summary-v1 상세 계약과 기존 부분 실패 기록 |
+
+현재 staged 변경과 Git tag는 없다. 다음 tracked 변경8개는 그대로 보존했다.
+
+| 분류 | 파일 | 현재 차이와 릴리스에서의 의미 |
+|---|---|---|
+| 현재 운영 주소·allowlist | `.env.example`, `config.yaml`, `netdoctor/collectors/throughput.py`, `netdoctor/config.py` | `.201`에서 승인된 SERVER-B `.3`로 변경, 기본 allowlist 공유. **실제 실행에 필요한 변경이 아직 HEAD에 포함되지 않았다.** |
+| 운영 주소 회귀 테스트 | `tests/test_throughput.py`, `tests/test_throughput_contract.py` | 현재 host와 구주소 거부 검증, 기존 smoke 프로파일의 역사적 주소 유지. 현재177개 기록에는 미커밋 테스트도 포함된다. 순수 HEAD의 테스트 수·통과를 새로 검증한 것은 아니다. |
+| 문서·누적 기록 | `README.md`, `REPORT_AGENT.md` | 이전·복구·실측·안전 실험 기록. README의 일부 예제는 현재 운영 기준과 불일치한다. |
+
+주요 미추적 자료는 다음과 같이 분리한다.
+
+- 실행 프로파일: `config.iperf-current.yaml`. 현재 `.3` 대상이며 enabled=false다. 새 checkout에 자동 포함되지 않는다.
+- 보고서: `AGENT_RELOCATION_RECOVERY.md`, `FINAL_TCP_UDP_VALIDATION_AGENT.md`, `FINAL_TCP_UDP_SUPPLEMENT_AGENT.md`, `LINK_LAYER_MEASUREMENT_AGENT.md`, `NETWORK_LAYER_METRIC_INVENTORY.md`, `PROJECT_RELOCATION_AUDIT_AGENT.md`, `TCP_UDP_FAULT_EXPERIMENT.md`, `TIME_SYNC_RECOVERY_C.md` 및 이 문서.
+- 실험 원본: `data/experiments/final_tcp_udp_validation_2026-11-29/`, `final_tcp_udp_supplement_2026-11-30/`, `tcp_udp_fault_comparison_2026-10-13/`.
+- 검증 자료: `data/validation/link_layer_2026-11-30/`, `link_layer_integration_2026-11-30/`, `measurement_quality_2026-11-30/`, `relocation_recovery_2026-11-29/`, `safe_network_2026-11-29/`, `tcp_udp_schema_2026-10-14_*.json`.
+- 이전 보존 자료: `netdoctor-migration-20261126/`. 비공개 백업·원본 성격으로 분류하고 자동 공개 배포에 넣지 않는다.
+
+`data/agent-id`, `data/pending/*`, `.env`, `.venv`, raw capture 등은 Git ignore 대상이다. Git에 없다는 이유로 불필요한 파일로 취급하지 않는다. Agent ID와 Pending은 재설치 전 별도 private 보존 대상이며, 인증 파일은 별도의 안전한 비밀정보 복원 절차를 사용한다.
+
+최종 패키지를 만들 때에는 운영 주소 변경·프로파일·테스트를 별도 검토 단위로 반영하고, 공개 가능한 문서와 비공개 증거를 구분한 뒤 재현 검증을 해야 한다. 이번에는 해당 정리 커밋·tag·새 패키지를 만들지 않았다. `git add .`, reset/clean, 과거 자료의 주소 치환을 실행하지 않았다.
+
+## 3. 원본 보존과 실험 구분
+
+이번에 원본 SHA256SUMS를 다시 확인한 결과다. manifest 자체를 수정하지 않았다.
+
+| 자료 | 검증 항목 수 | 결과 |
+|---|---:|---|
+| final_tcp_udp_validation_2026-11-29 | 254 | 전부일치 |
+| final_tcp_udp_supplement_2026-11-30 | 526 | 전부일치 |
+| measurement_quality_2026-11-30 | 42 | 전부일치 |
+| link_layer_2026-11-30 | 21 | 전부일치 |
+| link_layer_integration_2026-11-30 | 40 | 전부일치 |
+
+`data/experiments/final_four_conditions_2026-09-28.json`과 TCP/UDP2026-10-13 원본도 존재한다. 이전20건 장애 실험, TCP/UDP24회와 복구 자료, 실제 유선#46~50, 기존13세트·JITTER-03 partial 및 후속12+JITTER_HIGH3을 보존한다. 원래25세트는 **완전성공24·부분성공1**이며 JITTER-03을 성공으로 고쳐 쓰지 않는다. #43과 JITTER-03의 근본 원인은 여전히 미확정이다.
+
+측정 범위는 다음과 같이 분리한다.
+
+| 범위 | 의미 | 혼합하면 안 되는 해석 |
+|---|---|---|
+| 과거 Wi-Fi 자료 | 당시 Interface·AP·무선 환경 결과 | 현재 Ethernet 정상 기준으로 그대로 사용하지 않음 |
+| 실제 Ethernet #46~50·#51·#52 | SERVER-C와 실제 SERVER-B/진단 대상 간 관측 | 제한된 시험을100Mbps 최대 처리량으로 해석하지 않음 |
+| Namespace/veth Lab | 198.18.0.1↔198.18.0.2 내부 경로와 통제 qdisc | 물리 케이블·스위치·NIC 성능을 대표하지 않음 |
+| L1/L2 Counters | 선택된 NIC 전체의 누적·관측 구간 값 | NetDoctor 전용 트래픽 또는 전 경로 손실률로 해석하지 않음 |
+| TShark / Controlled Probe / iperf3 | 각 대상·시간·식별 방식이 다른 TCP/UDP 관측 | 표본·재전송 횟수·분모를 합산하지 않음 |
+
+## 4. 설치에 필요한 환경과 패키지
+
+현재 확인한 환경은 Ubuntu26.04.1 LTS, kernel7.0.0-44-generic, 실제 Python3.14.4다. 프로젝트 선언은 Python>=3.10, Agent version0.1.0이며 계약 버전1.0/link-layer-v1과 구분한다. 애플리케이션은 Python표준 라이브러리를 사용한다. editable 설치의 build backend에는 setuptools>=68이 필요하다.
+
+| 용도 | Ubuntu 패키지 | 현재 확인 |
+|---|---|---|
+| Python/venv/build | python3, python3-venv, python3-setuptools | 설치됨; venv Python·console 경로 정상 |
+| IP/route/tc/ss | iproute2 | 6.19.0, 실행 가능 |
+| ICMP/Traceroute | iputils-ping, traceroute | 설치됨 |
+| DNS | bind9-dnsutils | dig9.20.24, 실행 가능 |
+| HTTP | curl | 8.18.0, 실행 가능 |
+| Ethernet/Wi-Fi 정보 | ethtool, iw | 설치됨; iw는 무선용 선택 도구 |
+| TCP capture | tshark, wireshark-common | TShark4.6.4, dumpcap capabilities 확인 |
+| Throughput | iperf3 | 3.20, 버전 조회 성공; 이번에 성능 시험은 하지 않음 |
+| 시간 동기화 | chrony | chronyc4.8, synchronized=yes/Leap Normal |
+| Namespace/실행 제한 | util-linux, coreutils, procps | unshare/mount/flock/timeout/pgrep 사용 가능 |
+| 운영·권한·전달 | sudo, git, libcap2-bin, openssh-client | 설치됨; 자료 전달 연결 성공을 새로 검증한 것은 아님 |
+
+시스템 `python3-pip` 패키지는 미설치 상태지만 `.venv`의 pip25.1.1은 사용 가능하다. 단순 프로젝트 루트의 `python3 -m netdoctor.main` 실행은 pip 설치를 요구하지 않는다. OS 패키지 설치 여부와 실제 명령의 버전 조회 가능 여부를 구분했고, 패키지 업그레이드/재설치는 하지 않았다.
+
+다음은 **향후 새 호스트에 설치할 때의 절차**이며 이번에 실행하지 않았다. 현재 서버에서 일괄 재설치 명령으로 사용하지 않는다.
+
+```bash
+# 새 호스트에서 승인된 OS 패키지 설치가 필요한 경우
+sudo apt-get update
+sudo apt-get install python3 python3-venv python3-setuptools \
+  iproute2 iputils-ping traceroute bind9-dnsutils curl ethtool iw \
+  tshark wireshark-common iperf3 chrony util-linux coreutils procps \
+  libcap2-bin openssh-client git
+
+# 복원된 프로젝트 루트에서 새 venv 생성; 기존 venv를 이동해 재사용하지 않음
+python3 -m venv .venv
+.venv/bin/python -m pip install --no-deps -e .
+```
+
+현재 `.venv/bin/netdoctor-agent` shebang은 현재 venv를 가리킨다. 다른 경로로 재설치하면 venv를 다시 생성한다. editable 설치 시 build isolation이 요구하는 setuptools>=68 등 build backend를 승인된 패키지 공급원에서 확보해야 한다. 독립 wheel만 설치해 루트 밖에서 실행하는 배포 방식은 검증하지 않았으며, config/data/scripts/fixtures의 포함·경로도 별도 확인이 필요하다. 현재 기준은 프로젝트 루트의 모듈 실행 또는 editable 설치다.
+
+TShark는 일반 운영 계정이 wireshark 그룹에 속하고 dumpcap이 `cap_net_admin,cap_net_raw=eip`를 가져야 한다. 현재 두 조건을 읽기 전용으로 확인했다. 새 호스트에서만 필요한 경우 아래를 수행하고 새 로그인 세션으로 확인한다.
+
+```bash
+sudo dpkg-reconfigure wireshark-common
+sudo usermod -aG wireshark "$USER"
+# 새 로그인 후
+id -nG
+getcap /usr/bin/dumpcap
+```
+
+현재 시간 동기화는 정상이다. 새 설치에서는 chrony source·정책을 별도 운영 기준에 따라 복원하고 상태를 검증하며, 과거 NTS 복구 보고서를 이유로 현재 설정을 재작성하지 않는다.
+
+## 5. 실제 운영 설정과 과거 예제
+
+| 항목 | 현재 실제 운영 | 구분 |
+|---|---|---|
+| SERVER-C / Interface | 192.168.0.4 / enp1s0, Ethernet100Mbps Full | 실제 현재 관측 |
+| SERVER-B | API192.168.0.3:8000, Dashboard3001, iperf35201 | 현재 승인 대상; 서비스 응답 근거는 기존#52 검증 |
+| `/etc/netdoctor-agent.env` | server URL은 http://192.168.0.3:8000, API Key 설정 존재, data dir가 현재 프로젝트/data와 일치 | root 소유0600 확인. 비밀값은 읽어 출력하거나 문서에 넣지 않음 |
+| `config.yaml` | iperf_host=null, enabled=false, allowlist .3 | 일반 운영 기본; Probe도 기본false이며 L1/L2는 항상 진단 구간에 포함 |
+| `config.iperf-current.yaml` | host .3:5201, allowlist .3, enabled=false, TCP5/UDP2Mbps·각3초 | 현재 대상의 선택 시험 프로파일, 미추적 파일 |
+| `.env.example` | 현재 API 주소를 예시로 사용 | 실제 인증 파일이 아니며 자동 로드되지 않음 |
+| `config.iperf-smoke.yaml` | host/allowlist .201 | 과거 기록용 프로파일. 현재 시험·최종 시연에서 사용하지 않음 |
+| fixtures/역사 보고서/실험 원본의 .201/.202·wlp1s0 | 이전 환경을 나타내는 값 | 일괄 치환하지 않음. 승인되지 않은 구주소에 API Key를 전송하지 않음 |
+| README 일부 본문 | 기본allowlist .201, 구 smoke 실행, Timer enable 예제, 과거 fault 도구 설명이 남아 있음 | 현재 운영 절차는 이 문서·최신 상세 보고서·실제 코드를 우선함 |
+
+`config.yaml`은 제한된 flat YAML만 지원한다. `.env`와 `/etc/netdoctor-agent.env`를 일반 Python CLI가 자동으로 읽지는 않는다. systemd는 EnvironmentFile을 읽는다. 환경에는 NETDOCTOR_SERVER_URL/NETDOCTOR_API_KEY/NETDOCTOR_DATA_DIR가 필요하지만 **값을 shell history·보고서·공개 출력에 넣지 않는다.**
+
+설치/복원 순서는 소스 작업트리·필요한 private data 복원 → 기존 Agent ID 복원 → 보호된 환경 파일 복원 → 권한 확인 → unit 설치 → Timer disabled 확인이다. **ID 파일 복원 전에 info/status/diagnose를 실행하면 새 ID를 만들 수 있다.** 복제한 구 호스트와 새 호스트를 같은 ID로 동시에 운영하지 않는다.
+
+```bash
+# 복원 후 프로젝트 루트에서; ID 값 자체를 출력하지 않음
+test -s data/agent-id
+stat -c '%a' data/agent-id
+
+# 새 호스트에서 unit 설치가 필요한 경우만
+sudo bash scripts/install_service.sh
+sudo systemctl disable --now netdoctor-agent.timer
+systemctl is-enabled netdoctor-agent.timer
+```
+
+install_service.sh는 unit 설치와 daemon-reload를 하며 Timer를 자동 활성화하지 않는다. 현재 설치된 서비스는 프로젝트 루트에서 `/usr/bin/python3 -m netdoctor.main diagnose`, 운영 계정·wireshark 보조 그룹·EnvironmentFile·TimeoutStartSec180으로 실행된다. `ProtectSystem=strict`, `ProtectHome=read-only`, 데이터 디렉터리 쓰기 허용을 사용한다. Timer는15분 주기 정의가 있어도 현재 disabled/inactive이며 활성화하지 않는다. oneshot 서비스의 inactive는 정상 대기 상태다.
+
+## 6. 실행 모드와 최종 시연 순서
+
+### A. 기본 시연 — 기존 #52 자료를 사용한 재현
+
+이번 단계에서 가능한 시연은 기존 원본을 읽는 방식이다. 새 Measurement·네트워크 실험이 생기지 않는다. 보고서에서 API Key·MAC·실제 Agent ID·개인 hostname을 노출하지 않는다.
+
+1. 프로젝트 루트·현재 commit과 작업트리 분류를 확인한다.
+2. Timer/Pending/qdisc/시간 상태를 확인한다.
+3. 기존 데이터 manifest를 검증한다.
+4. #52 저장·GET 일치·구간 Counter·L1/L2 분석·Rule/AI/Score 기록을 출력한다.
+5. 현재 자료가 2026-11-30 실측 기록임을 밝히고, 현재 시각의 신규 시험처럼 설명하지 않는다.
+
+```bash
+git branch --show-current
+git rev-parse --short HEAD
+git status --short
+systemctl is-enabled netdoctor-agent.timer
+systemctl is-active netdoctor-agent.timer
+timedatectl show -p NTPSynchronized
+chronyc tracking
+tc qdisc show dev enp1s0
+find data/pending -maxdepth 1 -type f -name '*.json' -printf '%f\n'
+
+(cd data/validation/link_layer_integration_2026-11-30 && sha256sum -c SHA256SUMS)
+
+.venv/bin/python - <<'PY'
+import json
+from pathlib import Path
+p = Path('data/validation/link_layer_integration_2026-11-30')
+s = json.loads((p / 'integration_summary.json').read_text())
+x = s['link_layer']
+print('기존 실측 기록 / Measurement:', s['measurement_id'])
+print('POST/GET:', s['post_http_status'], s['fields_match'])
+print('L1:', x['interface'], x['carrier'], x['operstate'], x['speed_mbps'], x['duplex'])
+print('구간:', x['sample_started_at'], x['sample_finished_at'], x['duration_seconds'])
+print('구간 유효:', x['counter_interval_valid'], x['counter_invalid_reason'])
+print('Counter 시작:', x['counters_before'])
+print('Counter 종료:', x['counters_after'])
+print('Counter 증가:', x['counters_delta'])
+print('계층:', s['network_layer_policy'], s['layer_results'])
+print('Rule/AI/Score:', s['rule_severity'], s['ai_available'], s['health_score']['score'], s['health_score']['quality'])
+PY
+```
+
+이 명령 예시 중 데이터 출력·시연 블록은 이번 문서 작성에서 다시 실행하지 않았으며, 기존 검증 파일을 근거로 작성했다. `find` 결과가 비어야 Pending0이다. Timer inactive 명령은 정상 대기여도 nonzero일 수 있으므로 이를 임의의 서비스 실패로 해석하지 않는다.
+
+### B. 향후 별도로 승인된 신규 실측 시연
+
+아래는 **이번에 실행하지 않은 향후 명령**이다. 등록·Measurement POST 및 Pending 재전송이 발생할 수 있으므로 기존#52 자료 시연과 구분한다. 먼저 Pending0·현재 B주소·시간·비부하 상태를 확인하고, 이전 POST/AI 처리가 종료된 뒤1회만 실행한다.
+
+일반 설치 서비스의 일회 실행은 다음과 같으며 Probe/iperf는 기본skipped다.
+
+```bash
+sudo systemctl start netdoctor-agent.service
+```
+
+정확한 현재 환경파일을 읽고 Probe까지 포함하려면 영구 unit을 바꾸지 않는 별도 transient 실행을 사용할 수 있다. 이 명령도 새 진단·업로드를 발생시킨다.
+
+```bash
+release_project=$(pwd)
+sudo systemd-run --unit="netdoctor-demo-$(date +%Y%m%d-%H%M%S)" \
+  --wait --collect --pipe \
+  --property="User=$USER" --property=SupplementaryGroups=wireshark \
+  --property="WorkingDirectory=$release_project" \
+  --property=EnvironmentFile=/etc/netdoctor-agent.env \
+  --property=Type=oneshot \
+  --property=TimeoutStartSec=180 \
+  /usr/bin/python3 -m netdoctor.main diagnose --with-tcp-probe
+```
+
+iperf3까지 필요한 미래 시연은 승인된 현재 프로파일 `--config config.iperf-current.yaml --with-throughput`를 사용하고 기존 B의10Mbps/최대10초 보호 정책을 유지한다. 구 `.201` smoke 프로파일을 선택하지 않는다. 운영 Agent의 각 duration 허용 범위는1~5초이고 기본3초다. LAB 평가 최소실측5초를 검증하려면 별도 검토된5초 프로파일과 실제 duration 확인이 필요하다. 이전6초 기준선 실행기의 설정을 운영 config에 그대로 넣으면 validator에 거부된다. 새 설정은 이번에 만들지 않았다.
+
+신규 실측 확인 순서는 POST 상태·신규 응답ID → 같은ID 독립GET → 새 link_layer·기존 metrics 일치 → `network-layers?policy_version=network-layer-v1.1` → Rule/AI/Health Score/History → Pending0·qdisc·route·시간·잔여프로세스다. 시각은 +00:00과Z의 문자열 모양 대신 실제 시점으로 비교한다. 기본policy는v1이므로 새L1/L2 분석에v1.1을 명시한다. 인증 조회는 보호된 환경에서 수행하고 Key를 command line이나 문서에 적지 않는다.
+
+## 7. 장애 실험 실행과 복구
+
+현재 운영 enp1s0의 pfifo_fast에 대한 원상 복구를 입증한 물리 장애 도구는 없다. legacy fault_test.sh의 latency/loss/mixed/reset은 운영 Interface에서 차단된다. `normal`도 실제 진단·업로드를 수행하므로 단순 조회용 명령이 아니다. **운영 NIC의 tc qdisc 삭제/replace, legacy reset, 안전장치 우회는 시연 절차에 포함하지 않는다.**
+
+실험이 별도 승인된 경우에만 private Namespace/veth 도구를 사용한다. 아래 명령들은 이번 단계에서 실행하지 않았다.
+
+```bash
+release_lab_root=$(mktemp -d /tmp/netdoctor-lab-demo.XXXXXXXX)
+# 각 output은 미리 존재하지 않는 새 디렉터리여야 한다.
+sudo python3 scripts/network_lab.py NORMAL --verify-only --output "$release_lab_root/check"
+sudo cat "$release_lab_root/check/result.json"
+```
+
+먼저 verify-only의 exit code와 `result.json`의 success/cleanup_verified를 확인한다. 실패 시 다음 실행은 중단한다. 이후 별도 승인한 조건 하나를 선택해 새 output으로 한 번 실행한다. 예시는 다음과 같다.
+
+```bash
+# 검증 성공을 확인한 뒤, 승인된 조건 하나만 선택
+release_lab_condition=DELAY
+sudo python3 scripts/network_lab.py "$release_lab_condition" --bandwidth-mbps 3 \
+  --duration-seconds 6 --output "$release_lab_root/selected"
+sudo cat "$release_lab_root/selected/result.json"
+```
+
+Lab의 sudo 실행 산출물은 root 소유 private 디렉터리이므로 필요한 조회도 sudo로 수행한다. 한 실행마다 결과·원본 로그·복구를 확인한 뒤 다음 조건을 선택한다. 조건은 NORMAL, DELAY100ms, JITTER50ms20ms, LOSS5%, BANDWIDTH_LIMIT의TBF3Mbps+netem child다. 기본 BANDWIDTH 값은1Mbps이므로 과거3Mbps와 비교할 때 명시 옵션이 필요하다. JITTER_HIGH100ms50ms도 지원하지만 기존 양성3세트가 있으므로 기본 시연에서 추가 반복하지 않는다.
+
+도구는 격리된 PID/network/mount namespace와 private/run을 요구한다. 자체 veth와 qdisc만 조작하고 기존 설정/통계를 저장하며 예상하지 못한 root/child/parent/filter에는 삭제를 거부한다. TCP와 UDP는 protocol별 one-off Listener, 준비상태·이전 세션 종료 확인, Client/Listener 로그를 사용한다. TCP5/UDP2Mbps 순차, Listener10Mbps/최대10초, 실험 전체90초 제한과중복flock을 유지한다. 격리결과에는 측정하지 않은Gateway/DNS/HTTP를 만들어 넣지 않으며 운영 DB로 업로드하지 않는다.
+
+정상 종료와 처리 가능한 오류에서는 qdisc 복구·소유 veth/namespace 삭제를 검사한다. 중단 시에는 해당 실험의 Ctrl-C/정상 TERM과 watchdog 종료를 기다리고 result/cleanup/timeline·Listener/Client 로그를 보존한다. trap만으로 SIGKILL·호스트 장애의 종료 로그까지 보장하지 않는다. 정리가 실패했거나 결과를 확인할 수 없으면 후속 실험을 중단한다. 전체 Python/iperf 프로세스를 일괄 종료하거나 불명 namespace·운영 qdisc를 임의 삭제하지 않는다.
+
+복구 확인은 운영 NIC의 qdisc·route·link 전후 동일, 잔여 시험 프로세스·Namespace/veth 없음, lock 해제, 시간 정상, Timerdisabled/Pending0이다. 읽기 명령 예시는 다음과 같다.
+
+```bash
+tc qdisc show dev enp1s0
+ip -br link
+ip route
+ip netns list
+pgrep -a -x iperf3
+pgrep -a -x dumpcap
+pgrep -a -x tshark
+```
+
+호스트의 `ip netns list`만 비었다고 private namespace 내부까지 정상 정리됐다고 단정하지 않는다. Worker의 cleanup 결과와 관련 process/mount 수명 관리 근거를 함께 사용한다. 실물 Ethernet 장애 시험은 관리 연결 보호와 정확한 원본 qdisc 복구가 별도로 검증될 때까지 미지원이다.
+
+## 8. Pending·재설치·운영 복구의 한계
+
+일반 CLI `diagnose`는 등록 → 측정 → Pending저장 → Pending전체 업로드를 실행한다. `upload`도 Queue전체를 시도한다. 서버가 저장한 뒤 응답만timeout이면 일반CLI는 보관된파일을다시전송할수있다. **자동idempotency·서버저장reconciliation은 일반upload_pending에 구현되지 않았다.** #51/#52 검증실행기의 Agent ID/timestamp 대조를 제품CLI의 기능으로 오인하지 않는다.
+
+POST Timeout 또는 Pending>0이면 먼저 재진단/재전송을 멈추고 해당 timestamp의 서버 저장 여부를 읽기 전용으로 대조한다. 원본 Pending을 보존한 채 저장확인/미저장을 구분하고, 그 뒤에만 검토된 단일 처리를 진행한다. 서버 저장 불명 자료를 삭제하거나 일괄 재전송하지 않는다. 기존 파일을 보존하고 중복 여부를 기록하는 절차가 우선이다.
+
+CLI diagnose는 일부 수집·업로드 실패에도 exit0일 수 있다. systemd 성공 또는 Health Score100만으로 전체 Collector/POST 성공을 판단하지 않는다. `collector_status`, Pending, 서버의실제ID와GET, Scorequality를 함께 확인한다. TimeoutStartSec180은 현재 기본 서비스 값이며, iperf 추가와 긴 AI응답이 겹치는 미래 시연에서는 전체 소요시간 여유를 별도로 검토해야 한다. 이번에 Timeout·AI·Score 정책은 변경하지 않았다.
+
+재설치 전에는 현재 작업트리(미커밋·미추적 포함), Git 이력, config와 승인된프로파일, Agent ID, Pending, 실험 원본·SHA256SUMS를 private 위치에 보존한다. `.venv`와 cache를 재설치할 수 있는 파일과 구분한다. 보호된 인증 파일은 공개 소스 아카이브·Git patch·화면출력에 넣지 않는다. 백업 위치는 새 디렉터리로 만들고 복원 전에 원본 manifest를 검증하며 기존 자료를 덮어쓰지 않는다.
+
+이전 환경으로 되돌릴 때도 source/설정/ID/data를 함께 대조한다. `git reset --hard`, `git clean`, uninstall·프로젝트 삭제를 복구의 기본 명령으로 사용하지 않는다. uninstall_service.sh는 unit을 제거하지만 data를 보존하는 별도 운영 작업이며 이번에 실행하지 않았다.
+
+## 9. 남아 있는 기술적 한계
+
+- 현재 작업트리와 HEAD의 운영 주소/프로파일/일부테스트 차이가 릴리스 재현성의 남은 문제다. 독립 배포 묶음·tag·새호스트 복원 검증은 미완료다.
+- README의 구주소·Timer 활성화·이전 fault 설명을 최종 운영 문서와 정합화할 필요가 있다. 이번에는 이준비문서에서 차이를 명시했고 기존파일을 수정하지 않았다.
+- Cloudflare UDP connection_refused의 위치·원인은 미확정이다. DNS RCODE REFUSED와 구분하며 ISP/공유기/서버 방화벽을 단정하지 않는다.
+- 기존 TShark는 짧은 단일HTTP트래픽의 저표본이며 Probe는 별도범위다. 기존Health Score의 LOW_CONFIDENCE를 임의 상향하지 않는다.
+- L1/L2는 순간상태와 netdev전체Counter다. reset의 모든 형태를 검출하거나 케이블/스위치 원인과 end-to-end 손실을 확정하지 못한다.
+- L5/L6 독립평가, IPv6/정책routing 전체관측, TLS/certificate 진단, 분산Agent동시성은 이릴리스의 검증범위가 아니다.
+- iperf 제한시험·Namespace결과는 링크최대대역폭 측정이 아니다. UDP receiver sequence counter를 성공도착패킷 수로 해석하지 않는다.
+- #43/JITTER-03의 과거근본원인은 미확정이며 기록·null·부분성공을 유지한다. 현재 Listener 개선이 과거원인을 증명하지 않는다.
+- 일반CLI 업로드중복가능성, exit0 해석, 긴진단의서비스Timeout은 운영절차로 구분한다.
+- 설치가능성은 현재Linux환경·패키지/권한·기존실측기록에 근거하며, 이번에 새호스트 설치나 wheel배포를 수행한것은 아니다.
+
+## 10. 이번 상태 정리의 결과
+
+운영은 Timerdisabled/inactive, Agentoneshot inactive, Pending0, enp1s0 pfifo_fast, 현재IP/route 유지, NTPsynchronized=yes·LeapNormal이다. 패키지경로·버전, dumpcap capability, 보호환경파일의 존재·모드·설정유무만 확인했고 비밀값·개인식별값은 문서에 기록하지 않았다.
+
+5개기존manifest의883항목이 전부 일치했다. data1069파일과기존작업파일의변경없음도해시로점검한다. 최신177개PASS기록은 #52통합때의결과이며 문서만쓰는이번작업에서불필요하게테스트/실측을반복하지않았다. 기존미커밋변경을삭제하거나자동커밋하지않았다.
+
+최종 **WARNING**은 기능실패가 아니라 **깨끗한릴리스묶음의재현성·구문서정리·일반Queue중복처리한계**가 남아있음을뜻한다. 현재환경의기능개발종료와기존#52자료를이용한최종시연은가능하다.

@@ -1,0 +1,38 @@
+{
+  "label": "NORMAL-02",
+  "protocol": "tcp",
+  "timestamp": "2026-10-13T11:44:39.676780+00:00",
+  "command": [
+    "/usr/bin/iperf3",
+    "-4",
+    "-c",
+    "192.168.0.201",
+    "-p",
+    "5201",
+    "-P",
+    "1",
+    "-t",
+    "3",
+    "-b",
+    "5M",
+    "-J",
+    "--connect-timeout",
+    "2000"
+  ],
+  "target_bitrate_mbps": 5,
+  "duration_requested_s": 3,
+  "exit_code": 0,
+  "status": "ok",
+  "error": null,
+  "details": {
+    "receiver_mbps": 5.23560425528657,
+    "sender_mbps": 5.23909562659239,
+    "retransmissions": 1,
+    "sender_duration_s": 3.002167,
+    "receiver_duration_s": 3.004169
+  },
+  "raw_json": "raw/NORMAL-02_tcp.json",
+  "elapsed_s": 3.0446055220090784,
+  "raw_json_valid": true,
+  "iperf_version": "iperf 3.20"
+}

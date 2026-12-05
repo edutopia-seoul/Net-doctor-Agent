@@ -1,0 +1,17 @@
+[
+  [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "nd-client",
+    "root",
+    "handle",
+    "10:",
+    "netem",
+    "limit",
+    "1000",
+    "loss",
+    "5%"
+  ]
+]

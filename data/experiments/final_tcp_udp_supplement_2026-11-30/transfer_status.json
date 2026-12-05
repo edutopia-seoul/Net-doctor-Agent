@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-11-29T15:47:27.830514+00:00",
+  "server_b": "192.168.0.3",
+  "ssh_user_attempted": "ikeawolf",
+  "ssh_options": [
+    "BatchMode=yes",
+    "StrictHostKeyChecking=yes",
+    "ConnectTimeout=3",
+    "ConnectionAttempts=1"
+  ],
+  "error": "No ED25519 host key is known for 192.168.0.3 and you have requested strict checking. Host key verification failed.",
+  "success": false,
+  "server_b_project_path": null,
+  "server_b_checksum_verification": null,
+  "ssh_or_firewall_configuration_changed": false,
+  "manual_transfer_instructions": "FINAL_TCP_UDP_SUPPLEMENT_AGENT.md"
+}

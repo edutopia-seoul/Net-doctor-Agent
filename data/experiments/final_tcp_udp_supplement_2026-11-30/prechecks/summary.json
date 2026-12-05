@@ -1,0 +1,16 @@
+{
+  "verify_only_conditions": [
+    "NORMAL",
+    "DELAY",
+    "JITTER",
+    "JITTER_HIGH",
+    "LOSS",
+    "BANDWIDTH_LIMIT"
+  ],
+  "normal_client_logs": true,
+  "controlled_error_logs": true,
+  "controlled_error_cleanup_verified": true,
+  "host_unchanged": true,
+  "lock_released": true,
+  "success": true
+}

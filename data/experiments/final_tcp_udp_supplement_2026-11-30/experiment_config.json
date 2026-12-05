@@ -1,0 +1,78 @@
+{
+  "dataset_version": "netdoctor-tcp-udp-supplement-v1",
+  "planned_at": "2026-11-29T15:41:44.433103+00:00",
+  "source_dataset": "data/experiments/final_tcp_udp_validation_2026-11-29",
+  "source_checksum_verified_entries": 254,
+  "scope": "isolated_veth",
+  "physical_ethernet_measurement": false,
+  "server_c": "192.168.0.4",
+  "server_b": "192.168.0.3",
+  "physical_interface": "enp1s0",
+  "physical_interface_untouched": true,
+  "iperf_version": "iperf 3.20 (cJSON 1.7.15)",
+  "direction": "agent_to_target",
+  "client": "198.18.0.1",
+  "target": "198.18.0.2",
+  "target_port": 5201,
+  "tcp_target_mbps": 5,
+  "udp_target_mbps": 2,
+  "requested_duration_seconds": 6,
+  "streams": 1,
+  "contract": "iperf-summary-v1",
+  "listener_policy": {
+    "one_off_per_protocol": true,
+    "max_duration_seconds": 10,
+    "max_bitrate_mbps": 10,
+    "readiness": "LISTEN socket inspection; no synthetic TCP control connection",
+    "previous_session_completion": "wait for one-off listener process exit before starting next listener"
+  },
+  "conditions": {
+    "NORMAL": null,
+    "DELAY": {
+      "delay_ms": 100
+    },
+    "JITTER": {
+      "delay_ms": 50,
+      "jitter_ms": 20
+    },
+    "LOSS": {
+      "loss_pct": 5
+    },
+    "BANDWIDTH": {
+      "tbf_rate_mbps": 3,
+      "tbf_burst": "16kb",
+      "tbf_latency_ms": 100,
+      "netem_child_limit_packets": 100,
+      "netem_child_delay_ms": 0
+    },
+    "JITTER_HIGH": {
+      "delay_ms": 100,
+      "jitter_ms": 50
+    }
+  },
+  "missing_sets": [
+    "NORMAL-04",
+    "NORMAL-05",
+    "DELAY-04",
+    "DELAY-05",
+    "JITTER-04",
+    "JITTER-05",
+    "LOSS-03",
+    "LOSS-04",
+    "LOSS-05",
+    "BANDWIDTH-03",
+    "BANDWIDTH-04",
+    "BANDWIDTH-05"
+  ],
+  "high_jitter_sets": [
+    "JITTER_HIGH-01",
+    "JITTER_HIGH-02",
+    "JITTER_HIGH-03"
+  ],
+  "stop_on_error": true,
+  "old_failure_root_causes": {
+    "Measurement_43": "unconfirmed",
+    "JITTER-03": "unconfirmed"
+  },
+  "production_uploads_planned": 0
+}

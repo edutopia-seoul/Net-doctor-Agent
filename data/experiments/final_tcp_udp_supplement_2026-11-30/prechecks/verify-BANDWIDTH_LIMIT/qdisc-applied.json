@@ -1,0 +1,77 @@
+{
+  "qdiscs": [
+    {
+      "kind": "tbf",
+      "handle": "1:",
+      "root": true,
+      "refcnt": 9,
+      "options": {
+        "rate": 375000,
+        "burst": "16Kb/1",
+        "mpu": 0,
+        "lat": 100000,
+        "linklayer": "ethernet"
+      }
+    },
+    {
+      "kind": "netem",
+      "handle": "10:",
+      "parent": "1:1",
+      "options": {
+        "limit": 100,
+        "seed": 8220506584072976318,
+        "ecn": false,
+        "gap": 0
+      }
+    }
+  ],
+  "statistics": [
+    {
+      "kind": "tbf",
+      "handle": "1:",
+      "root": true,
+      "refcnt": 9,
+      "options": {
+        "rate": 375000,
+        "burst": 16383,
+        "lat": 100000
+      },
+      "bytes": 0,
+      "packets": 0,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0
+    },
+    {
+      "kind": "netem",
+      "handle": "10:",
+      "parent": "1:1",
+      "options": {
+        "limit": 100,
+        "seed": 8220506584072976318,
+        "ecn": false,
+        "gap": 0
+      },
+      "bytes": 0,
+      "packets": 0,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0
+    }
+  ],
+  "classes": [
+    {
+      "class": "tbf",
+      "handle": "1:1",
+      "parent": "1:",
+      "leaf": "0x10"
+    }
+  ],
+  "filters": [],
+  "ingress_filters": [],
+  "egress_filters": []
+}

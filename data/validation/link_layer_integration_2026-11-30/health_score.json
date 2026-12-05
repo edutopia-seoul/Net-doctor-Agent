@@ -1,0 +1,125 @@
+{
+  "measurement_id": 52,
+  "score_version": "health-score-v1.1",
+  "config_hash": "96d12b4a02c4859be65fa65ffb56e1bcda6bd6d60f9098f75c75602380f71ed1",
+  "weights": {
+    "dns": 0.15,
+    "tcp": 0.2,
+    "http": 0.2,
+    "local": 0.2,
+    "internet": 0.25
+  },
+  "overall": {
+    "score": 100.0,
+    "severity": "normal",
+    "base_severity": "normal",
+    "status": "normal",
+    "guard_triggered": [],
+    "guard_reason": null,
+    "available": true,
+    "coverage": 0.95,
+    "included_weight": 1.0,
+    "quality": "low_confidence",
+    "notes": [
+      "측정 범위/표본 제한이 있습니다. 점수는 수집된 지표에 대한 평가입니다.",
+      "작은 표본 Category가 있어 Overall 해석 신뢰도가 낮습니다."
+    ]
+  },
+  "categories": {
+    "dns": {
+      "score": 100.0,
+      "severity": "normal",
+      "available": true,
+      "coverage": 0.6667,
+      "quality": "partial",
+      "low_sample": false,
+      "sample_size": null,
+      "evidence": {
+        "dns.google_ms": 61.0,
+        "dns.system_ms": 27.0
+      },
+      "missing_metrics": [
+        "dns.cloudflare_ms"
+      ],
+      "notes": [
+        "dns 수집 상태: partial (성능 감점과 구분)",
+        "결측·유효하지 않은 지표는 점수 입력에서 제외합니다."
+      ],
+      "deductions": []
+    },
+    "tcp": {
+      "score": 100.0,
+      "severity": "normal",
+      "available": true,
+      "coverage": 1.0,
+      "quality": "low_sample",
+      "low_sample": true,
+      "sample_size": 26,
+      "evidence": {
+        "tcp.rst": 0.0,
+        "tcp.zero_window": 0.0,
+        "tcp.duplicate_ack": 0.0,
+        "tcp.captured_packets": 26.0,
+        "tcp.retransmission_pct": 0.0
+      },
+      "missing_metrics": [],
+      "notes": [
+        "TCP 유효 표본이 50개 미만이거나 확인되지 않아 해석 신뢰도가 낮습니다."
+      ],
+      "deductions": []
+    },
+    "http": {
+      "score": 100.0,
+      "severity": "normal",
+      "available": true,
+      "coverage": 1.0,
+      "quality": "complete",
+      "low_sample": false,
+      "sample_size": null,
+      "evidence": {
+        "http.tls_ms": 103.575,
+        "http.ttfb_ms": 300.274,
+        "http.total_ms": 300.933,
+        "http.connect_ms": 110.06,
+        "http.status_code": 200.0
+      },
+      "missing_metrics": [],
+      "notes": [],
+      "deductions": []
+    },
+    "local": {
+      "score": 100.0,
+      "severity": "normal",
+      "available": true,
+      "coverage": 1.0,
+      "quality": "complete",
+      "low_sample": false,
+      "sample_size": null,
+      "evidence": {
+        "gateway_ping.avg_rtt_ms": 0.374,
+        "gateway_ping.packet_loss_pct": 0.0
+      },
+      "missing_metrics": [],
+      "notes": [],
+      "deductions": []
+    },
+    "internet": {
+      "score": 100.0,
+      "severity": "normal",
+      "available": true,
+      "coverage": 1.0,
+      "quality": "complete",
+      "low_sample": false,
+      "sample_size": null,
+      "evidence": {
+        "internet_ping.avg_rtt_ms": 0.75,
+        "internet_ping.packet_loss_pct": 0.0
+      },
+      "missing_metrics": [],
+      "notes": [],
+      "deductions": []
+    }
+  },
+  "top_causes": [],
+  "created_at": "2026-11-29T17:49:21.167028Z"
+}

@@ -1,0 +1,23 @@
+{
+  "protocol": "udp",
+  "command": [
+    "ip",
+    "netns",
+    "exec",
+    "nd-server",
+    "iperf3",
+    "-s",
+    "-1",
+    "-B",
+    "198.18.0.2",
+    "-p",
+    "5201",
+    "--forceflush",
+    "--server-bitrate-limit",
+    "10M",
+    "--server-max-duration",
+    "10"
+  ],
+  "started_at": "2026-11-29T15:45:19.208031+00:00",
+  "pid": 46
+}

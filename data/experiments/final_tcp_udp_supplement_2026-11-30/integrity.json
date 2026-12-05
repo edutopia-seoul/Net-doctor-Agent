@@ -1,0 +1,12 @@
+{
+  "source_dataset": "final_tcp_udp_validation_2026-11-29",
+  "source_manifest_sha256": "d30f8508f4e8c1d63345baf3e2d6bbf510b7525ba06466214b549a251bfcdd88",
+  "source_manifest_verified_entries": 254,
+  "source_data_files_unchanged": 436,
+  "new_isolated_sets": 15,
+  "new_raw_protocol_runs": 30,
+  "new_contract_fields_per_record": 27,
+  "raw_stdout_and_stderr_present": true,
+  "sha256sums_scope": "All regular files recursively in this new dataset except SHA256SUMS itself. Historical and new manifests are separate.",
+  "remote_verification_performed": false
+}

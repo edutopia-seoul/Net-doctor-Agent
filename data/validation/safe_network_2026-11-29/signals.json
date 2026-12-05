@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "case": "term-worker",
+      "exit": 1,
+      "duplicate_rejected": true,
+      "namespace_processes_remaining": [],
+      "lock_released": true,
+      "stdout": "{\"condition\": \"DELAY\", \"started_at\": \"2026-11-29T12:28:57.165888+00:00\", \"scope\": \"isolated_veth\", \"physical_ethernet_measurement\": false, \"success\": false, \"error\": \"Lab interrupted by signal 15\", \"cleanup_verified\": true, \"finished_at\": \"2026-11-29T12:28:57.359784+00:00\"}\n",
+      "stderr": "",
+      "result": {
+        "condition": "DELAY",
+        "started_at": "2026-11-29T12:28:57.165888+00:00",
+        "scope": "isolated_veth",
+        "physical_ethernet_measurement": false,
+        "success": false,
+        "error": "Lab interrupted by signal 15",
+        "cleanup_verified": true,
+        "finished_at": "2026-11-29T12:28:57.359784+00:00"
+      }
+    },
+    {
+      "case": "kill-worker",
+      "exit": -9,
+      "duplicate_rejected": true,
+      "namespace_processes_remaining": [],
+      "lock_released": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "case": "kill-unshare",
+      "exit": -9,
+      "duplicate_rejected": true,
+      "namespace_processes_remaining": [],
+      "lock_released": true,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "host_unchanged": {
+    "links": true,
+    "route": true,
+    "qdisc": true,
+    "netns": true
+  }
+}

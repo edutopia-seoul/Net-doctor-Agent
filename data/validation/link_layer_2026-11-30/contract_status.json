@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-11-29T17:07:27.716679+00:00",
+  "url": "http://192.168.0.3:8000/openapi.json",
+  "actual_metrics_fields": [
+    "gateway_ping",
+    "internet_ping",
+    "dns",
+    "traceroute",
+    "http",
+    "tcp",
+    "throughput"
+  ],
+  "link_layer_present": false,
+  "mapping_implemented": false,
+  "diagnose_integrated": false,
+  "new_measurement_id": null,
+  "blocker": "L1/L2 field names, types, states and interval contract absent from deployed OpenAPI",
+  "core_commit": "09acc7e325412869622998dbe0f57d20a7acacf2"
+}

@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-11-29T15:46:12.746596+00:00",
+  "host_comparisons": {
+    "links": true,
+    "routes": true,
+    "qdisc": true,
+    "namespaces": true,
+    "iperf_processes": true
+  },
+  "lock_reacquired": true,
+  "timer_enabled": "disabled",
+  "timer_active": "inactive",
+  "time_sync": "yes",
+  "chrony_tracking": "Reference ID    : A29FC801 (time.cloudflare.com)\nStratum         : 4\nRef time (UTC)  : Sun Nov 29 15:42:14 2026\nSystem time     : 0.000039888 seconds slow of NTP time\nLast offset     : -0.000117567 seconds\nRMS offset      : 0.000104490 seconds\nFrequency       : 18.370 ppm slow\nResidual freq   : -0.000 ppm\nSkew            : 0.018 ppm\nRoot delay      : 0.138429761 seconds\nRoot dispersion : 0.001260783 seconds\nUpdate interval : 1031.7 seconds\nLeap status     : Normal",
+  "pending_count": 0,
+  "all_host_comparisons_pass": true
+}

@@ -1,0 +1,7 @@
+{
+  "deployed_openapi_snapshot": "openapi.json",
+  "dns_valid": true,
+  "tcp_valid": true,
+  "probe_valid": true,
+  "schema_version": "1.0"
+}

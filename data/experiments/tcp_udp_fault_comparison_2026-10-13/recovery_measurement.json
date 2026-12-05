@@ -1,0 +1,33 @@
+[
+  {
+    "label": "RECOVERY-01",
+    "condition": "RECOVERY",
+    "timestamp": "2026-10-13T11:46:17.634365+00:00",
+    "environment_valid": true,
+    "tcp_timestamp": "2026-10-13T11:46:17.676910+00:00",
+    "tcp_sender_mbps": 5.240947837230674,
+    "tcp_receiver_mbps": 5.2374295816154,
+    "tcp_retransmits": 1,
+    "tcp_sender_duration_s": 3.001106,
+    "tcp_receiver_duration_s": 3.003122,
+    "tcp_exit_code": 0,
+    "tcp_status": "ok",
+    "tcp_error": null,
+    "tcp_raw_json": "raw/RECOVERY-01_tcp.json",
+    "udp_timestamp": "2026-10-13T11:46:21.813198+00:00",
+    "udp_sender_mbps": 2.003558492342976,
+    "udp_receiver_mbps": 2.002454066195838,
+    "udp_jitter_ms": 1.6656276474713712,
+    "udp_lost_packets": 0,
+    "udp_total_packets": 519,
+    "udp_sender_packets": 519,
+    "udp_total_packets_source": "end.sum_received.packets",
+    "udp_loss_pct": 0,
+    "udp_sender_duration_s": 3.000709,
+    "udp_receiver_duration_s": 3.002364,
+    "udp_exit_code": 0,
+    "udp_status": "ok",
+    "udp_error": null,
+    "udp_raw_json": "raw/RECOVERY-01_udp.json"
+  }
+]

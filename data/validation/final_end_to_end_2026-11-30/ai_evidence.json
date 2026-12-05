@@ -1,0 +1,805 @@
+{
+  "measurement_id": 53,
+  "source": "stored GET diagnosis after new Measurement POST; no AI-analysis POST used",
+  "available": true,
+  "new_stored_v2": true,
+  "explanation_source": "ollama",
+  "measured_facts": [
+    "link_layer.contract_version=link-layer-v1",
+    "link_layer.interface=enp1s0",
+    "link_layer.status=ok",
+    "link_layer.sample_started_at=2026-11-30T00:28:20.876357Z",
+    "link_layer.sample_finished_at=2026-11-30T00:29:13.874328Z",
+    "link_layer.duration_seconds=52.99797579799997",
+    "link_layer.operstate=up",
+    "link_layer.speed_mbps=100.0",
+    "link_layer.duplex=full",
+    "gateway_ping.min_rtt_ms=0.33",
+    "gateway_ping.avg_rtt_ms=0.405",
+    "gateway_ping.max_rtt_ms=0.521",
+    "gateway_ping.packet_loss_pct=0.0",
+    "gateway_ping.jitter_ms=0.085",
+    "internet_ping.min_rtt_ms=0.552",
+    "internet_ping.avg_rtt_ms=0.824",
+    "internet_ping.max_rtt_ms=2.25",
+    "internet_ping.packet_loss_pct=0.0",
+    "internet_ping.jitter_ms=0.265",
+    "dns.system_ms=25.0",
+    "dns.google_ms=54.0",
+    "dns.resolved_ip=172.66.147.243",
+    "traceroute.hop_count=12",
+    "http.dns_ms=28.557",
+    "http.connect_ms=90.143",
+    "http.tls_ms=85.472",
+    "http.ttfb_ms=239.55",
+    "http.total_ms=239.763",
+    "http.status_code=200",
+    "tcp.captured_packets=26",
+    "tcp.retransmissions=0",
+    "tcp.retransmission_pct=0.0",
+    "tcp.duplicate_ack=0",
+    "tcp.rst=0",
+    "tcp.zero_window=0",
+    "throughput.udp_jitter_ms=0.056575318537256065",
+    "throughput.udp_loss_pct=0.0",
+    "throughput.tcp_sender_mbps=5.066503651920197",
+    "throughput.tcp_receiver_mbps=5.065981177936637",
+    "throughput.tcp_retransmits=0",
+    "throughput.tcp_duration_seconds=6.00253",
+    "throughput.udp_sender_mbps=2.0014085124199505",
+    "throughput.udp_receiver_mbps=2.001272139576835",
+    "throughput.udp_lost_packets=0",
+    "throughput.udp_total_packets=1037",
+    "throughput.udp_receiver_packets=1037",
+    "throughput.udp_duration_seconds=6.002486"
+  ],
+  "observed_findings": [
+    {
+      "evidence_id": "measurement_scope",
+      "kind": "limitation",
+      "value": {
+        "scope": "agent_measurement",
+        "fault_location": "UNDETERMINED"
+      }
+    },
+    {
+      "evidence_id": "metrics.link_layer",
+      "kind": "measurement",
+      "value": {
+        "duplex": "full",
+        "status": "ok",
+        "carrier": true,
+        "interface": "enp1s0",
+        "operstate": "up",
+        "speed_mbps": 100.0,
+        "counters_after": {
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_dropped": 0,
+          "rx_packets": 186337,
+          "tx_dropped": 0,
+          "tx_packets": 227393
+        },
+        "counters_delta": {
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_dropped": 0,
+          "rx_packets": 3693,
+          "tx_dropped": 0,
+          "tx_packets": 6872
+        },
+        "counters_before": {
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_dropped": 0,
+          "rx_packets": 182644,
+          "tx_dropped": 0,
+          "tx_packets": 220521
+        },
+        "contract_version": "link-layer-v1",
+        "duration_seconds": 52.99797579799997,
+        "sample_started_at": "2026-11-30T00:28:20.876357Z",
+        "sample_finished_at": "2026-11-30T00:29:13.874328Z",
+        "counter_interval_valid": true,
+        "counter_invalid_reason": null
+      }
+    },
+    {
+      "evidence_id": "metrics.gateway_ping",
+      "kind": "measurement",
+      "value": {
+        "jitter_ms": 0.085,
+        "avg_rtt_ms": 0.405,
+        "max_rtt_ms": 0.521,
+        "min_rtt_ms": 0.33,
+        "packet_loss_pct": 0.0
+      }
+    },
+    {
+      "evidence_id": "metrics.internet_ping",
+      "kind": "measurement",
+      "value": {
+        "jitter_ms": 0.265,
+        "avg_rtt_ms": 0.824,
+        "max_rtt_ms": 2.25,
+        "min_rtt_ms": 0.552,
+        "packet_loss_pct": 0.0
+      }
+    },
+    {
+      "evidence_id": "metrics.dns",
+      "kind": "measurement",
+      "value": {
+        "google_ms": 54.0,
+        "system_ms": 25.0,
+        "resolved_ip": "172.66.147.243",
+        "cloudflare_ms": null,
+        "query_success": {
+          "google": true,
+          "system": true,
+          "cloudflare": false
+        },
+        "resolver_results": {
+          "google": {
+            "rcode": "NOERROR",
+            "status": "ok",
+            "transport": "udp"
+          },
+          "system": {
+            "rcode": "NOERROR",
+            "status": "ok",
+            "transport": "udp"
+          },
+          "cloudflare": {
+            "rcode": null,
+            "status": "connection_refused",
+            "transport": "udp"
+          }
+        }
+      }
+    },
+    {
+      "evidence_id": "metrics.traceroute",
+      "kind": "measurement",
+      "value": {
+        "hops": [
+          {
+            "hop": 1,
+            "address": "192.168.0.1",
+            "timeout": false,
+            "avg_rtt_ms": 0.29
+          },
+          {
+            "hop": 2,
+            "address": null,
+            "timeout": true,
+            "avg_rtt_ms": null
+          },
+          {
+            "hop": 3,
+            "address": null,
+            "timeout": true,
+            "avg_rtt_ms": null
+          },
+          {
+            "hop": 4,
+            "address": null,
+            "timeout": true,
+            "avg_rtt_ms": null
+          },
+          {
+            "hop": 5,
+            "address": null,
+            "timeout": true,
+            "avg_rtt_ms": null
+          },
+          {
+            "hop": 6,
+            "address": null,
+            "timeout": true,
+            "avg_rtt_ms": null
+          },
+          {
+            "hop": 7,
+            "address": null,
+            "timeout": true,
+            "avg_rtt_ms": null
+          },
+          {
+            "hop": 8,
+            "address": null,
+            "timeout": true,
+            "avg_rtt_ms": null
+          },
+          {
+            "hop": 9,
+            "address": null,
+            "timeout": true,
+            "avg_rtt_ms": null
+          },
+          {
+            "hop": 10,
+            "address": null,
+            "timeout": true,
+            "avg_rtt_ms": null
+          },
+          {
+            "hop": 11,
+            "address": null,
+            "timeout": true,
+            "avg_rtt_ms": null
+          },
+          {
+            "hop": 12,
+            "address": null,
+            "timeout": true,
+            "avg_rtt_ms": null
+          }
+        ],
+        "hop_count": 12,
+        "latency_jump_ms": null,
+        "latency_jump_hop": null
+      }
+    },
+    {
+      "evidence_id": "metrics.http",
+      "kind": "measurement",
+      "value": {
+        "dns_ms": 28.557,
+        "tls_ms": 85.472,
+        "ttfb_ms": 239.55,
+        "total_ms": 239.763,
+        "connect_ms": 90.143,
+        "status_code": 200
+      }
+    },
+    {
+      "evidence_id": "metrics.tcp",
+      "kind": "measurement",
+      "value": {
+        "rst": 0,
+        "zero_window": 0,
+        "duplicate_ack": 0,
+        "retransmissions": 0,
+        "captured_packets": 26,
+        "retransmission_pct": 0.0
+      }
+    },
+    {
+      "evidence_id": "metrics.tcp.controlled_probe",
+      "kind": "measurement",
+      "value": {
+        "rst": 0,
+        "status": "ok",
+        "target": "http://192.168.0.3:8000/health",
+        "zero_window": 0,
+        "duplicate_ack": 0,
+        "retransmissions": 0,
+        "captured_packets": 240,
+        "duration_seconds": 16.077856710999185,
+        "retransmission_pct": 0.0,
+        "requested_connections": 20,
+        "successful_connections": 20
+      }
+    },
+    {
+      "evidence_id": "rule_engine",
+      "kind": "deterministic",
+      "value": {
+        "findings": [],
+        "severity": "normal",
+        "triggered_rules": []
+      }
+    },
+    {
+      "evidence_id": "health_score",
+      "kind": "deterministic",
+      "value": {
+        "overall": {
+          "notes": [
+            "측정 범위/표본 제한이 있습니다. 점수는 수집된 지표에 대한 평가입니다.",
+            "작은 표본 Category가 있어 Overall 해석 신뢰도가 낮습니다."
+          ],
+          "score": 100.0,
+          "status": "normal",
+          "quality": "low_confidence",
+          "coverage": 0.95,
+          "severity": "normal",
+          "available": true,
+          "guard_reason": null,
+          "base_severity": "normal",
+          "guard_triggered": [],
+          "included_weight": 1.0
+        },
+        "weights": {
+          "dns": 0.15,
+          "tcp": 0.2,
+          "http": 0.2,
+          "local": 0.2,
+          "internet": 0.25
+        },
+        "categories": {
+          "dns": {
+            "notes": [
+              "dns 수집 상태: partial (성능 감점과 구분)",
+              "결측·유효하지 않은 지표는 점수 입력에서 제외합니다."
+            ],
+            "score": 100.0,
+            "quality": "partial",
+            "coverage": 0.6667,
+            "evidence": {
+              "dns.google_ms": 54.0,
+              "dns.system_ms": 25.0
+            },
+            "severity": "normal",
+            "available": true,
+            "deductions": [],
+            "low_sample": false,
+            "sample_size": null,
+            "missing_metrics": [
+              "dns.cloudflare_ms"
+            ]
+          },
+          "tcp": {
+            "notes": [
+              "TCP 유효 표본이 50개 미만이거나 확인되지 않아 해석 신뢰도가 낮습니다."
+            ],
+            "score": 100.0,
+            "quality": "low_sample",
+            "coverage": 1.0,
+            "evidence": {
+              "tcp.rst": 0.0,
+              "tcp.zero_window": 0.0,
+              "tcp.duplicate_ack": 0.0,
+              "tcp.captured_packets": 26.0,
+              "tcp.retransmission_pct": 0.0
+            },
+            "severity": "normal",
+            "available": true,
+            "deductions": [],
+            "low_sample": true,
+            "sample_size": 26,
+            "missing_metrics": []
+          },
+          "http": {
+            "notes": [],
+            "score": 100.0,
+            "quality": "complete",
+            "coverage": 1.0,
+            "evidence": {
+              "http.tls_ms": 85.472,
+              "http.ttfb_ms": 239.55,
+              "http.total_ms": 239.763,
+              "http.connect_ms": 90.143,
+              "http.status_code": 200.0
+            },
+            "severity": "normal",
+            "available": true,
+            "deductions": [],
+            "low_sample": false,
+            "sample_size": null,
+            "missing_metrics": []
+          },
+          "local": {
+            "notes": [],
+            "score": 100.0,
+            "quality": "complete",
+            "coverage": 1.0,
+            "evidence": {
+              "gateway_ping.avg_rtt_ms": 0.405,
+              "gateway_ping.packet_loss_pct": 0.0
+            },
+            "severity": "normal",
+            "available": true,
+            "deductions": [],
+            "low_sample": false,
+            "sample_size": null,
+            "missing_metrics": []
+          },
+          "internet": {
+            "notes": [],
+            "score": 100.0,
+            "quality": "complete",
+            "coverage": 1.0,
+            "evidence": {
+              "internet_ping.avg_rtt_ms": 0.824,
+              "internet_ping.packet_loss_pct": 0.0
+            },
+            "severity": "normal",
+            "available": true,
+            "deductions": [],
+            "low_sample": false,
+            "sample_size": null,
+            "missing_metrics": []
+          }
+        },
+        "created_at": "2026-11-30T00:29:13.932838Z",
+        "top_causes": [],
+        "config_hash": "96d12b4a02c4859be65fa65ffb56e1bcda6bd6d60f9098f75c75602380f71ed1",
+        "score_version": "health-score-v1.1",
+        "measurement_id": 53
+      }
+    },
+    {
+      "evidence_id": "performance.tcp",
+      "kind": "lab_evaluation",
+      "value": {
+        "mode": "LAB",
+        "rules": [
+          {
+            "code": "IPERF_TCP_THROUGHPUT_BELOW_TARGET",
+            "unit": "ratio",
+            "state": "NO_VIOLATION",
+            "value": 1.0131962355873274,
+            "threshold": {
+              "value": 0.9,
+              "operator": "<"
+            },
+            "cause_group": "TCP_DELIVERY"
+          },
+          {
+            "code": "IPERF_TCP_RETRANSMITS_ELEVATED",
+            "unit": "count",
+            "state": "POLICY_DISABLED",
+            "value": 0.0,
+            "threshold": {
+              "value": null,
+              "operator": "disabled"
+            },
+            "cause_group": "TCP_RELIABILITY"
+          }
+        ],
+        "derived": {
+          "receiver_target_ratio": 1.0131962355873274
+        },
+        "quality": "complete",
+        "observed": {
+          "retransmits": 0,
+          "sender_mbps": 5.066503651920197,
+          "receiver_mbps": 5.065981177936637,
+          "duration_seconds": 6.00253
+        },
+        "configured": {
+          "port": 5201,
+          "target": "192.168.0.3",
+          "streams": 1,
+          "direction": "agent_to_target",
+          "target_mbps": 5.0,
+          "iperf_version": "iperf 3.20",
+          "requested_duration_seconds": 6.0
+        },
+        "policy_version": "iperf-lab-v1",
+        "execution_status": "ok"
+      }
+    },
+    {
+      "evidence_id": "performance.udp",
+      "kind": "lab_evaluation",
+      "value": {
+        "mode": "LAB",
+        "rules": [
+          {
+            "code": "IPERF_UDP_THROUGHPUT_BELOW_TARGET",
+            "unit": "ratio",
+            "state": "NO_VIOLATION",
+            "value": 1.0006360697884176,
+            "threshold": {
+              "value": 0.9,
+              "operator": "<"
+            },
+            "cause_group": "UDP_DELIVERY"
+          },
+          {
+            "code": "IPERF_UDP_PACKET_LOSS_HIGH",
+            "unit": "%",
+            "state": "NO_VIOLATION",
+            "value": 0.0,
+            "threshold": {
+              "value": 3.0,
+              "operator": ">"
+            },
+            "cause_group": "UDP_DELIVERY"
+          },
+          {
+            "code": "IPERF_UDP_JITTER_HIGH",
+            "unit": "ms",
+            "state": "NO_VIOLATION",
+            "value": 0.056575318537256065,
+            "threshold": {
+              "value": 20.0,
+              "operator": ">"
+            },
+            "cause_group": "UDP_DELAY_VARIATION"
+          }
+        ],
+        "derived": {
+          "receiver_target_ratio": 1.0006360697884176
+        },
+        "quality": "complete",
+        "observed": {
+          "loss_pct": 0.0,
+          "jitter_ms": 0.056575318537256065,
+          "sender_mbps": 2.0014085124199505,
+          "lost_packets": 0,
+          "receiver_mbps": 2.001272139576835,
+          "total_packets": 1037,
+          "duration_seconds": 6.002486,
+          "receiver_packets": 1037
+        },
+        "configured": {
+          "port": 5201,
+          "target": "192.168.0.3",
+          "streams": 1,
+          "direction": "agent_to_target",
+          "target_mbps": 2.0,
+          "iperf_version": "iperf 3.20",
+          "datagram_bytes": 1448,
+          "requested_duration_seconds": 6.0
+        },
+        "policy_version": "iperf-lab-v1",
+        "execution_status": "ok"
+      }
+    },
+    {
+      "evidence_id": "network_layers.L1",
+      "kind": "deterministic",
+      "value": {
+        "layer_name": "물리 / Physical",
+        "data_quality": "complete",
+        "layer_number": 1,
+        "assessment_status": "NO_VIOLATION",
+        "related_rule_codes": []
+      }
+    },
+    {
+      "evidence_id": "network_layers.L2",
+      "kind": "deterministic",
+      "value": {
+        "layer_name": "데이터 링크 / Data Link",
+        "data_quality": "complete",
+        "layer_number": 2,
+        "assessment_status": "NO_VIOLATION",
+        "related_rule_codes": []
+      }
+    },
+    {
+      "evidence_id": "network_layers.L3",
+      "kind": "deterministic",
+      "value": {
+        "layer_name": "네트워크 / Network",
+        "data_quality": "partial",
+        "layer_number": 3,
+        "assessment_status": "NO_VIOLATION",
+        "related_rule_codes": []
+      }
+    },
+    {
+      "evidence_id": "network_layers.L4",
+      "kind": "deterministic",
+      "value": {
+        "layer_name": "전송 / Transport",
+        "data_quality": "low_sample",
+        "layer_number": 4,
+        "assessment_status": "NO_VIOLATION",
+        "related_rule_codes": []
+      }
+    },
+    {
+      "evidence_id": "network_layers.L5",
+      "kind": "deterministic",
+      "value": {
+        "layer_name": "세션 / Session",
+        "data_quality": "not_assessed",
+        "layer_number": 5,
+        "assessment_status": "NOT_ASSESSED",
+        "related_rule_codes": []
+      }
+    },
+    {
+      "evidence_id": "network_layers.L6",
+      "kind": "deterministic",
+      "value": {
+        "layer_name": "표현 / Presentation",
+        "data_quality": "not_assessed",
+        "layer_number": 6,
+        "assessment_status": "NOT_ASSESSED",
+        "related_rule_codes": []
+      }
+    },
+    {
+      "evidence_id": "network_layers.L7",
+      "kind": "deterministic",
+      "value": {
+        "layer_name": "응용 / Application",
+        "data_quality": "partial",
+        "layer_number": 7,
+        "assessment_status": "WARNING",
+        "related_rule_codes": []
+      }
+    },
+    {
+      "evidence_id": "collector_status",
+      "kind": "limitation",
+      "value": [
+        {
+          "name": "interface",
+          "status": "ok",
+          "message": ""
+        },
+        {
+          "name": "link_layer",
+          "status": "ok",
+          "message": ""
+        },
+        {
+          "name": "gateway_ping",
+          "status": "ok",
+          "message": ""
+        },
+        {
+          "name": "internet_ping",
+          "status": "ok",
+          "message": ""
+        },
+        {
+          "name": "dns",
+          "status": "partial",
+          "message": "some resolver queries failed"
+        },
+        {
+          "name": "traceroute",
+          "status": "ok",
+          "message": ""
+        },
+        {
+          "name": "http",
+          "status": "ok",
+          "message": ""
+        },
+        {
+          "name": "tshark",
+          "status": "ok",
+          "message": ""
+        },
+        {
+          "name": "tcp_controlled_probe",
+          "status": "ok",
+          "message": ""
+        },
+        {
+          "name": "iperf3",
+          "status": "ok",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "evidence_id": "recent_history",
+      "kind": "history",
+      "value": [
+        {
+          "metrics": {
+            "dns": {
+              "google_ms": 61.0,
+              "system_ms": 27.0,
+              "resolved_ip": "172.66.147.243",
+              "cloudflare_ms": null
+            },
+            "gateway_ping": {
+              "jitter_ms": 0.085,
+              "avg_rtt_ms": 0.374,
+              "max_rtt_ms": 0.47,
+              "min_rtt_ms": 0.227,
+              "packet_loss_pct": 0.0
+            },
+            "internet_ping": {
+              "jitter_ms": 0.32,
+              "avg_rtt_ms": 0.75,
+              "max_rtt_ms": 2.47,
+              "min_rtt_ms": 0.409,
+              "packet_loss_pct": 0.0
+            }
+          },
+          "timestamp": "2026-11-29T17:48:40.025365+00:00"
+        },
+        {
+          "metrics": {
+            "dns": {
+              "google_ms": 63.0,
+              "system_ms": 62.0,
+              "resolved_ip": "172.66.147.243",
+              "cloudflare_ms": null
+            },
+            "gateway_ping": {
+              "jitter_ms": 0.059,
+              "avg_rtt_ms": 0.417,
+              "max_rtt_ms": 0.536,
+              "min_rtt_ms": 0.325,
+              "packet_loss_pct": 0.0
+            },
+            "internet_ping": {
+              "jitter_ms": 0.214,
+              "avg_rtt_ms": 0.879,
+              "max_rtt_ms": 2.37,
+              "min_rtt_ms": 0.68,
+              "packet_loss_pct": 0.0
+            }
+          },
+          "timestamp": "2026-11-29T16:26:01.085495+00:00"
+        },
+        {
+          "metrics": {
+            "dns": {
+              "google_ms": 61.0,
+              "system_ms": 59.0,
+              "resolved_ip": "172.66.147.243",
+              "cloudflare_ms": null
+            },
+            "gateway_ping": {
+              "jitter_ms": 0.072,
+              "avg_rtt_ms": 0.416,
+              "max_rtt_ms": 0.508,
+              "min_rtt_ms": 0.349,
+              "packet_loss_pct": 0.0
+            },
+            "internet_ping": {
+              "jitter_ms": 0.299,
+              "avg_rtt_ms": 0.812,
+              "max_rtt_ms": 2.34,
+              "min_rtt_ms": 0.508,
+              "packet_loss_pct": 0.0
+            }
+          },
+          "timestamp": "2026-11-29T13:06:57.354864+00:00"
+        },
+        {
+          "metrics": {
+            "dns": {
+              "google_ms": 61.0,
+              "system_ms": 0.0,
+              "resolved_ip": "104.20.23.154",
+              "cloudflare_ms": null
+            },
+            "gateway_ping": {
+              "jitter_ms": 0.091,
+              "avg_rtt_ms": 0.349,
+              "max_rtt_ms": 0.48,
+              "min_rtt_ms": 0.263,
+              "packet_loss_pct": 0.0
+            },
+            "internet_ping": {
+              "jitter_ms": 0.408,
+              "avg_rtt_ms": 0.886,
+              "max_rtt_ms": 3.22,
+              "min_rtt_ms": 0.484,
+              "packet_loss_pct": 0.0
+            }
+          },
+          "timestamp": "2026-11-29T13:05:40.947859+00:00"
+        }
+      ]
+    }
+  ],
+  "hypotheses": [],
+  "possible_causes": [],
+  "generation": {
+    "model": "qwen3.5:4b-q4_K_M",
+    "attempts": [
+      {
+        "valid": true,
+        "attempt": 1,
+        "eval_count": 100,
+        "done_reason": "stop",
+        "total_duration": 58594420599,
+        "prompt_eval_count": 4373
+      }
+    ],
+    "context_length": 8192,
+    "elapsed_seconds": 58.639,
+    "deadline_seconds": 120.0,
+    "max_output_tokens": 420,
+    "server_constrained_fields": [
+      "impact"
+    ]
+  }
+}

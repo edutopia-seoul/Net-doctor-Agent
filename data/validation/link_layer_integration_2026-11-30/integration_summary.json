@@ -1,0 +1,89 @@
+{
+  "measurement_id": 52,
+  "post_http_status": 200,
+  "post_attempts": 1,
+  "fields_match": {
+    "link_layer": true,
+    "other_collectors": true,
+    "collector_status": true
+  },
+  "link_layer": {
+    "contract_version": "link-layer-v1",
+    "interface": "enp1s0",
+    "status": "ok",
+    "sample_started_at": "2026-11-29T17:48:40.026508+00:00",
+    "sample_finished_at": "2026-11-29T17:49:21.161544+00:00",
+    "duration_seconds": 41.13504068800012,
+    "carrier": true,
+    "operstate": "up",
+    "speed_mbps": 100,
+    "duplex": "full",
+    "counters_before": {
+      "rx_packets": 61701,
+      "tx_packets": 73799,
+      "rx_errors": 0,
+      "tx_errors": 0,
+      "rx_dropped": 0,
+      "tx_dropped": 0
+    },
+    "counters_after": {
+      "rx_packets": 63382,
+      "tx_packets": 76569,
+      "rx_errors": 0,
+      "tx_errors": 0,
+      "rx_dropped": 0,
+      "tx_dropped": 0
+    },
+    "counters_delta": {
+      "rx_packets": 1681,
+      "tx_packets": 2770,
+      "rx_errors": 0,
+      "tx_errors": 0,
+      "rx_dropped": 0,
+      "tx_dropped": 0
+    },
+    "counter_interval_valid": true,
+    "counter_invalid_reason": null
+  },
+  "network_layer_policy": "network-layer-v1.1",
+  "layer_results": [
+    {
+      "layer_number": 1,
+      "assessment_status": "NO_VIOLATION",
+      "data_quality": "complete",
+      "assessment_basis": [
+        "측정 시점 Carrier와 operstate에서 down 징후가 관측되지 않았습니다. 링크 전체 성능의 정상 확증이 아닙니다."
+      ]
+    },
+    {
+      "layer_number": 2,
+      "assessment_status": "NO_VIOLATION",
+      "data_quality": "complete",
+      "assessment_basis": [
+        "유효 구간의 RX/TX errors/drops 증가가 관측되지 않았습니다. 누적 Counter의 과거 오류를 현재 장애로 해석하지 않습니다."
+      ]
+    }
+  ],
+  "rule_severity": "normal",
+  "ai_available": true,
+  "health_score": {
+    "score": 100.0,
+    "severity": "normal",
+    "base_severity": "normal",
+    "status": "normal",
+    "guard_triggered": [],
+    "guard_reason": null,
+    "available": true,
+    "coverage": 0.95,
+    "included_weight": 1.0,
+    "quality": "low_confidence",
+    "notes": [
+      "측정 범위/표본 제한이 있습니다. 점수는 수집된 지표에 대한 평가입니다.",
+      "작은 표본 Category가 있어 Overall 해석 신뢰도가 낮습니다."
+    ]
+  },
+  "history_confirmed": true,
+  "old_ids_21_to_51_hashes_unchanged": true,
+  "pending_count": 0,
+  "additional_iperf_tests": 0
+}

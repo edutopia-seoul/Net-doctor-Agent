@@ -1,0 +1,1 @@
+{"condition": "NORMAL", "started_at": "2026-11-29T15:42:01.889260+00:00", "scope": "isolated_veth", "physical_ethernet_measurement": false, "success": true, "cleanup_verified": true, "finished_at": "2026-11-29T15:42:04.065772+00:00"}

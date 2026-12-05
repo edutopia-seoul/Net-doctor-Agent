@@ -1,0 +1,45 @@
+{
+  "started": "2026-11-29T11:39:34.350184+00:00",
+  "unit_before": "Id=netdoctor-agent.service\nActiveState=inactive\nUnitFileState=static\nNeedDaemonReload=no\nMainPID=0\nExecStart={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -m netdoctor.main diagnose ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }\nEnvironmentFiles=/etc/netdoctor-agent.env (ignore_errors=yes)\nWorkingDirectory=/home/ikeawolf/NetDoctor-Agent\nUser=ikeawolf\nReadWritePaths=/home/ikeawolf/NetDoctor-Agent/data\n\nId=netdoctor-agent.timer\nActiveState=inactive\nUnitFileState=disabled\nNeedDaemonReload=no\n\nId=chrony.service\nActiveState=active\nUnitFileState=enabled\nNeedDaemonReload=no\nMainPID=6622\nExecStart={ path=/usr/lib/systemd/scripts/chronyd-starter.sh ; argv[]=/usr/lib/systemd/scripts/chronyd-starter.sh -n $DAEMON_OPTS ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }\nEnvironmentFiles=/etc/default/chrony (ignore_errors=yes)\nWorkingDirectory=\nUser=_chrony\nReadWritePaths=/run -/var/spool\n",
+  "unit_after": "Id=netdoctor-agent.service\nActiveState=inactive\nUnitFileState=static\nNeedDaemonReload=no\nMainPID=0\nExecStart={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -m netdoctor.main diagnose ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }\nEnvironmentFiles=/etc/netdoctor-agent.env (ignore_errors=yes)\nWorkingDirectory=/home/ikeawolf/NetDoctor-Agent\nUser=ikeawolf\nReadWritePaths=/home/ikeawolf/NetDoctor-Agent/data\n\nId=netdoctor-agent.timer\nActiveState=inactive\nUnitFileState=disabled\nNeedDaemonReload=no\n\nId=chrony.service\nActiveState=active\nUnitFileState=enabled\nNeedDaemonReload=no\nMainPID=6622\nExecStart={ path=/usr/lib/systemd/scripts/chronyd-starter.sh ; argv[]=/usr/lib/systemd/scripts/chronyd-starter.sh -n $DAEMON_OPTS ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }\nEnvironmentFiles=/etc/default/chrony (ignore_errors=yes)\nWorkingDirectory=\nUser=_chrony\nReadWritePaths=/run -/var/spool\n",
+  "chrony_pid_preserved": true,
+  "isolated_qdisc": {
+    "exit": 0,
+    "stdout": "Initial isolated qdisc\n[{\"kind\":\"noqueue\",\"handle\":\"0:\",\"root\":true,\"refcnt\":2,\"options\":{}}]\npfifo_fast guard PASS, no mutation or diagnosis\nIsolated root deletion result\n[{\"kind\":\"noqueue\",\"handle\":\"0:\",\"root\":true,\"refcnt\":2,\"options\":{}}]\nExplicit recreation result\n[{\"kind\":\"pfifo_fast\",\"handle\":\"8005:\",\"root\":true,\"refcnt\":2,\"options\":{\"bands\":3,\"priomap\":[1,2,2,2,1,2,0,0,1,1,1,1,1,1,1,1],\"multiqueue\":false}}]\nUnknown qdisc guard PASS, no mutation or diagnosis\n",
+    "stderr": ""
+  },
+  "production_qdisc_before": [
+    {
+      "kind": "pfifo_fast",
+      "handle": "0:",
+      "root": true,
+      "refcnt": 2,
+      "options": {
+        "bands": 3,
+        "priomap": [
+          1,
+          2,
+          2,
+          2,
+          1,
+          2,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "multiqueue": false
+      }
+    }
+  ],
+  "env_url": "http://192.168.0.3:8000",
+  "env_data_dir": "/home/ikeawolf/NetDoctor-Agent/data",
+  "api_key_present": true,
+  "env_mode": "0o600"
+}

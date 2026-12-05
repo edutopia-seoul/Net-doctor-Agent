@@ -1,0 +1,7 @@
+{
+  "link_layer_valid": true,
+  "schema_version": "1.0",
+  "counter_interval_valid": true,
+  "counter_invalid_reason": null,
+  "post_will_follow_counter_end": true
+}
